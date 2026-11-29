@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft7 update</title>
+<style>
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b0b0f;color:#f2f2f5;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{max-width:420px;width:100%;padding:28px;text-align:center}
+h1{font-size:26px;font-weight:600;margin:0 0 8px}
+p{color:#a1a1aa;font-size:15px;line-height:1.45;margin:8px 0}
+.box{background:#16161d;border-radius:14px;padding:14px;text-align:left;font-size:13px;color:#d4d4d8;margin:18px 0}
+.box b{color:#fff}
+button{width:100%;border:0;border-radius:16px;font-size:20px;font-weight:600;padding:20px;margin-top:12px;cursor:pointer}
+#go{background:#7c5cff;color:#fff}#no{background:transparent;color:#a1a1aa;font-size:16px;padding:12px}
+button:disabled{opacity:.4}
+#s{min-height:22px;margin-top:14px;font-size:14px}
+</style></head><body><div class="c">
+<h1>Soft7 update</h1>
+<p>Updates the description on the original seven. Nothing else changes.</p>
+<div class="box"><b>Before:</b> 1.5% of the sale price is paid quarterly on-chain to holders of Soft7 tokens 1-7.<br><br><b>After:</b> an on-chain 1.5% holder share for Soft7 tokens 1-7 is set up and scheduled.</div>
+<button id="go">Connect wallet</button>
+<button id="no">Reject</button>
+<div id="s"></div>
+</div>
+<script>
+const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a",CHAIN="0x1237",CONTRACT="0x73D7b2611509C14078e16f572bE5aC7D91879DC2";
+const DATA="0x55f804b30000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006c68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f746967657277696c6c63612f7265796e6172642d736f6674372d7365706f6c696140636163623533303739623839336637333266663130366433393930633435303434623561323663632f6d6574612f0000000000000000000000000000000000000000";
+const go=document.getElementById("go"),no=document.getElementById("no"),s=document.getElementById("s");
+let ready=false,done=false;
+const say=t=>s.textContent=t;
+async function connect(){
+ const e=window.ethereum; if(!e){say("Open this page inside your wallet's browser.");return;}
+ const a=((await e.request({method:"eth_requestAccounts"}))[0]||"").toLowerCase();
+ if(a!==OWNER){say("Wrong wallet. Switch to the one ending 677A.");return;}
+ let c=String(await e.request({method:"eth_chainId"})).toLowerCase();
+ if(c!==CHAIN){try{await e.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}catch(x){await e.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]});}
+  c=String(await e.request({method:"eth_chainId"})).toLowerCase(); if(c!==CHAIN){say("Switch to Robinhood Chain, then try again.");return;}}
+ ready=true;go.textContent="Approve";say("Connected: wallet ending 677A on Robinhood Chain.");
+}
+async function approve(){
+ go.disabled=true;say("Confirm in your wallet…");
+ try{const h=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:OWNER,to:CONTRACT,data:DATA,value:"0x0"}]});
+  done=true;go.textContent="Sent";say("Sent. Tx "+h.slice(0,10)+"…"+h.slice(-6));}
+ catch(x){go.disabled=false;say("Not signed. "+(x&&x.message?x.message:""));}
+}
+go.onclick=()=>{if(done)return; (ready?approve():connect()).catch(x=>say(x.message||String(x)));};
+no.onclick=()=>{go.disabled=true;no.disabled=true;say("Rejected. Nothing was signed.");};
+</script></body></html>
