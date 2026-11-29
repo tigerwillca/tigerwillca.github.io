@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft7 update - scan to sign</title>
+<style>
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b0b0f;color:#f2f2f5;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{text-align:center;padding:20px}
+h1{font-size:28px;font-weight:600;margin:0 0 6px}
+#qr{background:#fff;padding:18px;border-radius:18px;display:inline-block;margin:14px 0}
+#qr canvas{width:min(70vh,80vw)!important;height:min(70vh,80vw)!important;display:block}
+#s{font-size:20px;color:#c4b5fd;min-height:28px}
+.small{color:#a1a1aa;font-size:15px}
+</style></head><body><div class="c">
+<h1>Soft7 update</h1>
+<div class="small">Robinhood Wallet &rarr; scan button (top right) &rarr; scan</div>
+<div id="qr"></div>
+<div id="s">Loading…</div>
+<div class="small">Updates the description on the original seven. Nothing else changes.</div>
+</div>
+<script type="module">
+import SignClient from "https://esm.sh/@walletconnect/sign-client@2.17.2";
+import QRCode from "https://esm.sh/qrcode@1.5.4";
+const PROJECT_ID="c44ec9998d344857477b1dfe7549e68d";
+const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a",CHAIN="eip155:4663",CONTRACT="0x73D7b2611509C14078e16f572bE5aC7D91879DC2";
+const DATA="0x55f804b30000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006c68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f746967657277696c6c63612f7265796e6172642d736f6674372d7365706f6c696140636163623533303739623839336637333266663130366433393930633435303434623561323663632f6d6574612f0000000000000000000000000000000000000000";
+const s=document.getElementById("s"),q=document.getElementById("qr");
+const say=(t,bad)=>{s.textContent=t;s.style.color=bad?"#ff6b6b":"#c4b5fd";};
+async function start(){
+ try{
+  const client=await SignClient.init({projectId:PROJECT_ID,metadata:{name:"Soft7 update",description:"Soft7 description update",url:"https://tigerwillca.github.io",icons:["https://tigerwillca.github.io/favicon.ico"]}});
+  const {uri,approval}=await client.connect({optionalNamespaces:{eip155:{chains:[CHAIN],methods:["eth_sendTransaction"],events:["accountsChanged","chainChanged"]}}});
+  q.innerHTML="";const cv=document.createElement("canvas");q.appendChild(cv);
+  await QRCode.toCanvas(cv,uri,{width:900,margin:1,errorCorrectionLevel:"M"});
+  window.__wcuri=uri;say("Scan with Robinhood Wallet");
+  const session=await approval();
+  const accts=(session.namespaces.eip155&&session.namespaces.eip155.accounts)||[];
+  const mine=accts.find(a=>a.toLowerCase()===(CHAIN+":"+OWNER));
+  if(!mine){say("Connected, but not the wallet ending 677A on Robinhood Chain. Switch wallets and reload.",true);return;}
+  q.style.display="none";say("Connected 677A. Approve in Robinhood Wallet…");
+  const h=await client.request({topic:session.topic,chainId:CHAIN,request:{method:"eth_sendTransaction",params:[{from:OWNER,to:CONTRACT,data:DATA,value:"0x0"}]}});
+  say("Sent. Tx "+h.slice(0,10)+"…"+h.slice(-6));
+ }catch(e){say("Not signed. "+((e&&e.message)||e)+" Reload to try again.",true);}
+}
+start();
+</script></body></html>
