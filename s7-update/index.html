@@ -10,7 +10,7 @@ p{color:#a1a1aa;font-size:15px;line-height:1.45;margin:8px 0}
 button{width:100%;border:0;border-radius:16px;font-size:20px;font-weight:600;padding:20px;margin-top:12px;cursor:pointer}
 #go{background:#7c5cff;color:#fff}#no{background:transparent;color:#a1a1aa;font-size:16px;padding:12px}
 button:disabled{opacity:.4}
-#s{min-height:22px;margin-top:14px;font-size:14px}
+#s{min-height:22px;margin-top:16px;font-size:16px;font-weight:500;line-height:1.4}
 </style></head><body><div class="c">
 <h1>Soft7 update</h1>
 <p>Updates the description on the original seven. Nothing else changes.</p>
@@ -23,23 +23,37 @@ button:disabled{opacity:.4}
 const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a",CHAIN="0x1237",CONTRACT="0x73D7b2611509C14078e16f572bE5aC7D91879DC2";
 const DATA="0x55f804b30000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000006c68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f746967657277696c6c63612f7265796e6172642d736f6674372d7365706f6c696140636163623533303739623839336637333266663130366433393930633435303434623561323663632f6d6574612f0000000000000000000000000000000000000000";
 const go=document.getElementById("go"),no=document.getElementById("no"),s=document.getElementById("s");
-let ready=false,done=false;
-const say=t=>s.textContent=t;
+let ready=false,done=false,busy=false,P=null;
+const say=(t,bad)=>{s.textContent=t;s.style.color=bad?"#ff6b6b":"#c4b5fd";};
+window.addEventListener("eip6963:announceProvider",e=>{if(!P&&e.detail&&e.detail.provider)P=e.detail.provider;});
+try{window.dispatchEvent(new Event("eip6963:requestProvider"));}catch(x){}
+function prov(){return P||window.ethereum||null;}
+function waitProv(ms){return new Promise(r=>{if(prov())return r(prov());let t=0;
+ const done_=()=>r(prov());window.addEventListener("ethereum#initialized",done_,{once:true});
+ const iv=setInterval(()=>{t+=200;try{window.dispatchEvent(new Event("eip6963:requestProvider"));}catch(x){}
+  if(prov()||t>=ms){clearInterval(iv);r(prov());}},200);});}
+function timeout(p,ms,msg){return Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error(msg)),ms))]);}
 async function connect(){
- const e=window.ethereum; if(!e){say("Open this page inside your wallet's browser.");return;}
- const a=((await e.request({method:"eth_requestAccounts"}))[0]||"").toLowerCase();
- if(a!==OWNER){say("Wrong wallet. Switch to the one ending 677A.");return;}
+ say("Looking for your wallet…");
+ const e=await waitProv(3000);
+ if(!e){say("No wallet found here. Copy this link and open it inside the Robinhood Wallet app's browser.",true);return;}
+ say("Approve the connection in your wallet…");
+ const accts=await timeout(e.request({method:"eth_requestAccounts"}),60000,"Wallet didn't answer. Close and reopen this page in the wallet browser, then try again.");
+ const a=(accts&&accts[0]||"").toLowerCase();
+ if(a!==OWNER){say("Wrong wallet. Switch to the one ending 677A.",true);return;}
  let c=String(await e.request({method:"eth_chainId"})).toLowerCase();
  if(c!==CHAIN){try{await e.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}catch(x){await e.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]});}
-  c=String(await e.request({method:"eth_chainId"})).toLowerCase(); if(c!==CHAIN){say("Switch to Robinhood Chain, then try again.");return;}}
+  c=String(await e.request({method:"eth_chainId"})).toLowerCase(); if(c!==CHAIN){say("Switch to Robinhood Chain, then try again.",true);return;}}
  ready=true;go.textContent="Approve";say("Connected: wallet ending 677A on Robinhood Chain.");
 }
 async function approve(){
- go.disabled=true;say("Confirm in your wallet…");
- try{const h=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:OWNER,to:CONTRACT,data:DATA,value:"0x0"}]});
+ say("Confirm in your wallet…");
+ try{const h=await prov().request({method:"eth_sendTransaction",params:[{from:OWNER,to:CONTRACT,data:DATA,value:"0x0"}]});
   done=true;go.textContent="Sent";say("Sent. Tx "+h.slice(0,10)+"…"+h.slice(-6));}
- catch(x){go.disabled=false;say("Not signed. "+(x&&x.message?x.message:""));}
+ catch(x){say("Not signed. "+(x&&x.message?x.message:""),true);}
 }
-go.onclick=()=>{if(done)return; (ready?approve():connect()).catch(x=>say(x.message||String(x)));};
+go.addEventListener("click",async()=>{if(done||busy)return;busy=true;go.disabled=true;const lbl=go.textContent;go.textContent=ready?"Waiting for wallet…":"Connecting…";
+ try{await (ready?approve():connect());}catch(x){say((x&&x.message)||String(x),true);}
+ finally{busy=false;if(!done){go.disabled=false;if(go.textContent.endsWith("…"))go.textContent=ready?"Approve":lbl;}}});
 no.onclick=()=>{go.disabled=true;no.disabled=true;say("Rejected. Nothing was signed.");};
 </script></body></html>
