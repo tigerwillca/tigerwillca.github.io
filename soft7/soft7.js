@@ -194,6 +194,12 @@
           if (running && !reduce) requestAnimationFrame(frame);
           return;
         }
+        if (window.Soft7Channel) {
+          var phase = reduce ? 0 : ((window.Soft7Clock && Soft7Clock.phase) ? Soft7Clock.phase() : ((now / 1000) % 7.7) / 7.7);
+          Soft7Channel.paint(ctx, w, h, phase);
+          if (running && !reduce) requestAnimationFrame(frame);
+          return;
+        }
         var t = reduce ? 0.8 : now / 1000;
         var raw = (getComputedStyle(el).getPropertyValue("--fork-ms") || "").trim();
         var ms = 9000;
@@ -280,12 +286,13 @@
       if (!running) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var glow = (window.Soft7Clock && Soft7Clock.breath) ? Soft7Clock.breath(!!window.__s7Sound) : 1;
       var i, p;
       for (i = 0; i < pts.length; i++) {
         p = pts[i];
         p.life *= 0.9;
         ctx.beginPath();
-        ctx.fillStyle = "rgba(243,201,107," + (p.life * 0.35) + ")";
+        ctx.fillStyle = "rgba(255,140,60," + (p.life * 0.45 * glow) + ")";
         ctx.arc(p.x, p.y, 14 * p.life + 1, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -319,6 +326,7 @@
       if (!window.Soft7Forks) return;
       var on = !Soft7Forks.soundOn();
       Soft7Forks.setSound(on);
+      window.__s7Sound = on;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.textContent = on ? "Sound on" : "Sound off";
       if (on) Soft7Forks.playHz(256);
@@ -471,6 +479,11 @@
   }
 
   function boot() {
+    document.querySelectorAll(".into-phoenix").forEach(function (a) {
+      a.addEventListener("click", function () {
+        try { sessionStorage.setItem("s7.arrive", "1"); } catch (e) {}
+      });
+    });
     mountBanners();
     if (fine && !reduce) mountCursor();
     mountSound();

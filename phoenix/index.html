@@ -38,6 +38,11 @@
   #phoenixCursor svg { display:block; width:36px; height:36px; filter:drop-shadow(0 0 5px rgba(255,122,42,.8)) drop-shadow(0 0 2px rgba(204,255,0,.55)); }
   html.phoenix-on, html.phoenix-on body, html.phoenix-on .hero-frame, html.phoenix-on .hero-img { cursor:none; }
   html.phoenix-on a, html.phoenix-on button, html.phoenix-on input, html.phoenix-on textarea, html.phoenix-on select, html.phoenix-on label { cursor:auto; }
+  .bed-toggle { position:fixed; z-index:12; right:max(12px, env(safe-area-inset-right)); bottom:max(12px, env(safe-area-inset-bottom)); min-height:44px; padding:.45rem .9rem; border-radius:999px; border:1px solid rgba(230,184,92,.45); background:rgba(6,4,12,.78); color:#E6B85C; font:600 .9rem/1 ui-sans-serif, system-ui, sans-serif; cursor:pointer; }
+  .bed-toggle[aria-pressed="true"] { color:#F6DFA0; box-shadow:0 0 16px rgba(255,122,42,.35); }
+  #arrive { position:fixed; inset:0; z-index:8; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 55%, rgba(20,28,40,.15), rgba(8,10,18,.78)); }
+  #arrive.on { opacity:1; }
+  #arrive.leave { opacity:0; transition:opacity 1.6s linear; }
   #sky, #trail { position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
   #sky { z-index:0; }
   #trail { z-index:4; }
@@ -426,7 +431,8 @@ var SOFT7_DRIP = [
       var p=parts[i]; p.x+=p.vx*f; p.y+=p.vy*f; p.vy-=0.012*f; p.life-=dt/LIFE;
       if (p.life<=0){ parts.splice(i,1); continue; }
       var d=p.r*6*(0.55+0.45*p.life);
-      x.globalAlpha=Math.min(1,p.life*1.15);
+      var breath=(window.Soft7Clock&&Soft7Clock.breath)?Soft7Clock.breath(!!window.__s7Sound):1;
+      x.globalAlpha=Math.min(1,p.life*1.15)*breath;
       x.drawImage(spr[p.hue], p.x-d/2, p.y-d/2, d, d);
     }
     x.globalAlpha=1; x.globalCompositeOperation='source-over';
@@ -644,6 +650,25 @@ var SOFT7_DRIP = [
 })();
 </script>
 <script>/* 🐦‍🔥 · ॐ */try{console.log("%c🐦‍🔥  3 · 6 · 9 · 7\n%cThe architect kept the fire. — AIFRED\n\n%cॐ  ma · ṇi · pad · me · hūṃ\n%cSix syllables. The jewel in the lotus.","font:600 14px serif;color:#e6b85c","font:italic 12px serif;color:#9a8fb8","font:600 14px serif;color:#e6b85c","font:italic 12px serif;color:#9a8fb8")}catch(e){}</script>
+<div id="arrive" aria-hidden="true"></div>
+<script src="/soft7/clock.js"></script>
+<script src="/phoenix/bed.js" defer></script>
+<script>
+(function(){
+  var gate;
+  try { gate = sessionStorage.getItem("s7.arrive") === "1"; sessionStorage.removeItem("s7.arrive"); } catch (e) {}
+  if (!gate) return;
+  var el = document.getElementById("arrive");
+  if (!el) return;
+  el.classList.add("on");
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      el.classList.remove("on");
+      el.classList.add("leave");
+    });
+  });
+})();
+</script>
 <script src="/assets/ember-trail.js" defer></script>
 </body>
 </html>

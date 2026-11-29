@@ -585,7 +585,7 @@ h1.display.cosmic {
 /* ---------- Living banner, forks, eggs ---------- */
 .living-banner {
   position: relative;
-  height: 168px;
+  height: min(42vw, 300px);
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(232, 194, 122, 0.28);
