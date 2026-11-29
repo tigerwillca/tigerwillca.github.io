@@ -354,6 +354,8 @@
     document.addEventListener("pointerenter", function (e) {
       var el = e.target.closest && e.target.closest("[data-token]");
       if (!el || e.pointerType === "touch") return;
+      var from = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("[data-token]");
+      if (from === el) return;
       var hid = el.getAttribute("data-token");
       lastHeard.id = hid;
       lastHeard.at = Date.now();
@@ -403,7 +405,7 @@
     });
     document.querySelectorAll("[data-bridge]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (state().step === 2) reach(3, "Project X is the bridge.");
+        if (state().step === 2) { reach(3, "Project X is the bridge."); openHorizon(); }
       });
     });
     document.querySelectorAll("[data-gate]").forEach(function (el) {
@@ -429,7 +431,7 @@
       if (tag === "input" || tag === "textarea" || (e.target && e.target.isContentEditable)) return;
       var key = e.key;
       if (key === "x" || key === "X") {
-        if (state().step === 2) reach(3, "Project X is the bridge.");
+        if (state().step === 2) { reach(3, "Project X is the bridge."); openHorizon(); }
         return;
       }
       if ((key === "g" || key === "G") && state().step >= 5) {
@@ -464,24 +466,27 @@
         }
       }
     });
-    window.addEventListener("scroll", function () {
-      var s = state();
-      if (s.step !== 3) return;
+    function atBottom() {
       var doc = document.documentElement;
-      if (window.scrollY + window.innerHeight < doc.scrollHeight - 72) return;
+      return window.scrollY + window.innerHeight >= doc.scrollHeight - 72;
+    }
+    function openHorizon() {
+      if (state().step !== 3 || !atBottom()) return;
       reach(4, "A distant rust-colored horizon.");
       setTimeout(function () {
         if (state().step === 4) reach(5, "Enjoy the breadcrumbs, they savor better.");
       }, reduce ? 0 : 1000);
-    }, { passive: true });
+    }
+    window.addEventListener("scroll", openHorizon, { passive: true });
     Soft7Forks.onPlay(function (tone) { setBatch(tone); });
     render(state(), false);
   }
 
   function boot() {
     document.querySelectorAll(".into-phoenix").forEach(function (a) {
-      a.addEventListener("click", function () {
-        try { sessionStorage.setItem("s7.arrive", "1"); } catch (e) {}
+      a.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        try { sessionStorage.setItem("s7.arrive", "1"); } catch (err) {}
       });
     });
     mountBanners();
