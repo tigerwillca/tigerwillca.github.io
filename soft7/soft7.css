@@ -730,5 +730,58 @@ body.opal-wash::after {
 }
 .mask-line { margin: 0.8rem 0 0; font-family: var(--serif); font-style: italic; color: var(--gold); }
 @media (max-width: 900px) {
-  .living-banner, .hero .living-banner { height: 124px; }
+  .living-banner, .hero .living-banner { height: 172px; }
+}
+
+/* ---------- Landing and Circle: hierarchy, calm motion ---------- */
+.hero { align-items: center; gap: 1.6rem 3.2rem; }
+.hero-copy { max-width: 36rem; }
+.hero h1.display.cosmic { font-size: clamp(3.5rem, 6.6vw, 5.8rem); }
+.hero .lede { max-width: 28rem; }
+.seat-band { margin-top: 2.4rem; }
+.seat-band .checker { margin: 0; padding: 1.2rem 1.25rem 1.1rem; }
+.seat-band .cd-units b { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 1px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.into-phoenix { border-color: rgba(232, 135, 90, 0.55); }
+.into-phoenix:hover { background: rgba(232, 135, 90, 0.1); border-color: rgba(232, 135, 90, 0.85); }
+.page-hero { width: var(--wrap); padding-top: 1.35rem; }
+.page-intro { width: var(--narrow); margin: 0 auto; text-align: center; }
+.page-hero .lede { margin-left: auto; margin-right: auto; }
+.page-intro .quiet-line { margin-top: 0.7rem; }
+.page-intro .toc { justify-content: center; }
+.page-hero h1.display.cosmic { font-size: clamp(3.2rem, 7vw, 5.6rem); }
+@keyframes s7-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes s7-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-copy, .page-intro { animation: s7-in 0.9s ease both; }
+.hero-art img { animation: s7-drift 11s ease-in-out infinite; }
+@media (max-width: 900px) {
+  .hero { gap: 1.1rem; }
+  .hero-art img { width: min(72vw, 280px); max-height: none; }
+  .section { margin-top: 3.4rem; }
+  .seat-band { margin-top: 1.5rem; }
+  .page-hero { padding-top: 1rem; }
+}
+@media (max-width: 760px) {
+  .page-intro .toc { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .hero .eyebrow {
+    flex-direction: row;
+    letter-spacing: 0.14em;
+    gap: 0.35rem 0.45rem;
+  }
+  .hero .eyebrow .ey-dot { display: inline; }
 }
