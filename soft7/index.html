@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="soft7.css?v=20261129b">
+<link rel="stylesheet" href="soft7.css?v=20261130a">
 </head>
 <body>
 <div class="cosmos" aria-hidden="true"><div class="nebula"></div><div class="horizon"></div></div>
@@ -72,6 +72,11 @@
       </div>
       <p class="eyebrow"><span>TigerWillCA</span><span class="ey-dot" aria-hidden="true">·</span><span>Shaffer Network</span></p>
       <h1 class="display cosmic" id="hero-title">Soft7 77</h1>
+      <p class="what-line">77 hand-painted fox and tiger wizards on Robinhood Chain. All minted, art on IPFS.</p>
+      <p class="addr-line">
+        <a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x5db625c49b2a9DD40464069fc16B9a2f3B11bF3d" rel="noopener noreferrer" target="_blank" title="0x5db625c49b2a9DD40464069fc16B9a2f3B11bF3d">0x5db6…bF3d</a>
+        <button type="button" class="addr-copy" data-copy-address="0x5db625c49b2a9DD40464069fc16B9a2f3B11bF3d">Copy</button>
+      </p>
       <p class="lede">Seventy-seven fox and tiger wizards, painted by TigerWillCA. Every piece is minted. The art is <span style="white-space:nowrap">CAR-pinned</span> on IPFS.</p>
       <p class="quiet-line">Quiet Magic. The contract is the proof.</p>
       <p class="cta-row">
@@ -88,15 +93,15 @@
           <h2 id="eligibility-title">Green Squares check</h2>
           <p class="kicker"><span class="sq" aria-hidden="true"></span>Read-only</p>
         </div>
-        <div class="countdown" data-countdown role="timer" aria-live="off">
-          <div class="cd-label"><span data-cd-title>Opens in</span><span class="live" data-cd-state>Window set</span></div>
+        <div class="countdown is-open" data-countdown role="timer" aria-live="off">
+          <div class="cd-label"><span data-cd-title>Snapshot open</span><span class="live" data-cd-state>Closing Fri, Dec 4 at 12:00 PM PT · 20:00 UTC</span></div>
           <div class="cd-units">
             <div><b data-cd-d>--</b><span>Days</span></div>
             <div><b data-cd-h>--</b><span>Hours</span></div>
             <div><b data-cd-m>--</b><span>Minutes</span></div>
             <div><b data-cd-s>--</b><span>Seconds</span></div>
           </div>
-          <div class="cd-closed">Snapshot closed. The Day 7 closing block is recorded.</div>
+          <div class="cd-closed" hidden>Snapshot closed. The Day 7 closing block is recorded.</div>
         </div>
         <div class="window" role="group" aria-label="7-day snapshot window">
         <div class="end">
@@ -153,7 +158,7 @@
     <div class="section-head">
       <p class="kicker"><span class="sq" aria-hidden="true"></span>Snapshot window</p>
       <h2 id="snapshot-title">Seven days. Seventy seats.</h2>
-      <p class="sub">One Green Squares snapshot names the 70 seats, #008 through #077. <span data-window-copy>The window is set; opens Fri, Nov 27 at noon PT.</span></p>
+      <p class="sub">One Green Squares snapshot names the 70 seats, #008 through #077. <span data-window-copy>The window opened Fri, Nov 27 at noon PT and closes Fri, Dec 4 at noon PT.</span></p>
     </div>
     <ul class="rules">
       <li class="card-surface"><span class="n lime">7+</span><span class="t">Green Squares only</span><span class="d"><a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x505a22ffed8d37ebe580ffd98d2cdb0021189146" rel="noopener noreferrer" target="_blank">Green Squares contract</a>. Cubes are excluded.</span></li>
@@ -423,19 +428,34 @@
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-countdown]"));
   if (!nodes.length) return;
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var SEATS_OPEN = "The window opened Fri, Nov 27 at noon PT and closes Fri, Dec 4 at noon PT.";
   function tick() {
-    var now = Date.now(), target, title, state, cls;
-    if (now < OPEN) { target = OPEN; title = "Opens in"; state = "Window set"; cls = ""; }
-    else if (now < CLOSE) { target = CLOSE; title = "Window open — closes in"; state = "Live now"; cls = "is-open"; }
-    else { target = null; title = "Snapshot closed"; state = "Fri, Dec 4 · 12:00 PM PT"; cls = "is-closed"; }
+    var now = Date.now(), target, title, state, cls, closed;
+    if (now < CLOSE) {
+      target = CLOSE;
+      title = "Snapshot open";
+      state = "Closing Fri, Dec 4 at 12:00 PM PT · 20:00 UTC";
+      cls = "is-open";
+      closed = false;
+    } else {
+      target = null;
+      title = "Snapshot closed";
+      state = "Fri, Dec 4 · 12:00 PM PT";
+      cls = "is-closed";
+      closed = true;
+    }
     var t = target ? Math.max(0, Math.floor((target - now) / 1000)) : 0;
     var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     var copy = document.querySelectorAll("[data-window-copy]");
-    var copyText = (cls === "is-open") ? "The window is open; the clock is running." : (cls === "is-closed") ? "The window is closed. The Day 7 closing block is recorded." : "The window is set; opens Fri, Nov 27 at noon PT.";
+    var copyText = closed ? "The window is closed. The Day 7 closing block is recorded." : SEATS_OPEN;
     copy.forEach(function (el) { el.textContent = copyText; });
     nodes.forEach(function (el) {
+      var note = el.querySelector(".cd-closed");
+      var units = el.querySelector(".cd-units");
       el.classList.remove("is-open", "is-closed");
       if (cls) el.classList.add(cls);
+      if (note) note.hidden = !closed;
+      if (units) units.hidden = closed;
       el.querySelector("[data-cd-title]").textContent = title;
       el.querySelector("[data-cd-state]").textContent = state;
       el.querySelector("[data-cd-d]").textContent = pad(d);
@@ -446,6 +466,35 @@
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector("[data-copy-address]");
+  if (!btn) return;
+  var full = btn.getAttribute("data-copy-address");
+  btn.addEventListener("click", function () {
+    function done() {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = full;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
 })();
 </script>
 <script src="clock.js" defer></script>
