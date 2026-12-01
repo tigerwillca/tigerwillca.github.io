@@ -12,17 +12,17 @@ const getP=()=>new Promise(r=>{if(P)return r(P);let n=0;const t=setInterval(()=>
 b.onclick=async()=>{
   b.disabled=true;
   try{
-    const eth=await getP();
-    if(!eth)throw new Error("Open this page in the 677A wallet browser.");
+    s("Looking for wallet…");const eth=await getP();
+    if(!eth)throw new Error("No wallet found in this browser. Open this page where the 677A wallet is installed.");
     let a=((await eth.request({method:"eth_accounts"}))[0]||"").toLowerCase();
-    if(!a)a=((await eth.request({method:"eth_requestAccounts"}))[0]||"").toLowerCase();
-    if(a!==OWNER)throw new Error("Wrong wallet. Switch to 677A.");
+    if(!a){s("Connect 677A first: approve the connect request in your wallet (check for a hidden wallet popup).");a=((await eth.request({method:"eth_requestAccounts"}))[0]||"").toLowerCase();}
+    if(a!==OWNER)throw new Error("Wrong wallet ("+a.slice(0,6)+"…"+a.slice(-4)+"). Switch to 677A.");s("677A connected. Checking chain…");
     if(String(await eth.request({method:"eth_chainId"})).toLowerCase()!==CHAIN){
       try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
       catch(e){await eth.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]});}
       if(String(await eth.request({method:"eth_chainId"})).toLowerCase()!==CHAIN)throw new Error("Switch to Robinhood Chain.");
     }
-    s("");
+    s("Approve in your wallet now (check for a hidden wallet popup).");
     const h=await eth.request({method:"eth_sendTransaction",params:[{from:a,to:TO,data:DATA,value:"0x0"}]});
     s("Sent. "+h);
     for(let i=0;i<150;i++){const r=await eth.request({method:"eth_getTransactionReceipt",params:[h]});if(r){s(r.status==="0x1"?"Done. "+h:"Failed. "+h);return;}await new Promise(z=>setTimeout(z,2000));}
