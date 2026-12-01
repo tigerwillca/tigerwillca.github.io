@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign</title>
+<style>html,body{margin:0;height:100%;background:#0b0b0b;color:#ccc;font-family:-apple-system,system-ui,sans-serif}main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}button{width:80vw;max-width:360px;font-size:34px;font-weight:700;padding:26px 0;border:0;border-radius:18px;background:#CCFF00;color:#000}button:disabled{opacity:.4}#s{min-height:1.4em;margin:18px 0 6px;font-size:15px;white-space:pre-wrap;word-break:break-all}p{font-size:13px;color:#777;margin:0}</style></head>
+<body><main><button id="b">Sign</button><div id="s"></div><p>tigerwillca.github.io/soft-seven/</p></main>
+<script>
+const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a",CHAIN="0x1237",TO="0xd402e72cad129c2E64A9b04B5e8Ec93D1d64DFDF";
+const DATA="0x193b293d0000000000000000000000000000000000000000000000000000000000000053000000000000000000000000000000000000000000000000009fdf42f6e48000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+const b=document.getElementById("b"),s=t=>document.getElementById("s").textContent=t;
+let P=window.ethereum||null;
+window.addEventListener("eip6963:announceProvider",e=>{if(!P||/robinhood/i.test((e.detail.info||{}).name||""))P=e.detail.provider;});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+const getP=()=>new Promise(r=>{if(P)return r(P);let n=0;const t=setInterval(()=>{window.dispatchEvent(new Event("eip6963:requestProvider"));if(P||window.ethereum||++n>15){clearInterval(t);r(P||window.ethereum||null);}},200);});
+b.onclick=async()=>{
+  b.disabled=true;
+  try{
+    const eth=await getP();
+    if(!eth)throw new Error("Open this page in the 677A wallet browser.");
+    let a=((await eth.request({method:"eth_accounts"}))[0]||"").toLowerCase();
+    if(!a)a=((await eth.request({method:"eth_requestAccounts"}))[0]||"").toLowerCase();
+    if(a!==OWNER)throw new Error("Wrong wallet. Switch to 677A.");
+    if(String(await eth.request({method:"eth_chainId"})).toLowerCase()!==CHAIN){
+      try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
+      catch(e){await eth.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]});}
+      if(String(await eth.request({method:"eth_chainId"})).toLowerCase()!==CHAIN)throw new Error("Switch to Robinhood Chain.");
+    }
+    s("");
+    const h=await eth.request({method:"eth_sendTransaction",params:[{from:a,to:TO,data:DATA,value:"0x0"}]});
+    s("Sent. "+h);
+    for(let i=0;i<150;i++){const r=await eth.request({method:"eth_getTransactionReceipt",params:[h]});if(r){s(r.status==="0x1"?"Done. "+h:"Failed. "+h);return;}await new Promise(z=>setTimeout(z,2000));}
+  }catch(e){s(e.message||String(e));}
+  finally{b.disabled=false;}
+};
+</script></body></html>
