@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Soft Seven · Open wave 2</title>
+<style>
+body{background:#0b0b10;color:#eee;font:19px/1.5 system-ui,sans-serif;margin:0;padding:20px 14px;text-align:center;letter-spacing:.01em}
+h2{margin:.2em 0}.box{max-width:470px;margin:18px auto;padding:16px;border:1px solid #333;border-radius:14px;text-align:left}
+button{display:block;margin:12px auto 0;width:100%;font-size:22px;padding:18px 12px;border-radius:14px;border:0;background:#e0a526;color:#111;font-weight:700}
+button.alt{background:#333;color:#eee;font-size:17px;padding:12px}button:disabled{opacity:.3}
+.s{margin-top:12px;white-space:pre-wrap;word-break:break-all;font-size:16px;color:#ffd27a}
+.gate{max-width:470px;margin:0 auto;padding:12px;border-radius:12px;background:#3a1010;border:1px solid #a33;color:#ffb3b3;font-size:17px;text-align:left}
+.gate.ok{background:#0f2a17;border-color:#2e9b4f;color:#b9f5c8}
+.what{background:#15151c;border:1px solid #444;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:17px}
+.what li{margin:4px 0}
+small{color:#aaa}label.ck{display:block;margin-top:12px;font-size:18px}label.ck input{transform:scale(1.5);margin-right:10px}
+</style>
+</head>
+<body>
+<h2>Soft Seven · Wave 2</h2>
+<p>Sign from 0xe53b…677a on Robinhood Chain (4663).<br><small>Unlinked signing page · this sends one transaction, only when you tap Sign</small></p>
+
+<div id="gate" class="gate" data-ok="0">LOCKED. Tap "Connect wallet". Only wallet 0xe53b…677a on Robinhood Chain (4663) can use this page.</div>
+<div class="box"><button id="bc" class="alt">Connect wallet</button><div class="s" id="sc"></div></div>
+
+<div class="box">
+<b>Open wave 2</b>
+<div class="what">
+<b>What this does, in plain words:</b>
+<ul>
+<li>Price 0.045 ETH</li>
+<li>Max 1 per wallet</li>
+<li>Cap 83</li>
+<li>Public mint paused</li>
+</ul>
+<small>Call: openWave(83, 45000000000000000, 1, false, 0) · selector 0x193b293d · value 0</small>
+</div>
+<label class="ck"><input type="checkbox" id="k1" disabled> I read this. I want to sign now.</label>
+<button id="y1" disabled>Sign</button>
+<div class="s" id="s1"></div>
+</div>
+
+<script>
+const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a";
+const CHAIN="0x1237", CHAIN_ID=4663;
+const TO="0xd402e72cad129c2E64A9b04B5e8Ec93D1d64DFDF";
+const DATA="0x193b293d0000000000000000000000000000000000000000000000000000000000000053000000000000000000000000000000000000000000000000009fdf42f6e48000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+const $=i=>document.getElementById(i);
+const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"none";
+let P=window.ethereum||null, gateOK=false, busy=false;
+window.addEventListener("eip6963:announceProvider",e=>{if(!P||/robinhood/i.test((e.detail.info||{}).name||""))P=e.detail.provider;});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+const getP=()=>new Promise(r=>{if(P||window.ethereum)return r(P||window.ethereum);let n=0;const t=setInterval(()=>{window.dispatchEvent(new Event("eip6963:requestProvider"));if(P||window.ethereum||++n>15){clearInterval(t);r(P||window.ethereum||null);}},200);});
+
+async function readGate(){
+  const eth=await getP();
+  if(!eth)return {ok:false,msg:"No wallet found. Open this page in Robinhood Wallet's in-app browser."};
+  const accs=await eth.request({method:"eth_accounts"});
+  const a=(accs&&accs[0]||"").toLowerCase();
+  const c=String(await eth.request({method:"eth_chainId"})).toLowerCase();
+  if(!a)return {ok:false,msg:"LOCKED. No wallet connected. Tap \"Connect wallet\"."};
+  if(a!==OWNER)return {ok:false,msg:"LOCKED. Wrong wallet: "+short(a)+". Switch to 0xe53b…677a."};
+  if(c!==CHAIN)return {ok:false,msg:"LOCKED. Wrong network ("+parseInt(c,16)+"). Switch to Robinhood Chain (4663)."};
+  return {ok:true,a,msg:"READY. Wallet 0xe53b…677a on Robinhood Chain (4663)."};
+}
+async function refresh(){
+  let g;try{g=await readGate();}catch(e){g={ok:false,msg:"LOCKED. "+(e.message||e)};}
+  gateOK=g.ok;
+  $("gate").textContent=g.msg;
+  $("gate").className="gate"+(g.ok?" ok":"");
+  $("gate").dataset.ok=g.ok?"1":"0";
+  locks();
+  return g;
+}
+function armed(){return gateOK&&!busy&&$("k1").checked;}
+function locks(){
+  $("k1").disabled=!gateOK||busy;
+  $("y1").disabled=!armed();
+}
+function relock(){$("k1").checked=false;locks();}
+$("k1").onchange=locks;
+
+$("bc").onclick=async()=>{
+  const out=t=>$("sc").textContent=t;
+  try{
+    const eth=await getP();
+    if(!eth)throw new Error("No wallet found. Open this page in Robinhood Wallet's in-app browser.");
+    await eth.request({method:"eth_requestAccounts"});
+    try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
+    catch(e){
+      try{await eth.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN,chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]});}
+      catch(_){}
+    }
+    const g=await refresh();
+    out(g.ok?"Connected.":"");
+    if(!eth._s7w2){
+      eth._s7w2=1;
+      if(eth.on){eth.on("accountsChanged",refresh);eth.on("chainChanged",refresh);}
+    }
+  }catch(e){out("Stopped: "+(e.message||e));}
+};
+
+async function sendChecked(tx,out){
+  const g=await refresh();
+  if(!g.ok||!armed())throw new Error("Locked. Check the wallet, the network and the confirm box.");
+  const eth=await getP();
+  busy=true;locks();
+  try{
+    out("Confirm in your wallet…");
+    return await eth.request({method:"eth_sendTransaction",params:[{from:g.a,to:tx.to,data:tx.data,value:tx.value}]});
+  }finally{busy=false;relock();}
+}
+async function receipt(eth,h,out){
+  for(let i=0;i<150;i++){
+    const r=await eth.request({method:"eth_getTransactionReceipt",params:[h]});
+    if(r){
+      if(r.status!=="0x1")throw new Error("Transaction failed on chain: "+h);
+      return r;
+    }
+    out("Waiting for the block… tx "+h);
+    await new Promise(z=>setTimeout(z,2000));
+  }
+  throw new Error("Still pending. Tx "+h);
+}
+
+$("y1").onclick=async()=>{
+  const out=t=>$("s1").textContent=t;
+  try{
+    const eth=await getP();
+    const h=await sendChecked({to:TO,data:DATA,value:"0x0"},out);
+    out("Signed. tx "+h);
+    const r=await receipt(eth,h,out);
+    out("Wave 2 is set.\nPrice 0.045 ETH, max 1 per wallet, cap 83, public mint paused.\nTx: "+h+"\nhttps://robinhoodchain.blockscout.com/tx/"+h+"\nStatus: "+r.status);
+  }catch(e){out("Stopped: "+(e.message||e));}
+};
+
+getP().then(eth=>{if(eth){refresh();if(eth.on&&!eth._s7w2){eth._s7w2=1;eth.on("accountsChanged",refresh);eth.on("chainChanged",refresh);}}});
+</script>
+</body>
+</html>
