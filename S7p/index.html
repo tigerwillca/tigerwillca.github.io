@@ -19,9 +19,9 @@ const NATIVE="robinhood-wallet://wc?uri=",UNIVERSAL="https://wallet.robinhood.co
 const $=id=>document.getElementById(id),s=t=>$("s").textContent=t;
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const OTHER=e=>e.isMetaMask||e.isCoinbaseWallet||e.isTrust||e.isTrustWallet||e.isPhantom||e.isRabby||e.isBraveWallet||e.isOkxWallet||e.isRainbow;
-let P=null;window.addEventListener("eip6963:announceProvider",e=>{const d=e.detail;if(d&&/robinhood/i.test(((d.info||{}).rdns||"")+" "+((d.info||{}).name||"")))P=d.provider;});
+let P=null;window.addEventListener("eip6963:announceProvider",e=>{try{const d=e&&e.detail,i=(d&&d.info)||{};if(d&&d.provider&&/robinhood/i.test(String(i.rdns||"")+" "+String(i.name||"")))P=d.provider;}catch(_){}});
 window.dispatchEvent(new Event("eip6963:requestProvider"));
-const injected=()=>{const e=window.ethereum;if(P)return P;if(!e)return null;if(e.isRobinhood||e.isRobinhoodWallet)return e;if(mobile&&!OTHER(e))return e;return null;};
+const injected=()=>{if(P)return P;if(!mobile)return null;let e=null;try{e=window.ethereum;}catch(_){}if(P)return P;if(!e)return null;try{if(e.isRobinhood||e.isRobinhoodWallet)return e;if(!OTHER(e))return e;}catch(_){}return null;};
 let eth=null,isWC=false,pairTopic="";
 async function waitReceipt(h){for(let i=0;i<150;i++){try{const r=await (await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getTransactionReceipt",params:[h]})})).json();if(r.result){s(r.result.status==="0x1"?"Paused. Public mint is closed. "+h:"Failed. "+h);return;}}catch(_){}await new Promise(z=>setTimeout(z,2000));}}
 async function isPaused(){try{const r=await (await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:TO,data:"0x24bbd049"},"latest"]})})).json();return !!(r.result&&BigInt(r.result)===0n);}catch(_){return false;}}
@@ -40,7 +40,7 @@ $("b").onclick=()=>{
   if(isWC&&mobile&&pairTopic)setTimeout(()=>{location.href=NATIVE+encodeURIComponent("wc:"+pairTopic+"@2");},0);
   req.then(h=>{s("Sent. "+h);return waitReceipt(h);}).catch(e=>s(e.message||String(e))).finally(()=>{$("b").disabled=false;});
 };
-async function viaInjected(){eth=injected();if(!eth)return false;
+async function viaInjected(){try{eth=injected();}catch(_){eth=null;}if(!eth)return false;
   let a=((await eth.request({method:"eth_accounts"}))[0]||"");
   if(!a){s("Approve the connect request in Robinhood Wallet.");a=((await eth.request({method:"eth_requestAccounts"}))[0]||"");}
   await ready(a.toLowerCase());return true;}
@@ -54,7 +54,7 @@ async function viaWC(){
   isWC=true;
   if(eth.session){pairTopic=eth.session.pairingTopic||"";await ready(((eth.accounts||[])[0]||"").toLowerCase());return;}
   eth.on("display_uri",async uri=>{
-    pairTopic=(uri.match(/^wc:([0-9a-f]+)@/)||[])[1]||"";
+    pairTopic=(String(uri||"").match(/^wc:([0-9a-f]+)@/)||[])[1]||"";
     const enc=encodeURIComponent(uri);
     $("open").href=NATIVE+enc;$("ul").href=UNIVERSAL+enc;$("open").classList.remove("off");
     if(mobile){$("alt").hidden=false;s("Tap Open Robinhood Wallet, then tap Connect in the wallet.\nThen come back to Safari.");}
@@ -66,9 +66,11 @@ async function viaWC(){
   pairTopic=(eth.session&&eth.session.pairingTopic)||pairTopic;
   await ready(((eth.accounts||[])[0]||"").toLowerCase());
 }
+window.addEventListener("error",e=>{if($("q").hidden&&$("b").hidden)s("A browser add-on got in the way. Reload, or open this page in a private window.");});
+window.addEventListener("unhandledrejection",e=>{e.preventDefault&&e.preventDefault();});
 (async()=>{try{
   await new Promise(r=>setTimeout(r,600));
-  if(await viaInjected())return;
+  try{if(await viaInjected())return;}catch(_){eth=null;}
   await viaWC();
 }catch(e){s((e&&e.message)||String(e));}})();
 </script></body></html>
