@@ -1,72 +1,31 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign</title>
-<style>html,body{margin:0;min-height:100%;background:#0b0b0b;color:#ccc;font-family:-apple-system,system-ui,sans-serif}main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}.big{display:block;width:80vw;max-width:360px;font-size:30px;font-weight:700;padding:24px 0;border:0;border-radius:18px;background:#CCFF00;color:#000;text-decoration:none;margin:8px auto}.big[hidden]{display:none}.big.off{opacity:.4;pointer-events:none}#s{min-height:1.4em;margin:16px 0 8px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}p{font-size:13px;color:#777;margin:6px 0}a.sm{color:#9c9;font-size:13px}#q{background:#fff;padding:10px;border-radius:8px;margin:10px auto}#q[hidden]{display:none}</style></head>
-<body><main>
-<a id="open" class="big off" href="#">Open Robinhood Wallet</a>
-<button id="b" class="big" hidden>Sign</button>
-<div id="s">Getting ready…</div>
-<canvas id="q" hidden></canvas>
-<p id="alt" hidden><a id="ul" class="sm" href="#">Not opening? Try this link</a></p>
-<p><a class="sm" href="./">Start over</a></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b10">
+<title>Soft Seven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;min-height:100svh;background:#070b10;color:#f4efe6;
+    font-family:Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem 1.25rem;gap:.75rem}
+  h1{margin:0;font-family:"Cormorant Garamond",Palatino,"Times New Roman",serif;font-weight:600;
+    font-size:clamp(2rem,6vw,3rem);color:#f3c96b}
+  p{margin:0;font-size:1.05rem;color:#f4efe6}
+  a{color:#f3c96b;text-decoration:none;border-bottom:1px solid rgba(243,201,107,.4)}
+  a:hover{border-bottom-color:#f3c96b}
+</style>
+</head>
+<body>
+<main>
+  <h1>Soft Seven</h1>
+  <p>This page is closed.</p>
+  <p><a href="https://tigerwillca.github.io/soft7/">Visit Soft Seven</a></p>
 </main>
-<script type="module">
-// Same transaction as /soft-seven-sign/ : openWave(83, 45000000000000000, 1, false, 0)
-const OWNER="0xe53bdb2118585d5b2cd06a117d3a036afa70677a",CHAIN="0x1237",CHAIN_ID=4663,TO="0xd402e72cad129c2E64A9b04B5e8Ec93D1d64DFDF";
-const DATA="0x193b293d0000000000000000000000000000000000000000000000000000000000000053000000000000000000000000000000000000000000000000009fdf42f6e48000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
-const RPC="https://rpc.mainnet.chain.robinhood.com",WC_PID="576399d578860d0f7fa9c0d27503f6a9";
-// Robinhood Wallet links: native scheme from the WalletConnect registry entry (mobile.native "robinhood-wallet://");
-// universal link path /wc is in https://wallet.robinhood.com/.well-known/apple-app-site-association for the wallet app.
-const NATIVE="robinhood-wallet://wc?uri=",UNIVERSAL="https://wallet.robinhood.com/wc?uri=";
-const $=id=>document.getElementById(id),s=t=>$("s").textContent=t;
-const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-const OTHER=e=>e.isMetaMask||e.isCoinbaseWallet||e.isTrust||e.isTrustWallet||e.isPhantom||e.isRabby||e.isBraveWallet||e.isOkxWallet||e.isRainbow;
-let P=null;window.addEventListener("eip6963:announceProvider",e=>{const d=e.detail;if(d&&/robinhood/i.test(((d.info||{}).rdns||"")+" "+((d.info||{}).name||"")))P=d.provider;});
-window.dispatchEvent(new Event("eip6963:requestProvider"));
-const injected=()=>{const e=window.ethereum;if(P)return P;if(!e)return null;if(e.isRobinhood||e.isRobinhoodWallet)return e;if(mobile&&!OTHER(e))return e;return null;};
-let eth=null,isWC=false,pairTopic="";
-async function waitReceipt(h){for(let i=0;i<150;i++){try{const r=await (await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getTransactionReceipt",params:[h]})})).json();if(r.result){s(r.result.status==="0x1"?"Done. "+h:"Failed. "+h);return;}}catch(_){}await new Promise(z=>setTimeout(z,2000));}}
-async function ready(account){
-  if(account!==OWNER){s("Wrong wallet ("+account.slice(0,6)+"…"+account.slice(-4)+"). Switch to 677A in Robinhood Wallet, then Start over.");return;}
-  const c=String(await eth.request({method:"eth_chainId"})).toLowerCase();
-  if(c!==CHAIN){try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}catch(_){}}
-  $("open").hidden=true;$("q").hidden=true;$("alt").hidden=true;$("b").hidden=false;
-  s("677A connected"+(isWC?" (WalletConnect)":"")+". Tap Sign, then approve in Robinhood Wallet.");
-}
-$("b").onclick=()=>{
-  $("b").disabled=true;s("Approve in Robinhood Wallet now.");
-  const req=eth.request({method:"eth_sendTransaction",params:[{from:OWNER,to:TO,data:DATA,value:"0x0"}]});
-  // WalletConnect docs: on a signing request, open the wallet's deep link with an incomplete URI (wc:<topic>@2) to bring it forward.
-  if(isWC&&mobile&&pairTopic)setTimeout(()=>{location.href=NATIVE+encodeURIComponent("wc:"+pairTopic+"@2");},0);
-  req.then(h=>{s("Sent. "+h);return waitReceipt(h);}).catch(e=>s(e.message||String(e))).finally(()=>{$("b").disabled=false;});
-};
-async function viaInjected(){eth=injected();if(!eth)return false;
-  let a=((await eth.request({method:"eth_accounts"}))[0]||"");
-  if(!a){s("Approve the connect request in Robinhood Wallet.");a=((await eth.request({method:"eth_requestAccounts"}))[0]||"");}
-  await ready(a.toLowerCase());return true;}
-async function loadWC(){const srcs=["https://esm.sh/@walletconnect/ethereum-provider@2.21.8?bundle","https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2.21.8/+esm"];let last;
-  for(const u of srcs){try{const m=await import(u);const E=m.EthereumProvider||(m.default&&(m.default.EthereumProvider||m.default));if(E&&E.init)return E;}catch(e){last=e;}}throw last||new Error("Could not load WalletConnect");}
-async function viaWC(){
-  const E=await loadWC();
-  eth=await E.init({projectId:WC_PID,chains:[CHAIN_ID],optionalChains:[CHAIN_ID],rpcMap:{[CHAIN_ID]:RPC},showQrModal:false,
-    methods:["eth_sendTransaction","eth_accounts","eth_requestAccounts","eth_chainId","wallet_switchEthereumChain"],events:["chainChanged","accountsChanged"],
-    metadata:{name:"Soft Seven Sign",description:"Soft Seven owner signing page",url:location.origin,icons:[]}});
-  isWC=true;
-  if(eth.session){pairTopic=eth.session.pairingTopic||"";await ready(((eth.accounts||[])[0]||"").toLowerCase());return;}
-  eth.on("display_uri",async uri=>{
-    pairTopic=(uri.match(/^wc:([0-9a-f]+)@/)||[])[1]||"";
-    const enc=encodeURIComponent(uri);
-    $("open").href=NATIVE+enc;$("ul").href=UNIVERSAL+enc;$("open").classList.remove("off");
-    if(mobile){$("alt").hidden=false;s("Tap Open Robinhood Wallet, then tap Connect in the wallet.\nThen come back to Safari.");}
-    else{$("open").hidden=true;s("Open Robinhood Wallet on your phone, tap the Scan icon, and scan this.");
-      try{const QR=await import("https://esm.sh/qrcode@1.5.4");await (QR.toCanvas||QR.default.toCanvas)($("q"),uri,{width:300,margin:4,errorCorrectionLevel:"M",color:{dark:"#000000",light:"#ffffff"}});$("q").hidden=false;}catch(_){s("QR could not draw. Start over.");}}
-    window.__wcuri=uri;
-  });
-  await eth.connect({chains:[CHAIN_ID],optionalChains:[CHAIN_ID]});
-  pairTopic=(eth.session&&eth.session.pairingTopic)||pairTopic;
-  await ready(((eth.accounts||[])[0]||"").toLowerCase());
-}
-(async()=>{try{
-  await new Promise(r=>setTimeout(r,600));
-  if(await viaInjected())return;
-  await viaWC();
-}catch(e){s((e&&e.message)||String(e));}})();
-</script></body></html>
+</body>
+</html>
