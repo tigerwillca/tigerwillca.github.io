@@ -54,3 +54,34 @@
  .tier-row{grid-template-columns:repeat(3,1fr)}
  .clan-grid{grid-template-columns:1fr}
 }
+
+/* PROOF OF LIFE section, DRAFT 2026-12-10 (staged locally, not pushed). */
+.pol-lbl{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);margin:0 0 .8rem}
+.pol-leads{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:44rem;margin:0 auto}
+.pol-origin .pol-lbl,.pol-clans .pol-lbl{text-align:center}
+.pol-lead{margin:0;position:relative;border:1px solid var(--gold-line);border-radius:var(--radius);overflow:hidden;background:var(--bg-deep);box-shadow:0 0 40px rgba(243,201,107,.07)}
+.pol-lead img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.pol-lead figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(180deg,rgba(5,7,10,0),rgba(5,7,10,.88) 70%)}
+.pol-lead figcaption small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pol-lead figcaption b{display:block;font-family:var(--serif);font-size:1.55rem;color:var(--ivory);font-weight:600;line-height:1.15;margin-top:.15rem}
+.pol-lead figcaption span{display:block;color:var(--muted);font-size:.88rem}
+.pol-arrow{text-align:center;color:var(--quiet);font-size:.85rem;line-height:1;margin:1.1rem 0}
+.pol-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.pol-clan{border:1px solid var(--line-strong);border-radius:var(--radius);padding:1.05rem 1.15rem;background:var(--surface);min-height:5.4rem}
+.pol-clan b{display:block;font-family:var(--serif);font-size:1.45rem;color:var(--ivory);font-weight:600;line-height:1.15}
+.pol-clan span{display:block;margin-top:.3rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pol-clan.lead{border-color:var(--gold-line);background:linear-gradient(180deg,var(--gold-soft),rgba(243,201,107,.02))}
+.pol-seventh{grid-column:1/-1;text-align:center;border-style:dashed;border-color:rgba(155,123,255,.38);background:radial-gradient(ellipse at 50% 120%,rgba(155,123,255,.16),rgba(155,123,255,.02) 70%)}
+.pol-seventh b{color:var(--ivory);letter-spacing:.02em}
+.pol-seventh span{color:#c3b3ff}
+.pol-cast{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem;text-align:center}
+.pol-cast-line{font-family:var(--serif);font-size:clamp(1.35rem,3.2vw,2rem);color:var(--ivory);line-height:1.45;margin:0 auto;max-width:44rem}
+.pol-cast-line i{color:var(--quiet);font-style:normal;padding:0 .15rem}
+.pol-unseen{color:#c3b3ff;font-style:italic}
+.pol-line{margin:1rem 0 0;color:var(--muted);font-size:1rem;font-family:var(--serif);font-style:italic}
+@media (max-width:720px){
+ .pol-grid{grid-template-columns:1fr 1fr}
+ .pol-leads{gap:.6rem}
+ .pol-lead figcaption{padding:1.8rem .7rem .7rem}
+ .pol-lead figcaption b{font-size:1.2rem}
+}
