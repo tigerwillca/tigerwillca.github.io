@@ -793,3 +793,93 @@ body.opal-wash::after {
   }
   .hero .eyebrow .ey-dot { display: inline; }
 }
+
+/* ---------- DRAFT 2026-12-09: Coins section (adapted from the Nov 28 polish branch) ---------- */
+.nav-coins { display: inline-flex; align-items: center; gap: 0.3rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.coin-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  font-family: var(--serif); font-size: 0.72rem; font-weight: 600; line-height: 1; flex: 0 0 auto;
+}
+.coin-chip.tiger {
+  color: #160e1c;
+  background: radial-gradient(circle at 35% 30%, #f8e7b0, var(--gold) 55%, #b8862c);
+  box-shadow: 0 0 0 1px rgba(243, 201, 107, 0.55), 0 0 8px rgba(243, 201, 107, 0.25);
+}
+.coin-chip.fox {
+  color: #f4efe6;
+  background: radial-gradient(circle at 35% 30%, #c9b0ff, #7a54c8 60%, #3d2468);
+  box-shadow: 0 0 0 1px rgba(243, 201, 107, 0.45), 0 0 8px rgba(155, 123, 255, 0.22);
+}
+.coin-chip.lg { width: 2.6rem; height: 2.6rem; font-size: 1.3rem; }
+.coin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.coin-card { padding: 1.25rem 1.3rem 1.15rem; }
+.coin-card header { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 0.8rem; }
+.coin-card header div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.65rem; }
+.coin-card h3 { margin: 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 600; color: var(--ivory); letter-spacing: 0.01em; }
+.coin-ticker {
+  display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px;
+  border: 1px solid var(--gold-line); color: var(--gold);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+}
+.coin-desc { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.coin-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.75rem; margin: 0; color: var(--muted); font-size: 0.9rem; }
+.coin-addr code { font-size: 0.88rem; color: var(--ivory); letter-spacing: 0.02em; }
+.copy-addr {
+  appearance: none; background: transparent; color: var(--gold);
+  border: 1px solid var(--gold-line); border-radius: 999px; padding: 0.2rem 0.6rem;
+  font: inherit; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; cursor: pointer;
+}
+.copy-addr:hover { background: rgba(243, 201, 107, 0.08); color: #fff; }
+.coin-fine { margin-top: 1rem; }
+@media (max-width: 700px) {
+  .coin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .coin-chip { width: 1.2rem; height: 1.2rem; font-size: 0.65rem; }
+  .coin-chip.lg { width: 2.3rem; height: 2.3rem; font-size: 1.15rem; }
+}
+
+/* ---------- DRAFT 2026-12-09: waves (Genesis label, Soft7 777 teaser, later-waves line) ---------- */
+.wave-tag {
+  display: inline-flex; align-items: center; padding: 0.18rem 0.6rem; border-radius: 999px;
+  border: 1px solid var(--gold-line); color: var(--gold);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+}
+.nav-waves { white-space: nowrap; }
+.teaser { padding: 1.6rem 1.5rem 1.5rem; text-align: center; border-style: dashed; }
+.teaser .kicker { display: flex; justify-content: center; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.teaser h2 { margin: 0.4rem 0 0.5rem; }
+.teaser .sub { margin: 0 auto; }
+.later-waves {
+  width: var(--wrap); max-width: calc(100% - 2rem); margin: -0.5rem auto 0;
+  text-align: center; color: var(--quiet); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  .teaser { padding: 1.3rem 1rem 1.2rem; }
+}
+@media (max-width: 480px) {
+  .site-header .bar { gap: 0.4rem; }
+  .site-nav { gap: 0.45rem; }
+  .site-nav .nav-check { padding: 0.42rem 0.6rem; gap: 0.35rem; }
+  .mark { font-size: 1.1rem; }
+}
+.coin-chain { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.coin-addr code.coin-full { font-size: 0.8rem; overflow-wrap: anywhere; }
+.coin-official { margin: 0.7rem 0 0; color: var(--gold); font-size: 0.82rem; font-style: italic; }
+@media (max-width: 380px) { .site-nav .nav-check { display: none; } }
+/* ---------- DRAFT 2026-12-09: Official contracts block (footer) ---------- */
+.official-contracts { width: var(--wrap); margin: 2rem auto 0; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 18px; }
+.official-contracts h4 { margin: 0 0 0.2rem; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ivory); }
+.oc-chain { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.official-contracts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.official-contracts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.oc-name { flex: 0 0 13rem; color: var(--ivory); font-weight: 600; }
+.oc-name small { display: block; color: var(--quiet); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.06em; }
+.official-contracts code.coin-full { flex: 1 1 22rem; color: var(--ivory); font-size: 0.84rem; }
+.oc-status { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+.oc-note { margin: 0.9rem 0 0; color: var(--gold); font-style: italic; font-size: 0.82rem; }
+@media (max-width: 560px) { .oc-name { flex-basis: 100%; } }
+.hero-official { margin-top: 0.35rem; font-size: 0.85rem; }
+.coin-pair { margin: -0.45rem 0 0.85rem; color: var(--ivory); font-size: 0.95rem; font-family: var(--serif); font-style: italic; }
+.teaser-more { margin-top: 0.6rem; color: var(--muted); }
