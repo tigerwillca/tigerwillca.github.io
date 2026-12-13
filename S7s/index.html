@@ -15,14 +15,33 @@ button:focus{outline:4px solid #f1c40f}
 .qr img{width:260px;max-width:80vw;image-rendering:pixelated;display:block}
 .qr b{display:block;font-size:20px;margin-bottom:6px}
 small{color:#aaa}
+[hidden]{display:none!important}
+.big{display:block;width:80vw;max-width:360px;font-size:26px;font-weight:700;padding:22px 0;border-radius:18px;background:#CCFF00;color:#000;text-decoration:none;margin:12px auto}
+.big.off{opacity:.4;pointer-events:none}
+.wc{max-width:720px;margin:10px auto;padding:14px;border:2px solid #CCFF00;border-radius:14px}
+.wc h2{margin:0 0 6px;font-size:22px}
+#wq{background:#fff;padding:10px;border-radius:8px;margin:10px auto}
+#wcs{font-size:16px;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+a.sm{color:#9c9;font-size:14px}
+#backup{margin-top:40px;padding-top:10px;border-top:1px solid #333}
 </style></head>
 <body>
 <h1 id="h">Soft7 Seven Doors: owner setters</h1>
 <p>Contract <span id="ca"></span><br>Sign from owner <b>677A</b> (0xe53b…677a) on Robinhood Chain (4663). All 3 before <b>Mon Dec 14 2026 12:00 PM PT</b>.</p>
-<p><button id="conn" style="font-size:20px;padding:10px 24px;background:#2c3e50">Connect wallet</button></p>
+<div class="wc" id="wc">
+<h2>Connect Robinhood Wallet (WalletConnect)</h2>
+<a id="open" class="big off" href="#">Preparing Robinhood Wallet link…</a>
+<canvas id="wq" hidden></canvas>
+<p id="alt" hidden><a id="ul" class="sm" href="#">Not opening? Try this link</a></p>
+<div id="wcs">Preparing WalletConnect…</div>
+<p><a id="rst" class="sm" href="#">Reset WalletConnect connection</a></p>
+</div>
 <div id="s">Not connected yet.</div>
 <div id="steps"></div>
-<div class="qrs" id="qrs"></div>
+<div id="approve" hidden><a id="ap" class="big" href="#">Open Robinhood Wallet to approve</a><p><a id="apul" class="sm" href="#">Not opening? Try this link</a></p></div>
+<div id="backup"><h3>Backup: browser wallet (window.ethereum) and QR codes</h3>
+<p><button id="conn" style="font-size:20px;padding:10px 24px;background:#2c3e50">Connect browser wallet</button></p>
+<div class="qrs" id="qrs"></div></div>
 <p><small>Each button asks your wallet to sign one transaction. Nothing is sent until you confirm in your wallet.</small></p>
 <script>
 const C="0x96caDabAF413CfcE9ad6099b20b4099170958E6B";
@@ -41,6 +60,8 @@ const ONLY=/^[123]$/.test(q||'')?+q:0;
 const S=document.getElementById('s');
 const say=(t,cls)=>{S.textContent=t;S.className=cls||'';};
 let acct=null, busy=false, state=null; const hashes={};
+let wc=null, pairTopic='';
+const wcLive=()=>!!(wc&&wc.session&&wc.accounts&&wc.accounts.length);
 const prov=()=>{const e=window.ethereum; if(!e) return null; if(Array.isArray(e.providers)&&e.providers.length){return e.providers.find(p=>p.isMetaMask)||e.providers[0];} return e;};
 
 async function rpc(method,params){
@@ -59,6 +80,7 @@ function lockReason(n){
   if(state.owner!==OWNER) return "Contract owner is not 677A. Stopped.";
   if(state.done[n-1]) return "Already done on chain.";
   if(n===1 && Date.now()/1000>=OPEN) return "Past Mon Dec 14 noon PT: the claim window is locked. Stopped.";
+  if(n===3 && Date.now()/1000>=OPEN) return "Past Mon Dec 14 noon PT: the round 1 winners root is locked. Stopped.";
   if(n===2 && !state.done[0]) return "Locked: step 1 (claim window) is not mined on chain yet.";
   if(n===3 && !state.done[0]) return "Locked: step 1 (claim window) is not mined on chain yet.";
   if(n===3 && !state.done[1]) return "Locked: step 2 (allowlist phase) is not mined on chain yet.";
@@ -80,7 +102,7 @@ function render(){
   }
   if(ONLY){
     document.getElementById('h').textContent="Seven Doors setter "+ONLY+": "+STEPS[ONLY-1].name;
-    document.getElementById('qrs').style.display='none';
+    document.getElementById('backup').style.display='none';
     const b=document.getElementById('b'+ONLY); if(b&&!b.disabled) b.focus();
   }
 }
@@ -91,7 +113,7 @@ setInterval(()=>{ if(!busy) refresh(); }, 8000);
 
 async function connect(){
   const p=prov();
-  if(!p){ say("No wallet found in this browser. Open this page inside your wallet's built-in browser (e.g. the Robinhood Wallet or MetaMask dapp browser), or a desktop browser with a wallet extension.",'bad'); return null; }
+  if(!p){ say("No wallet is connected. Use 'Connect Robinhood Wallet (WalletConnect)' at the top, or open this page in a browser that has a wallet extension.",'bad'); return null; }
   let accs;
   try{ accs=await p.request({method:'eth_requestAccounts'}); }
   catch(e){ say("Wallet did not connect"+(e&&e.code===4001?" (rejected)":"")+": "+((e&&e.message)||e)+"\nIf the wallet is locked, unlock it and tap Connect again.",'bad'); return null; }
@@ -113,13 +135,29 @@ async function run(st){
   if(busy) return;
   busy=true; render();
   try{
+    let p, h;
+    if(wcLive()){
+      // WalletConnect path: no awaits before the request so the tap stays a user gesture on iOS
+      const why0=lockReason(st.n);
+      if(why0){ busy=false; render(); setSt(st.n,why0, state&&state.done[st.n-1]?'ok':'bad'); return; }
+      const a=String(wc.accounts[0]||'').toLowerCase();
+      if(a!==OWNER){ busy=false; render(); setSt(st.n,"Wrong account: "+a+"\nSwitch Robinhood Wallet to the owner 677A (0xe53b…677a), reset the connection and try again.",'bad'); return; }
+      if(Number(wc.chainId)!==4663){ busy=false; render(); setSt(st.n,"Wrong network (chain "+wc.chainId+"). Robinhood Chain (4663) is required. Reset the connection and try again.",'bad'); return; }
+      p=wc; acct=a;
+      setSt(st.n,"Approve step "+st.n+" in Robinhood Wallet now (0 ETH)…");
+      const req=p.request({method:'eth_sendTransaction',params:[{from:acct,to:C,data:st.data,value:'0x0'}]});
+      showApprove();
+      if(mobile&&pairTopic) setTimeout(function(){ location.href=NATIVE+encodeURIComponent('wc:'+pairTopic+'@2'); },0);
+      h=await req; hideApprove();
+    } else {
     await refresh0();
     const why=lockReason(st.n);
     if(why){ busy=false; render(); setSt(st.n,why, state&&state.done[st.n-1]?'ok':'bad'); return; }
-    const p=await connect();
+    p=await connect();
     if(!p){ busy=false; render(); return; }
     setSt(st.n,"Confirm step "+st.n+" in your wallet…");
-    const h=await p.request({method:'eth_sendTransaction',params:[{from:acct,to:C,data:st.data,value:'0x0'}]});
+    h=await p.request({method:'eth_sendTransaction',params:[{from:acct,to:C,data:st.data,value:'0x0'}]});
+    }
     setSt(st.n,"Sent. Tx: "+h+"\nWaiting for it to mine…");
     let r=null, tries=0;
     while(!r && tries<300){ await new Promise(z=>setTimeout(z,2000)); tries++; try{ r=await rpc('eth_getTransactionReceipt',[h]); }catch(e){ try{ r=await p.request({method:'eth_getTransactionReceipt',params:[h]}); }catch(_){} } }
@@ -128,6 +166,7 @@ async function run(st){
     if(r.status==='0x1' && state && state.done[st.n-1]){ hashes[st.n]=h; setSt(st.n,"✓ Confirmed. Tx: "+h,'ok'); }
     else setSt(st.n,(r.status==='0x1'?"Mined, but the expected state was not read back.":"FAILED (reverted).")+" Tx: "+h,'bad');
   }catch(e){
+    hideApprove();
     setSt(st.n,"Stopped"+(e&&e.code===4001?" (rejected in wallet)":"")+": "+((e&&e.message)||e),'bad');
   }
   busy=false; const keep=document.getElementById('st'+st.n); const kt=keep?keep.textContent:'', kc=keep?keep.className:'';
@@ -142,5 +181,56 @@ if(!ONLY){
   const q=document.getElementById('qrs');
   STEPS.forEach((st,i)=>{ const d=document.createElement('div'); d.className='qr'; d.innerHTML='<b>'+st.label+'</b>'; const im=document.createElement('img'); im.src=QRPNG[i]; im.alt='QR: https://tigerwillca.github.io/S7s/?step='+st.n; d.appendChild(im); const a=document.createElement('div'); a.innerHTML='<small style="color:#333">scan to open step '+st.n+'</small>'; d.appendChild(a); q.appendChild(d); });
 }
+// ---- WalletConnect v2 (primary path): same method as the Dec 1 pause signing from Safari ----
+const WC_PID="576399d578860d0f7fa9c0d27503f6a9";
+const NATIVE="robinhood-wallet://wc?uri=", UNIVERSAL="https://wallet.robinhood.com/wc?uri=";
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const $=id=>document.getElementById(id);
+const wcs=t=>{$('wcs').textContent=t;};
+function showApprove(){ if(!pairTopic) return; const u=encodeURIComponent('wc:'+pairTopic+'@2'); $('ap').href=NATIVE+u; $('apul').href=UNIVERSAL+u; $('approve').hidden=false; }
+function hideApprove(){ $('approve').hidden=true; }
+async function loadWC(){
+  const srcs=["https://esm.sh/@walletconnect/ethereum-provider@2.21.8?bundle","https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@2.21.8/+esm"]; let last;
+  for(const u of srcs){ try{ const m=await import(u); const E=m.EthereumProvider||(m.default&&(m.default.EthereumProvider||m.default)); if(E&&E.init) return E; }catch(e){ last=e; } }
+  throw last||new Error("Could not load WalletConnect");
+}
+async function onWC(){
+  pairTopic=(wc.session&&wc.session.pairingTopic)||pairTopic;
+  const a=String((wc.accounts||[])[0]||'').toLowerCase();
+  if(a!==OWNER){
+    wcs('Wrong wallet ('+a.slice(0,6)+'…'+a.slice(-4)+'). In Robinhood Wallet use the owner 677A (0xe53b…677a), then reload this page.');
+    try{ await wc.disconnect(); }catch(e){}
+    return;
+  }
+  $('open').hidden=true; $('wq').hidden=true; $('alt').hidden=true;
+  wcs('✓ Robinhood Wallet connected as 677A. Tap the step buttons below, approve each in the wallet, then come back here.');
+  say('Connected: 677A via WalletConnect.','ok'); render();
+}
+async function initWC(){
+  try{
+    const E=await loadWC();
+    wc=await E.init({projectId:WC_PID,chains:[4663],optionalChains:[4663],rpcMap:{4663:RPC},showQrModal:false,
+      methods:["eth_sendTransaction","eth_accounts","eth_requestAccounts","eth_chainId","wallet_switchEthereumChain"],events:["chainChanged","accountsChanged"],
+      metadata:{name:"Soft Seven Sign",description:"Soft Seven owner signing page",url:location.origin,icons:[]}});
+    wc.on('accountsChanged',function(){ if(wcLive()&&String(wc.accounts[0]).toLowerCase()!==OWNER) wcs('The wallet switched to an account that is not 677A. Signing is blocked.'); });
+    wc.on('disconnect',function(){ wcs('Robinhood Wallet disconnected. Reload to connect again.'); });
+    if(wc.session){ await onWC(); return; }
+    wc.on('display_uri', async function(uri){
+      pairTopic=(String(uri||'').match(/^wc:([0-9a-f]+)@/)||[])[1]||'';
+      const enc=encodeURIComponent(uri);
+      $('open').href=NATIVE+enc; $('ul').href=UNIVERSAL+enc; $('open').textContent='Open Robinhood Wallet'; $('open').classList.remove('off');
+      if(mobile){ $('alt').hidden=false; wcs('Tap Open Robinhood Wallet, then tap Connect in the wallet. Then come back to this page.'); }
+      else{
+        $('open').hidden=true; wcs('Open Robinhood Wallet on your phone, tap the Scan icon, and scan this.');
+        try{ const QR=await import("https://esm.sh/qrcode@1.5.4"); await (QR.toCanvas||QR.default.toCanvas)($('wq'),uri,{width:300,margin:4,errorCorrectionLevel:"M",color:{dark:"#000000",light:"#ffffff"}}); $('wq').hidden=false; }catch(e){ wcs('QR could not draw. Reload.'); }
+      }
+      window.__wcuri=uri;
+    });
+    await wc.connect({chains:[4663],optionalChains:[4663]});
+    await onWC();
+  }catch(e){ wcs('WalletConnect problem: '+((e&&e.message)||e)+'\nReload, or use the backup below.'); }
+}
+$('rst').onclick=async function(ev){ ev.preventDefault(); try{ if(wc) await wc.disconnect(); }catch(e){} location.reload(); };
+initWC();
 refresh();
 </script></body></html>
