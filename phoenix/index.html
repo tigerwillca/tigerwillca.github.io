@@ -29,13 +29,13 @@ try {
 <meta property="og:image" content="https://tigerwillca.github.io/phoenix/assets/phoenix-poster.jpg?v=20260929g" />
 <meta property="og:image:width" content="720" />
 <meta property="og:image:height" content="1280" />
-<meta property="og:image:alt" content="Reynard Soft7 phoenix" />
+<meta property="og:image:alt" content="Soft7 phoenix" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Soft7" />
 <meta name="twitter:description" content="Seven cards. One phoenix. One chain." />
 <meta name="twitter:image" content="https://tigerwillca.github.io/phoenix/assets/phoenix-poster.jpg?v=20260929g" />
 <meta name="theme-color" content="#06040c" />
-<title>Soft7 · Reynard on Robinhood Chain</title>
+<title>Soft7 on Robinhood Chain</title>
 <style>
   :root { color-scheme: dark; --lime:#CCFF00; --gold:#E6B85C; --gold-hi:#F6DFA0; --gold-glow:rgba(230,184,92,.35); --gold-soft:rgba(230,184,92,.14); --ember:#ff7a2a; --muted:#a79bbd; }
   * { box-sizing: border-box; }
@@ -223,11 +223,10 @@ var SOFT7_DRIP = [
 <main>
   <div class="badge">7 of 7 · Robinhood Chain</div>
   <h1>Soft7</h1>
-  <p class="lede">Seven Reynard cards. A small first circle.</p>
-  <a class="cta" href="https://opensea.io/collection/reynard-soft7">See Soft7 on OpenSea</a>
+  <p class="lede">Seven Soft7 cards. A small first circle.</p>
   <div class="hero" id="hero">
     <div class="hero-frame">
-      <img class="hero-img" id="heroImg" src="assets/phoenix-poster.jpg?v=20260929g" alt="Reynard Soft7 phoenix" width="720" height="1280" />
+      <img class="hero-img" id="heroImg" src="assets/phoenix-poster.jpg?v=20260929g" alt="Soft7 phoenix" width="720" height="1280" />
       <div class="shimmer" aria-hidden="true"></div>
     </div>
     <p class="flame-line" id="flameLine" hidden>The seventh flame answers.</p>
@@ -303,7 +302,7 @@ var SOFT7_DRIP = [
 </main>
 <script>
 (function(){
-  var IMG='https://cdn.jsdelivr.net/gh/tigerwillca/reynard-soft7-sepolia@ae7d304699989b945bfe8c0f4225f3a7fc952f83/images/';
+  var IMG='assets/drip/';
   var T0=Date.UTC(2026,8,30,2,0,0); // 7:00 PM PT, Tue Sep 29 2026
   var MIN=60000;
   var g=document.getElementById('grid'), cd=document.getElementById('countdown');
@@ -313,10 +312,10 @@ var SOFT7_DRIP = [
   function reveal(i, delay){
     if (opened[i]) return; opened[i]=true; var el=cards[i];
     var a=document.createElement('a'); a.className='card';
-    a.href='https://opensea.io/collection/reynard-soft7';
+    a.href='https://opensea.io/item/robinhood/0x73d7b2611509c14078e16f572be5ac7d91879dc2/'+i;
     a.style.animationDelay=delay+'s';
-    var img=document.createElement('img'); img.alt='Reynard Soft7 #'+i;
-    img.src=IMG+String(32+i).padStart(3,'0')+'.jpg';
+    var img=document.createElement('img'); img.alt='Soft7 #'+i;
+    img.src=IMG+String(i).padStart(2,'0')+'.jpg';
     var s=document.createElement('span'); s.textContent='Soft7 #'+i;
     a.appendChild(img); a.appendChild(s);
     g.replaceChild(a, el); cards[i]=a; done++;
@@ -548,7 +547,7 @@ var SOFT7_DRIP = [
   var grid = document.getElementById('dripGrid');
   var sec = document.getElementById('drip');
   if (!grid || !sec || !slots.length) return;
-  var COL = 'https://opensea.io/collection/reynard-soft7';
+  var COL = 'https://robinhoodchain.blockscout.com/token/0x73D7b2611509C14078e16f572bE5aC7D91879DC2';
   var ITEM = 'https://opensea.io/item/robinhood/0x73d7b2611509c14078e16f572be5ac7d91879dc2/';
   var shown = {};
   function pad(n){ return (n<10?'0':'')+n; }
@@ -595,7 +594,7 @@ var SOFT7_DRIP = [
     var src = fullSrc(slot), sm = smSrc(slot);
     if (!src) return;
     var token = !!slot.tokenId;
-    var name = token ? ('Reynard Soft7 #'+slot.tokenId+' (Art '+artCode(slot.tokenId)+')') : 'Art proof';
+    var name = token ? ('Soft7 #'+slot.tokenId+' (Art '+artCode(slot.tokenId)+')') : 'Art proof';
     var href = token ? (ITEM+slot.tokenId) : COL;
     var card = document.createElement('article');
     card.className = 'drip-card'+(token ? '' : ' drip-proof');
