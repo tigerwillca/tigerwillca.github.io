@@ -153,3 +153,21 @@
 @media (max-width:560px){.hero{gap:1.6rem}.status-row .meta{display:none}}
 .poll-grid>li{display:flex}
 .poll-grid>li>.door-btn,.poll-grid>li>.door-lock{flex:1}
+
+/* ---- 2026-12-14 claim-week polish (local branch fix/seven-doors-claim-20261214) ---- */
+.nav-more{display:none;position:relative}
+.nav-more>summary{list-style:none;cursor:pointer;padding:.42rem .8rem;border:1px solid var(--gold-line);border-radius:999px;color:var(--ivory);font-size:.82rem;white-space:nowrap}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-more[open]>summary{border-color:var(--gold)}
+.nav-more-list{position:absolute;right:0;top:calc(100% + 3.4rem);z-index:50;min-width:12rem;display:grid;gap:.1rem;padding:.5rem;border:1px solid var(--gold-line);border-radius:14px;background:rgba(7,11,16,.97);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.site-nav .nav-more-list a{display:block;padding:.55rem .7rem;border-radius:9px;color:var(--ivory);white-space:nowrap}
+.site-nav .nav-more-list a:hover{background:rgba(243,201,107,.1)}
+@media (max-width:760px){.nav-more{display:block}}
+.claim-lead{flex-wrap:wrap;gap:.15rem .9rem}
+.claim-lead a{color:var(--gold);font-weight:600}
+.claim-lead>span{white-space:nowrap}
+/* phone footer addresses: keep each address on one unbroken line, scaled to fit */
+@media (max-width:560px){
+  .official-contracts code.coin-full{flex-basis:100%;white-space:nowrap;word-break:normal;overflow-wrap:normal;font-size:clamp(.62rem,3.25vw,.84rem);letter-spacing:-.01em}
+}
+@media (max-width:359px){.site-nav .nav-waves{display:none}}

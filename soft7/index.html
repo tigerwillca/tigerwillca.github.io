@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="soft7.css?v=20261210c">
-<link rel="stylesheet" href="soft7-launch.css?v=20261210c">
+<link rel="stylesheet" href="soft7-launch.css?v=20261214a">
 </head>
 <body>
 <div class="cosmos" aria-hidden="true"><div class="nebula"></div><div class="horizon"></div></div>
@@ -53,7 +53,21 @@
       <a class="hide-sm" href="./about.html">The Circle</a>
       <a href="./back.html">Back page</a>
       <a class="hide-sm" href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">OpenSea</a>
-      <a class="nav-check" href="#eligibility"><span class="sq" aria-hidden="true"></span>Check Squares</a>
+      <a class="nav-check hide-sm" href="#eligibility"><span class="sq" aria-hidden="true"></span>Check Squares</a>
+          <details class="nav-more">
+        <summary aria-label="More pages">Menu</summary>
+        <div class="nav-more-list">
+          <a href="../claim/">Seven Doors claim</a>
+          <a href="#doors-poll">Doors</a>
+          <a href="#traits">Traits</a>
+          <a href="#frequencies">Frequency</a>
+          <a href="#snapshot">Snapshot (past)</a>
+          <a href="#tiers">Tiers</a>
+          <a href="#coins">Ecosystem</a>
+          <a href="./about.html">The Circle</a>
+          <a href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">OpenSea</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -99,14 +113,15 @@
       <p class="tracker-key"><b>2 of 7 open.</b> Open means on-chain today.</p>
       <div class="live-row">
         <span data-chain-live><i class="live-dot" aria-hidden="true"></i><span data-chain-text>Robinhood Chain · 77 of 77 on-chain</span></span>
-        <span data-since="2026-12-04T20:00:00Z">Snapshot closed Dec 4 · <b data-since-val>…</b> ago</span>
+        <span class="claim-lead"><a class="inline-link" href="../claim/">Seven Doors claim</a><span>Opens Mon, Dec 14, 2026 · 12:00 PM PT</span><span>Closes Mon, Jan 4, 2027 · 12:00 PM PT</span></span>
       </div>
       <div class="next-door" data-next-door="" hidden role="timer" aria-live="off">
         <span class="nd-label">The next door opens in</span>
         <div class="nd-units"><div><b data-nd-d>--</b><span>Days</span></div><div><b data-nd-h>--</b><span>Hours</span></div><div><b data-nd-m>--</b><span>Min</span></div><div><b data-nd-s>--</b><span>Sec</span></div></div>
       </div>
       <p class="cta-row">
-        <a class="btn" href="#doors-poll">Pick the next door</a>
+        <a class="btn" href="../claim/">Seven Doors claim</a>
+        <a class="btn btn-ghost" href="#doors-poll">Pick the next door</a>
         <a class="btn btn-ghost" href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">View on OpenSea</a>
         <a class="btn btn-ghost" href="./about.html">Enter The Circle</a>
       </p>
@@ -278,7 +293,7 @@
 
   <section class="section" id="snapshot" aria-labelledby="snapshot-title">
     <div class="section-head">
-      <p class="kicker"><span class="sq" aria-hidden="true"></span>Snapshot window</p>
+      <p class="kicker"><span class="sq" aria-hidden="true"></span>Past · Snapshot window (closed Dec 4)</p>
       <h2 id="snapshot-title">Seven days. Seventy seats.</h2>
       <p class="sub">One Green Squares snapshot names the 70 seats, #008 through #077. <span data-window-copy>The window opened Fri, Nov 27 at noon PT and closes Fri, Dec 4 at noon PT.</span></p>
     </div>
