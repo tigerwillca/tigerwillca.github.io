@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#070b10">
 <meta name="color-scheme" content="dark">
 <title>The Circle — Soft7 77</title>
-<meta name="description" content="The Circle, the back page of Soft7 77 by TigerWillCA (Shaffer Network): seats, the Nov 27 – Dec 4 Green Squares snapshot, Hold → Rise → Forge, and the verified contract on Robinhood Chain.">
+<meta name="description" content="The Circle, the back page of Soft7 77 by TigerWillCA: seats, the Nov 27 – Dec 4 Green Squares snapshot, Hold → Rise → Forge, and the verified contract on Robinhood Chain.">
 <link rel="canonical" href="https://tigerwillca.github.io/soft7/about.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Circle — Soft7 77">
@@ -52,7 +52,7 @@
     <p class="eyebrow">The back page</p>
     <h1 class="display cosmic" id="page-title">The Circle</h1>
     <p class="lede">The seating, the seven-day snapshot, and the contract that already holds all 77.</p>
-    <p class="quiet-line">TigerWillCA · Shaffer Network</p>
+    <p class="quiet-line">TigerWillCA · Soft7</p>
     <ul class="toc">
       <li><a href="#snapshot">Snapshot</a></li>
       <li><a href="#lore">Lore</a></li>
@@ -92,16 +92,6 @@
           <h2 id="snap-title">7-day #CCFF00 Green Squares window</h2>
         </div>
       </div>
-      <div class="countdown" data-countdown role="timer" aria-live="off">
-          <div class="cd-label"><span data-cd-title>Opens in</span><span class="live" data-cd-state>Window set</span></div>
-          <div class="cd-units">
-            <div><b data-cd-d>--</b><span>Days</span></div>
-            <div><b data-cd-h>--</b><span>Hours</span></div>
-            <div><b data-cd-m>--</b><span>Minutes</span></div>
-            <div><b data-cd-s>--</b><span>Seconds</span></div>
-          </div>
-          <div class="cd-closed">Snapshot closed. The Day 7 closing block is recorded.</div>
-        </div>
       <div class="window" role="group" aria-label="7-day snapshot window">
         <div class="end">
           <span class="lbl">Opens</span>
@@ -117,7 +107,7 @@
       </div>
       <ul class="snap-rules">
         <li>7+ Green Squares only (<a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x505a22ffed8d37ebe580ffd98d2cdb0021189146" rel="noopener noreferrer" target="_blank">Green Squares contract</a>). Cubes excluded. One entry per wallet.</li>
-        <li>70 seats (#008–#077). Deterministic draw from the Day 7 closing block hash on Robinhood Chain (Chain ID 4663), then direct owner transfer.</li>
+        <li>70 seats (#008–#077). Published, re-runnable draw from the Day 7 closing block hash on Robinhood Chain (Chain ID 4663), then direct owner transfer.</li>
         <li>Zero wallet connect, zero signatures, zero claim links.</li>
         <li>Eligibility is not a guaranteed seat. The exact closing block number will be recorded at close.</li>
       </ul>
@@ -132,7 +122,7 @@
     <div class="prose">
     <p>Token #001 is TigerWillCA, the 1/1 keystone. The other seventy-six are fox and tiger wizards, each painted with its own potion and mark.</p>
     <p><strong style="color:var(--gold);font-weight:600">Quiet Magic</strong> is the making of it: small work, done slowly, with the chain as the record. No public mint. Nothing to sign. Language is the wire. Space is the current.</p>
-    <p>Soft7 77 is independent art by TigerWillCA (Shaffer Network).</p>
+    <p>Soft7 77 is independent art by TigerWillCA.</p>
     </div>
   </section>
 
@@ -243,7 +233,7 @@ SOFTWARE.</pre>
   <div class="inner">
     <div class="brand">
       <a class="mark" href="./">Soft7 77</a>
-      <p>Independent art by TigerWillCA (Shaffer Network). Seventy-seven painted wizards on Robinhood Chain, CAR-pinned on IPFS.</p>
+      <p>Independent art by TigerWillCA. Seventy-seven painted wizards on Robinhood Chain, CAR-pinned on IPFS.</p>
     </div>
     <div>
       <h4>Explore</h4>
@@ -271,35 +261,6 @@ SOFTWARE.</pre>
   </div>
 </footer>
 
-<script>
-(function () {
-  var OPEN = Date.UTC(2026, 10, 27, 20, 0, 0);   // Fri, Nov 27, 2026, 12:00 PM PT
-  var CLOSE = Date.UTC(2026, 11, 4, 20, 0, 0);   // Fri, Dec 4, 2026, 12:00 PM PT
-  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-countdown]"));
-  if (!nodes.length) return;
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    var now = Date.now(), target, title, state, cls;
-    if (now < OPEN) { target = OPEN; title = "Opens in"; state = "Window set"; cls = ""; }
-    else if (now < CLOSE) { target = CLOSE; title = "Window open — closes in"; state = "Live now"; cls = "is-open"; }
-    else { target = null; title = "Snapshot closed"; state = "Fri, Dec 4 · 12:00 PM PT"; cls = "is-closed"; }
-    var t = target ? Math.max(0, Math.floor((target - now) / 1000)) : 0;
-    var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
-    nodes.forEach(function (el) {
-      el.classList.remove("is-open", "is-closed");
-      if (cls) el.classList.add(cls);
-      el.querySelector("[data-cd-title]").textContent = title;
-      el.querySelector("[data-cd-state]").textContent = state;
-      el.querySelector("[data-cd-d]").textContent = pad(d);
-      el.querySelector("[data-cd-h]").textContent = pad(h);
-      el.querySelector("[data-cd-m]").textContent = pad(m);
-      el.querySelector("[data-cd-s]").textContent = pad(s);
-    });
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-</script>
 <script src="clock.js" defer></script>
 <script src="channel.js" defer></script>
 <script src="tones/player.js" defer></script>
