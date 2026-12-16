@@ -418,7 +418,7 @@
           s.gate = true;
           save(s);
           render(s, false);
-          whisper("The gate was always open.");
+          whisper("The circle was always here.");
         }, 900);
       }
       el.addEventListener("pointerenter", arm);
@@ -440,7 +440,7 @@
           sg.gate = true;
           save(sg);
           render(sg, false);
-          whisper("The gate was always open.");
+          whisper("The circle was always here.");
         }
         return;
       }
