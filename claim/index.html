@@ -6,10 +6,10 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b0812">
 <title>Soft7 Seven Doors claim</title>
-<meta name="description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon Dec 21 12:00 PM PT; claim window closes Mon Jan 4 2027 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta name="description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Dec 21, 2026 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
 <link rel="canonical" href="https://tigerwillca.github.io/claim/">
 <meta property="og:title" content="Soft7 Seven Doors claim">
-<meta property="og:description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon Dec 21 12:00 PM PT; claim window closes Mon Jan 4 2027 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta property="og:description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Dec 21, 2026 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
 <meta property="og:image" content="https://tigerwillca.github.io/soft7/assets/og.jpg">
 <meta property="og:url" content="https://tigerwillca.github.io/claim/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0812'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F3C96B' font-family='Georgia'%3E7%3C/text%3E%3C/svg%3E">
@@ -31,6 +31,15 @@
 .claim-check .btns button{cursor:pointer;font:inherit;font-weight:700}
 .claim-check .note{margin:.6rem 0 0;text-align:center;font-size:.9rem;color:var(--mute,#b9b3c9);overflow-wrap:anywhere}
 .addr-slot{margin:1.1rem 0 0;padding:1rem;border:1px dashed #f3c96b;border-radius:14px;text-align:center;color:#f3c96b}
+.claim-steps{margin:.4rem auto 1rem;padding:0 0 0 1.4rem;max-width:34rem;text-align:left;display:grid;gap:.35rem}
+.claim-why{margin:.6rem 0 0;text-align:center;font-size:.9rem;color:var(--mute,#b9b3c9)}
+.claim-check .btns button,.claim-check .row button,.claim-addr a,nav.pair a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.claim-addr a,nav.pair a{padding:.4rem .5rem}
+@media (max-width:480px){
+  .claim-facts li{flex-direction:column;gap:.15rem}
+  .claim-facts .k{text-align:left}
+  .claim-facts .v{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -41,17 +50,17 @@
   <svg class="motif" viewBox="0 0 100 100" role="img" aria-label="Soft7 seven-point star"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="44" stroke="#a77bff" stroke-width="1.1"/><path d="M50,14L85.097,58.011L34.38,82.435L21.854,27.554L78.146,27.554L65.62,82.435L14.903,58.011Z" stroke="#f3c96b" stroke-width="1.5"/></g></svg>
   <p class="kicker">Soft7 · Seven Doors · Claim</p>
   <h1>The Soft7 Seven Doors claim</h1>
-  <p class="sub">For wallets chosen in the published, re-runnable draw. Access and recognition only.</p>
+  <p class="sub">Round one: for the 77 wallets chosen in the published, re-runnable draw. Access and recognition only.</p>
 </header>
 
 <div class="box">
   <ul class="claim-facts">
-    <li><span class="k">Opens</span><span class="v">Mon, Dec 14, 2026 · 12:00 PM PT</span></li>
-    <li><span class="k">Round one closes</span><span class="v">Mon Dec 21, 12:00 PM PT</span></li>
-    <li><span class="k">Claim window closes</span><span class="v">Mon Jan 4 2027, 12:00 PM PT</span></li>
+    <li><span class="k">Opens</span><span class="v">Mon, Dec 14, 2026 · 12:00 PM&nbsp;PT</span></li>
+    <li><span class="k">Round one closes</span><span class="v">Mon, Dec 21, 2026 · 12:00 PM&nbsp;PT</span></li>
+    <li><span class="k">Claim window ends</span><span class="v">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (for any later round)</span></li>
     <li><span class="k">Claim price</span><span class="v">0.04774 ETH</span></li>
-    <li><span class="k">Who can claim</span><span class="v">Only the 77 drawn wallets (of 797)</span></li>
-    <li><span class="k">Collection size</span><span class="v">7,777 (ids 1–77 are the claim set)</span></li>
+    <li><span class="k">Who can claim</span><span class="v">Only the 77 wallets drawn from the allowlist (797 eligible)</span></li>
+    <li><span class="k">Round one pieces</span><span class="v">77 pieces in round one, ids 1–77 (collection 7,777)</span></li>
     <li><span class="k">Limit</span><span class="v">One per wallet</span></li>
     <li><span class="k">Network</span><span class="v">Robinhood Chain (chain 4663)</span></li>
   </ul>
@@ -64,6 +73,12 @@
 
 <div class="box lookup claim-check" id="claim-check">
   <h2>Check your wallet and claim</h2>
+  <ol class="claim-steps">
+    <li>Connect the wallet you want to check, or paste its address and press Check.</li>
+    <li>If asked, switch to Robinhood Chain (chain 4663).</li>
+    <li>Read the result: it says whether the wallet was drawn in round one and whether it has already claimed.</li>
+    <li>If the claim button is on, press it and confirm in your wallet. The price is 0.04774 ETH plus network fees.</li>
+  </ol>
   <label for="wallet-input">Wallet address</label>
   <div class="row">
     <input id="wallet-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" aria-describedby="lookup-status">
@@ -75,7 +90,8 @@
     <button type="button" class="btn ghost" id="switch-btn" hidden>Switch to Robinhood Chain</button>
     <button type="button" class="btn" id="claim-btn" disabled>Claim (0.04774 ETH)</button>
   </div>
-  <p class="note" id="claim-note">The claim button turns on only for a drawn wallet that has not claimed yet, before Mon Dec 21, 12:00 PM PT, with that wallet connected on Robinhood Chain (chain 4663). Your wallet asks you to confirm and pay 0.04774 ETH plus network fees.</p>
+  <p class="claim-why">The claim button stays off until the drawn wallet is connected on Robinhood Chain (chain 4663), and it stays off once that wallet has claimed.</p>
+  <p class="note" id="claim-note">The claim button turns on only for a drawn wallet that has not claimed yet, before the round one close, Mon, Dec 21, 2026, 12:00 PM&nbsp;PT, with that wallet connected on Robinhood Chain (chain 4663). Round one winners claim before that close. The claim window ends Mon, Jan 4, 2027, 12:00 PM&nbsp;PT (for any later round). Your wallet asks you to confirm and pay 0.04774 ETH plus network fees.</p>
 </div>
 
 <div class="box">
@@ -86,7 +102,7 @@
   </ul>
 </div>
 
-<nav class="pair"><a href="../soft7/">← Soft7</a><span><a href="../soft7/holders/">Holders archive</a></span></nav>
+<nav class="pair"><a href="../soft7/">← Soft7</a><span><a href="../soft7/holders/">Soft7 holders archive</a></span></nav>
 <footer>
   <p>Claims are signed in your own wallet. This page never holds keys. Robinhood Chain 4663.</p>
 </footer>

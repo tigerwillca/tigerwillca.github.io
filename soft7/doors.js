@@ -89,7 +89,7 @@
     var btns = $all("[data-door]", poll);
     var status = poll.querySelector("[data-poll-status]");
     var note = poll.querySelector("[data-poll-note]");
-    var SEALED = "Your vote is sealed. The tally opens when the door does.";
+    var SEALED = "Your vote is saved. The tally opens when the clan is revealed.";
     var voted = null;
 
     function store(get, v) {
@@ -113,7 +113,7 @@
       var done = function () {
         chosen.classList.remove("is-unlocking");
         chosen.classList.add("is-unlocked");
-        var tag = chosen.querySelector(".door-tag"); if (tag) tag.textContent = "Your door";
+        var tag = chosen.querySelector(".door-tag"); if (tag) tag.textContent = "Your pick";
         if (status) status.textContent = SEALED;
         if (note) note.textContent = "Saved on this device only. No wallet, no email.";
       };

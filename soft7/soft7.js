@@ -150,7 +150,7 @@
       save(s);
       if (s.run === 7) {
         blink();
-        reach(1, "Soft7 is the first door.");
+        reach(1, "Soft7 is the first step.");
       }
       return;
     }
@@ -399,7 +399,7 @@
           s.taps = 0;
           save(s);
           blink();
-          if (s.step < 1) reach(1, "Soft7 is the first door.");
+          if (s.step < 1) reach(1, "Soft7 is the first step.");
         }
       });
     });
