@@ -101,7 +101,10 @@
   var SELECTOR = "b391c508"; // claim(bytes32[])
   var CLAIMED_SEL = "c884ef83"; // claimed(address) -> bool
   var ROUND1_DEADLINE = 1797883200; // Mon Dec 21 2026 12:00 PM PT
+  var CLAIM_CLOSE = 1799092800; // Mon Jan 4 2027 12:00 PM PT
   var proofs = null, proofsErr = null;
+  var chainTime = null; // latest block timestamp from the RPC; null = RPC time unavailable, fall back to browser clock
+  var busy = false; // true while a claim is being checked, sent or waiting for its receipt
   var account = null, chainId = null, target = null, targetProof = null, claimedState = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -133,7 +136,61 @@
     statusEl.textContent = text;
     statusEl.className = "status" + (cls ? " " + cls : "");
   }
-  function nowSec() { return Math.floor(Date.now() / 1000); }
+  function nowSec() { return chainTime !== null ? chainTime : Math.floor(Date.now() / 1000); }
+  function readChainTime() {
+    return rpc("eth_getBlockByNumber", ["latest", false]).then(function (b) {
+      var t = b && b.timestamp ? parseInt(b.timestamp, 16) : NaN;
+      chainTime = isFinite(t) && t > 0 ? t : null;
+    }).catch(function () { chainTime = null; });
+  }
+  // raw JSON-RPC call that keeps the error object (revert data) instead of throwing
+  function rpcRaw(method, params) {
+    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
+      .then(function (r) { return r.json(); });
+  }
+  var REVERT_TEXT = {
+    "646cf558": "This wallet has already claimed.",
+    "f7760f25": "The claim price must be exactly 0.04774 ETH.",
+    "7ca55c77": "This wallet's proof was not accepted for the current round, so it cannot claim.",
+    "c8fbed56": "Round one has closed.",
+    "f6e85041": "The claim window has closed.",
+    "6b687806": "The claim has not opened yet.",
+    "bb8f7231": "The contract is not in the claim phase.",
+    "bccf9d53": "No claim round is active.",
+    "8e3fbae9": "All 77 claim spots have been claimed."
+  };
+  function revertSelector(err) {
+    var d = err && err.data;
+    if (d && typeof d === "object") d = d.data || (d.originalError && d.originalError.data);
+    if (typeof d !== "string" || !/^0x[0-9a-fA-F]{8}/.test(d)) {
+      var m = err && typeof err.message === "string" ? err.message.match(/0x[0-9a-fA-F]{8}/) : null;
+      d = m ? m[0] : "";
+    }
+    return d ? d.slice(2, 10).toLowerCase() : "";
+  }
+  // Simulate the claim first (eth_call, then eth_estimateGas) so a known failure is shown
+  // before the wallet asks for a signature and no gas is spent.
+  function preflight(tx) {
+    var call = { from: tx.from, to: tx.to, value: tx.value, data: tx.data };
+    return rpcRaw("eth_call", [call, "latest"]).then(function (j) {
+      if (j.error) return { ok: false, text: REVERT_TEXT[revertSelector(j.error)] || null };
+      return rpcRaw("eth_estimateGas", [call]).then(function (g) {
+        if (g.error) return { ok: false, text: REVERT_TEXT[revertSelector(g.error)] || null };
+        return { ok: true };
+      });
+    }).catch(function () { return { ok: true, unchecked: true }; }); // RPC unreachable: let the wallet try
+  }
+  function waitReceipt(hash, tries) {
+    tries = tries || 0;
+    return rpcRaw("eth_getTransactionReceipt", [hash]).then(function (j) {
+      if (j && j.result && j.result.blockNumber) return j.result;
+      throw new Error("pending");
+    }).catch(function () {
+      if (tries >= 200) return null; // about 10 minutes
+      return new Promise(function (res) { setTimeout(res, 3000); }).then(function () { return waitReceipt(hash, tries + 1); });
+    });
+  }
 
   function rpc(method, params) {
     return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
@@ -155,9 +212,12 @@
     if (!eligible && target) reasons.push("wallet not drawn");
     if (claimedState === true) reasons.push("already claimed");
     if (account && chainId !== CHAIN_HEX) reasons.push("switch to Robinhood Chain");
-    if (nowSec() >= ROUND1_DEADLINE) reasons.push("round one has closed");
+    if (nowSec() >= CLAIM_CLOSE) reasons.push("the claim window has closed");
+    else if (nowSec() >= ROUND1_DEADLINE) reasons.push("round one has closed");
+    if (busy) reasons.push("claim in progress");
     var ok = eligible && claimedState !== true && !!account &&
-      account.toLowerCase() === (target || "").toLowerCase() && chainId === CHAIN_HEX && nowSec() < ROUND1_DEADLINE;
+      account.toLowerCase() === (target || "").toLowerCase() && chainId === CHAIN_HEX &&
+      nowSec() < ROUND1_DEADLINE && nowSec() < CLAIM_CLOSE && !busy;
     claimBtn.disabled = !ok;
     switchBtn.hidden = !(account && chainId !== CHAIN_HEX);
     connectBtn.textContent = account ? "Connected " + account.slice(0, 6) + "…" + account.slice(-4) : "Connect wallet";
@@ -165,6 +225,9 @@
   }
 
   function check(addr) {
+    return readChainTime().then(function () { return checkWithTime(addr); });
+  }
+  function checkWithTime(addr) {
     target = null; targetProof = null; claimedState = null;
     if (!isAddr(addr)) { setStatus("That is not a valid wallet address. Use 0x followed by 40 hex characters."); refresh(); return Promise.resolve(); }
     if (proofsErr) { setStatus("The round one list could not be loaded. Reload the page to try again."); refresh(); return Promise.resolve(); }
@@ -222,18 +285,42 @@
   $("lookup-btn").addEventListener("click", function () { check(input.value.trim()); });
   input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); check(input.value.trim()); } });
 
+  function finish(msg) {
+    busy = false;
+    var a = account;
+    return (a && target && a.toLowerCase() === target.toLowerCase() ? check(a) : readChainTime()).then(function () {
+      if (msg) note.textContent = msg;
+      refresh();
+    });
+  }
+
   claimBtn.addEventListener("click", function () {
     refresh();
-    if (claimBtn.disabled) return;
+    if (claimBtn.disabled || busy) return;
     var e = eth(); if (!e) return;
-    var tx;
-    try { tx = buildTx(account, targetProof); } catch (err) { note.textContent = "Could not build the claim."; return; }
+    var tx, from = account;
+    try { tx = buildTx(from, targetProof); } catch (err) { note.textContent = "Could not build the claim."; return; }
+    busy = true;
     claimBtn.disabled = true;
-    e.request({ method: "eth_sendTransaction", params: [tx] }).then(function (hash) {
-      note.textContent = "Claim sent. Transaction: " + hash;
-    }).catch(function (err) {
-      note.textContent = "Claim was not sent" + (err && err.message ? ": " + err.message : ".");
-    }).then(refresh);
+    note.textContent = "Checking the claim…";
+    preflight(tx).then(function (pf) {
+      if (!pf.ok) {
+        return finish((pf.text || "The claim would fail, so it was not sent.") + " Nothing was sent.");
+      }
+      note.textContent = "Confirm the claim in your wallet…";
+      return e.request({ method: "eth_sendTransaction", params: [tx] }).then(function (hash) {
+        note.textContent = "Waiting for confirmation… Transaction: " + hash;
+        refresh();
+        return waitReceipt(hash).then(function (rc) {
+          if (!rc) return finish("Still waiting for confirmation. Transaction: " + hash + ". Check this wallet again later.");
+          if (BigInt(rc.status) === 1n) return finish("Claim confirmed. Transaction: " + hash);
+          return finish("Claim failed: the transaction did not go through. Transaction: " + hash);
+        });
+      }).catch(function (err) {
+        var known = REVERT_TEXT[revertSelector(err)];
+        return finish(known ? known + " Nothing was sent." : "Claim was not sent" + (err && err.message ? ": " + err.message : "."));
+      });
+    });
   });
 
   fetch("proofs-r1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -247,11 +334,11 @@
       return syncWallet();
     }).then(refresh);
 
-  setInterval(refresh, 30000);
+  setInterval(function () { readChainTime().then(refresh); }, 30000);
 
   // read-only helpers for local verification
   window.__claim = { encodeClaim: encodeClaim, buildTx: buildTx, findProof: findProof, check: check,
-    state: function () { return { account: account, chainId: chainId, target: target, eligible: !!targetProof, claimed: claimedState, disabled: claimBtn.disabled }; } };
+    state: function () { return { account: account, chainId: chainId, target: target, eligible: !!targetProof, claimed: claimedState, disabled: claimBtn.disabled, chainTime: chainTime, busy: busy }; } };
 })();
 </script>
 </body>
