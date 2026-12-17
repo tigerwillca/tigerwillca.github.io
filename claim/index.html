@@ -6,10 +6,10 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b0812">
 <title>Soft7 Seven Doors claim</title>
-<meta name="description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Dec 21, 2026 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta name="description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Jan 4, 2027 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
 <link rel="canonical" href="https://tigerwillca.github.io/claim/">
 <meta property="og:title" content="Soft7 Seven Doors claim">
-<meta property="og:description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Dec 21, 2026 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta property="og:description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Jan 4, 2027 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
 <meta property="og:image" content="https://tigerwillca.github.io/soft7/assets/og.jpg">
 <meta property="og:url" content="https://tigerwillca.github.io/claim/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0812'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F3C96B' font-family='Georgia'%3E7%3C/text%3E%3C/svg%3E">
@@ -56,7 +56,7 @@
 <div class="box">
   <ul class="claim-facts">
     <li><span class="k">Opens</span><span class="v">Mon, Dec 14, 2026 · 12:00 PM&nbsp;PT</span></li>
-    <li><span class="k">Round one closes</span><span class="v">Mon, Dec 21, 2026 · 12:00 PM&nbsp;PT</span></li>
+    <li><span class="k">Round one closes</span><span class="v">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT</span></li>
     <li><span class="k">Claim window ends</span><span class="v">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (for any later round)</span></li>
     <li><span class="k">Claim price</span><span class="v">0.04774 ETH</span></li>
     <li><span class="k">Who can claim</span><span class="v">Only the 77 wallets drawn from the allowlist (797 eligible)</span></li>
@@ -91,7 +91,7 @@
     <button type="button" class="btn" id="claim-btn" disabled>Claim (0.04774 ETH)</button>
   </div>
   <p class="claim-why">The claim button stays off until the drawn wallet is connected on Robinhood Chain (chain 4663), and it stays off once that wallet has claimed.</p>
-  <p class="note" id="claim-note">The claim button turns on only for a drawn wallet that has not claimed yet, before the round one close, Mon, Dec 21, 2026, 12:00 PM&nbsp;PT, with that wallet connected on Robinhood Chain (chain 4663). Round one winners claim before that close. The claim window ends Mon, Jan 4, 2027, 12:00 PM&nbsp;PT (for any later round). Your wallet asks you to confirm and pay 0.04774 ETH plus network fees.</p>
+  <p class="note" id="claim-note">The claim button turns on only for a drawn wallet that has not claimed yet, before the round one close, Mon, Jan 4, 2027, 12:00 PM&nbsp;PT, with that wallet connected on Robinhood Chain (chain 4663). Round one winners claim before that close. The claim window ends Mon, Jan 4, 2027, 12:00 PM&nbsp;PT (for any later round). Your wallet asks you to confirm and pay 0.04774 ETH plus network fees.</p>
 </div>
 
 <div class="box">
@@ -116,7 +116,7 @@
   var VALUE_HEX = "0xa99b46ed93c000"; // 47740000000000000 wei = 0.04774 ETH
   var SELECTOR = "b391c508"; // claim(bytes32[])
   var CLAIMED_SEL = "c884ef83"; // claimed(address) -> bool
-  var ROUND1_DEADLINE = 1797883200; // Mon Dec 21 2026 12:00 PM PT
+  var ROUND1_DEADLINE = 1799092800; // Mon Jan 4 2027 12:00 PM PT (on-chain claimClose)
   var CLAIM_CLOSE = 1799092800; // Mon Jan 4 2027 12:00 PM PT
   var proofs = null, proofsErr = null;
   var chainTime = null; // latest block timestamp from the RPC; null = RPC time unavailable, fall back to browser clock
