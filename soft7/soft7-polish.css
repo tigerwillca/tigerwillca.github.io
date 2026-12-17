@@ -1,0 +1,77 @@
+/* Soft7 visual polish (staged Dec 17 2026, not pushed). Presentation only: no copy, dates or links changed.
+   Loaded only by soft7/index.html and soft7/back.html, after soft7.css and soft7-launch.css. */
+
+/* 1. Clan doors ("Which clan comes next?"): more air around each door symbol, framed like a piece */
+.poll-grid { gap: 1.2rem; }
+.door-btn, .door-lock { padding: 1.6rem 1rem 1.35rem; gap: .85rem; }
+.door-frame {
+  box-shadow: 0 0 0 5px rgba(5, 7, 10, .6), 0 0 0 6px rgba(243, 201, 107, .24), 0 12px 28px rgba(0, 0, 0, .45);
+}
+.door-lock .door-frame { box-shadow: 0 0 0 5px rgba(5, 7, 10, .6), 0 0 0 6px rgba(155, 123, 255, .3), 0 12px 28px rgba(0, 0, 0, .45); }
+.door-btn:hover .door-frame { box-shadow: 0 0 0 5px rgba(5, 7, 10, .6), 0 0 0 6px rgba(243, 201, 107, .5), 0 14px 32px rgba(0, 0, 0, .5); }
+.door-btn { transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.door-btn:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 1px rgba(243, 201, 107, .12); }
+@media (max-width: 900px) {
+  .poll-grid { gap: .9rem; }
+  .door-btn { padding: 1.35rem .8rem 1.2rem; }
+  .door-lock { padding: 1.1rem .9rem; }
+}
+
+/* 2. Seven-clan tracker (front page hero + back page hero): wider gaps, medallion ring around each symbol */
+.door-tracker { gap: .7rem; max-width: 37rem; }
+.door-tracker li { gap: .45rem; }
+.door-tracker .dn { box-shadow: 0 0 0 3px rgba(5, 7, 10, .55), 0 0 0 4px rgba(244, 239, 230, .1); }
+.door-tracker .is-open .dn { box-shadow: 0 0 0 3px rgba(5, 7, 10, .55), 0 0 0 4px rgba(243, 201, 107, .38), 0 0 20px 3px rgba(243, 201, 107, .5); }
+.door-tracker .is-seventh .dn { box-shadow: 0 0 0 3px rgba(5, 7, 10, .55), 0 0 0 4px rgba(155, 123, 255, .22); }
+@media (max-width: 560px) { .door-tracker { gap: .3rem; } }
+
+/* 3. Gallery "Seven of seventy-seven": each painting matted inside its frame, wider gutter */
+.gallery { gap: 16px; }
+.card {
+  padding: 6px; background: #0b0810;
+  box-shadow: 0 0 0 1px rgba(243, 201, 107, .2), 0 10px 26px rgba(0, 0, 0, .38);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.card img { border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(244, 239, 230, .06); }
+.card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(243, 201, 107, .55), 0 16px 34px rgba(0, 0, 0, .5), 0 0 26px rgba(128, 78, 196, .18); }
+.card .tag { left: 14px; bottom: 14px; border: 1px solid rgba(243, 201, 107, .22); }
+@media (max-width: 900px) { .gallery { gap: 14px; } }
+@media (max-width: 560px) {
+  .gallery { gap: 12px; }
+  .gallery .card:last-child { width: calc((100% - 12px) / 2); }
+  .card { padding: 5px; }
+}
+
+/* 4. Origin lead-clan paintings: matted frame, wider gap between the pair */
+.pol-leads { gap: 1.25rem; }
+.pol-lead {
+  padding: 7px;
+  background: #0b0810;
+  box-shadow: 0 0 0 1px rgba(243, 201, 107, .16), 0 0 40px rgba(243, 201, 107, .07), 0 18px 40px rgba(0, 0, 0, .4);
+}
+.pol-lead img { border-radius: calc(var(--radius) - 6px); }
+.pol-lead figcaption { left: 7px; right: 7px; bottom: 7px; border-radius: 0 0 calc(var(--radius) - 6px) calc(var(--radius) - 6px); }
+@media (max-width: 560px) { .pol-leads { gap: .8rem; } .pol-lead { padding: 5px; } .pol-lead figcaption { left: 5px; right: 5px; bottom: 5px; } }
+
+/* 5. Hero painting #001: crisper edge and a slightly deeper frame glow */
+.hero-stage .hero-art img {
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .6), 0 0 120px rgba(128, 78, 196, .32), 0 0 60px rgba(243, 201, 107, .16), 0 0 0 1px rgba(243, 201, 107, .34), inset 0 0 0 1px rgba(244, 239, 230, .05);
+}
+
+/* 6. Link and control hover / focus states */
+.site-nav a, .site-footer a, .inline-link, .mark { transition: color .18s ease, border-color .18s ease; }
+.site-footer a:hover { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+.copy-addr, .btn { transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.dig > summary { transition: background .18s ease; border-radius: var(--radius-sm); }
+.dig > summary:hover { background: rgba(243, 201, 107, .05); }
+.site-nav .nav-more > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* 7. Typography rhythm */
+.section-head h2 { text-wrap: balance; }
+.sub, .section-head .sub { text-wrap: pretty; }
+h1, .back-hero h1 { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .door-btn, .btn, .copy-addr { transition: none; }
+  .card:hover, .card:focus-visible { transform: none; }
+}
