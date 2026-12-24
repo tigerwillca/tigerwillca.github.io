@@ -6,10 +6,10 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b0812">
 <title>Soft7 Seven Doors claim</title>
-<meta name="description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Jan 4, 2027 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta name="description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. Round two runs until Mon, Dec 28, 2026 · 12:00 PM PT; final window through Mon, Jan 4, 2027 · 12:00 PM PT if round three runs. Claim price 0.04774 ETH.">
 <link rel="canonical" href="https://tigerwillca.github.io/claim/">
 <meta property="og:title" content="Soft7 Seven Doors claim">
-<meta property="og:description" content="The Soft7 Seven Doors claim opens Mon, Dec 14, 2026 · 12:00 PM PT. Round one closes Mon, Jan 4, 2027 · 12:00 PM PT; claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH. Only the 77 drawn wallets of 797 can claim.">
+<meta property="og:description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. Round two runs until Mon, Dec 28, 2026 · 12:00 PM PT; final window through Mon, Jan 4, 2027 · 12:00 PM PT if round three runs. Claim price 0.04774 ETH.">
 <meta property="og:image" content="https://tigerwillca.github.io/soft7/assets/og.jpg">
 <meta property="og:url" content="https://tigerwillca.github.io/claim/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0812'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F3C96B' font-family='Georgia'%3E7%3C/text%3E%3C/svg%3E">
@@ -26,6 +26,7 @@
 .claim-addr a{color:#f3c96b}
 .claim-check{margin:1rem 0 0}
 .claim-check [hidden]{display:none!important}
+.claim-facts [hidden]{display:none!important}
 .claim-check .status{margin:.9rem 0 0;text-align:center}
 .claim-check .status .ok{color:#b8f0a8}.claim-check .status .bad{color:#ffb3b3}
 .claim-check .btns button{cursor:pointer;font:inherit;font-weight:700}
@@ -33,6 +34,8 @@
 .addr-slot{margin:1.1rem 0 0;padding:1rem;border:1px dashed #f3c96b;border-radius:14px;text-align:center;color:#f3c96b}
 .claim-steps{margin:.4rem auto 1rem;padding:0 0 0 1.4rem;max-width:34rem;text-align:left;display:grid;gap:.35rem}
 .claim-why{margin:.6rem 0 0;text-align:center;font-size:.9rem;color:var(--mute,#b9b3c9)}
+.round-banner{margin:1rem 0 0;padding:.85rem 1rem;border-radius:14px;border:1px solid rgba(243,201,107,.35);background:rgba(243,201,107,.08);text-align:center;font-size:.95rem;color:#fff2d2}
+.funding-box a{color:#f3c96b}
 .claim-check .btns button,.claim-check .row button,.claim-addr a,nav.pair a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .claim-addr a,nav.pair a{padding:.4rem .5rem}
 @media (max-width:480px){
@@ -50,18 +53,18 @@
   <svg class="motif" viewBox="0 0 100 100" role="img" aria-label="Soft7 seven-point star"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="44" stroke="#a77bff" stroke-width="1.1"/><path d="M50,14L85.097,58.011L34.38,82.435L21.854,27.554L78.146,27.554L65.62,82.435L14.903,58.011Z" stroke="#f3c96b" stroke-width="1.5"/></g></svg>
   <p class="kicker">Soft7 · Seven Doors · Claim</p>
   <h1>The Soft7 Seven Doors claim</h1>
-  <p class="sub">Round one: for the 77 wallets chosen in the published, re-runnable draw. Access and recognition only.</p>
+  <p class="sub">Allowlist claim on Robinhood Chain (chain 4663). Status, active round, and deadline are read live from the contract. Access and recognition only.</p>
 </header>
 
 <div class="box">
+  <p class="round-banner" id="round-banner" role="status" aria-live="polite">Reading active round and deadline from Robinhood Chain (chain 4663)…</p>
   <ul class="claim-facts">
-    <li><span class="k">Opens</span><span class="v">Mon, Dec 14, 2026 · 12:00 PM&nbsp;PT</span></li>
-    <li><span class="k">Round one closes</span><span class="v">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT</span></li>
-    <li><span class="k">Claim window ends</span><span class="v">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (for any later round)</span></li>
-    <li><span class="k">Claim price</span><span class="v">0.04774 ETH</span></li>
-    <li><span class="k">Who can claim</span><span class="v">Only the 77 wallets drawn from the allowlist (797 eligible)</span></li>
-    <li><span class="k">Round one pieces</span><span class="v">77 pieces in round one, ids 1–77 (collection 7,777)</span></li>
-    <li><span class="k">Limit</span><span class="v">One per wallet</span></li>
+    <li><span class="k">Round one</span><span class="v">Closed Mon, Dec 21, 2026 · 12:00 PM&nbsp;PT</span></li>
+    <li><span class="k">Round two</span><span class="v">Until Mon, Dec 28, 2026 · 12:00 PM&nbsp;PT, if set on-chain</span></li>
+    <li id="r2-list-row" hidden><span class="k">Round two list</span><span class="v" id="r2-list-text"></span></li>
+    <li><span class="k">Final window</span><span class="v">Through Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (if round three runs)</span></li>
+    <li><span class="k">Claim price</span><span class="v">0.04774 ETH + gas</span></li>
+    <li><span class="k">Claim supply</span><span class="v">Ids 1–77 (one per wallet, collection 7,777)</span></li>
     <li><span class="k">Network</span><span class="v">Robinhood Chain (chain 4663)</span></li>
   </ul>
   <div class="addr-slot claim-addr">
@@ -76,35 +79,41 @@
   <ol class="claim-steps">
     <li>Connect the wallet you want to check, or paste its address and press Check.</li>
     <li>If asked, switch to Robinhood Chain (chain 4663).</li>
-    <li>Read the result: it says whether the wallet was drawn in round one and whether it has already claimed.</li>
-    <li>If the claim button is on, press it and confirm in your wallet. The price is 0.04774 ETH plus network fees.</li>
+    <li>Make sure your wallet holds at least 0.04774 ETH plus a small amount of ETH for gas on Robinhood Chain.</li>
+    <li id="step-4">The page reads the active round from the contract. If that round is open and your wallet is eligible and unclaimed, press Claim and confirm in your wallet. If the round is closed, the claim button stays off.</li>
   </ol>
   <label for="wallet-input">Wallet address</label>
   <div class="row">
     <input id="wallet-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" aria-describedby="lookup-status">
     <button type="button" id="lookup-btn">Check</button>
   </div>
-  <p class="status" id="lookup-status" role="status" aria-live="polite">Enter a wallet address, or connect a wallet, to check round one eligibility.</p>
+  <p class="status" id="lookup-status" role="status" aria-live="polite">Enter a wallet address, or connect a wallet, to check eligibility for the active round.</p>
   <div class="btns">
     <button type="button" class="btn ghost" id="connect-btn">Connect wallet</button>
     <button type="button" class="btn ghost" id="switch-btn" hidden>Switch to Robinhood Chain</button>
     <button type="button" class="btn" id="claim-btn" disabled>Claim (0.04774 ETH)</button>
   </div>
-  <p class="claim-why">The claim button stays off until the drawn wallet is connected on Robinhood Chain (chain 4663), and it stays off once that wallet has claimed.</p>
-  <p class="note" id="claim-note">The claim button turns on only for a drawn wallet that has not claimed yet, before the round one close, Mon, Jan 4, 2027, 12:00 PM&nbsp;PT, with that wallet connected on Robinhood Chain (chain 4663). Round one winners claim before that close. The claim window ends Mon, Jan 4, 2027, 12:00 PM&nbsp;PT (for any later round). Your wallet asks you to confirm and pay 0.04774 ETH plus network fees.</p>
+  <p class="claim-why" id="claim-why">The claim button turns on only when the active round read from the contract is open, that round's proof list matches the contract root, and the eligible wallet is connected on Robinhood Chain (chain 4663) with enough ETH. If the active round is closed, the button stays off.</p>
+  <p class="note" id="claim-note">Reading contract state…</p>
+</div>
+
+<div class="box funding-box">
+  <h2>Need ETH on Robinhood Chain?</h2>
+  <p>Claims require <strong>0.04774 ETH</strong> plus a small gas fee on <strong>Robinhood Chain (chain 4663)</strong>. To move ETH from Ethereum mainnet to Robinhood Chain, use the canonical Arbitrum bridge (~10 minutes) or a supported fast bridge (such as Relay, Across, or Stargate) listed in the official <a href="https://docs.robinhood.com/chain/bridging" rel="noopener noreferrer" target="_blank">Robinhood Chain bridging documentation</a>.</p>
 </div>
 
 <div class="box">
   <h2>Before you claim</h2>
   <ul class="safe">
-    <li>Only claim from the contract address shown on this page.</li>
+    <li>Only claim from the contract address shown on this page: <code>0x96caDabAF413CfcE9ad6099b20b4099170958E6B</code>.</li>
     <li>Soft7 will never DM you first. Never share your seed phrase.</li>
   </ul>
 </div>
 
 <nav class="pair"><a href="../soft7/">← Soft7</a><span><a href="../soft7/holders/">Soft7 holders archive</a></span></nav>
 <footer>
-  <p>Claims are signed in your own wallet. This page never holds keys. Robinhood Chain 4663.</p>
+  <p>Claims are signed in your own wallet. This page never holds keys. Built on Robinhood Chain, not a Robinhood product.</p>
+  <p>Credits: Tesla, Alfred, Igor, Rise, Metatron.</p>
 </footer>
 </main>
 <script>
@@ -113,21 +122,174 @@
   var CONTRACT = "0x96caDabAF413CfcE9ad6099b20b4099170958E6B";
   var CHAIN_HEX = "0x1237"; // 4663
   var RPC = "https://rpc.mainnet.chain.robinhood.com";
-  var VALUE_HEX = "0xa99b46ed93c000"; // 47740000000000000 wei = 0.04774 ETH
-  var SELECTOR = "b391c508"; // claim(bytes32[])
-  var CLAIMED_SEL = "c884ef83"; // claimed(address) -> bool
-  var ROUND1_DEADLINE = 1799092800; // Mon Jan 4 2027 12:00 PM PT (on-chain claimClose)
-  var CLAIM_CLOSE = 1799092800; // Mon Jan 4 2027 12:00 PM PT
-  var proofs = null, proofsErr = null;
-  var chainTime = null; // latest block timestamp from the RPC; null = RPC time unavailable, fall back to browser clock
-  var busy = false; // true while a claim is being checked, sent or waiting for its receipt
-  var account = null, chainId = null, target = null, targetProof = null, claimedState = null;
+  var CLAIM_PRICE_WEI = 47740000000000000n; // 0.04774 ETH
+  // ROUND2_OPTION: set at deploy to the option Tesla signs. "A" or "B".
+  // Anything else leaves the "Round two list" row hidden.
+  var ROUND2_OPTION = "B";
+  var ROUND2_LIST_TEXT = {
+    A: "The wallets drawn for round one",
+    B: "The wallets drawn for round one, plus newly drawn wallets. Claim spots go first come, first served."
+  };
+  var VALUE_HEX = "0xa99b46ed93c000";
+  var SEL = {
+    claim: "b391c508",             // claim(bytes32[])
+    claimed: "c884ef83",           // claimed(address)
+    currentRound: "8a19c8bc",      // currentRound()
+    effectiveDeadline: "0f1570af", // effectiveDeadline(uint8)
+    winnersRoot: "9082cade",       // winnersRoot(uint8)
+    claimOpen: "4b8bcb58",         // claimOpen()
+    claimClose: "3fe0976b",        // claimClose()
+    claimMinted: "f4cda477",       // claimMinted()
+    phase: "b1c9fe6e"              // phase()
+  };
+
+  var chain = {
+    loaded: false,
+    error: null,
+    time: null,
+    phase: null,
+    currentRound: 0,
+    roundDeadline: 0,
+    claimOpen: 0,
+    claimClose: 0,
+    claimMinted: 0,
+    winnersRoot: null
+  };
+  var proofs = null, proofsRound = 0, proofsErr = null, proofsRootMismatch = false;
+  var account = null, chainId = null, target = null, targetProof = null, claimedState = null, walletBalanceWei = null, busy = false;
 
   var $ = function (id) { return document.getElementById(id); };
   var input = $("wallet-input"), statusEl = $("lookup-status"), claimBtn = $("claim-btn"),
-      connectBtn = $("connect-btn"), switchBtn = $("switch-btn"), note = $("claim-note");
+      connectBtn = $("connect-btn"), switchBtn = $("switch-btn"), note = $("claim-note"),
+      banner = $("round-banner"), step4 = $("step-4"), why = $("claim-why");
 
+  function roundClosedLabel() {
+    if (!chain.loaded) return "Claim (0.04774 ETH)";
+    if (chain.time >= chain.claimClose) return "Claim window closed";
+    if (chain.claimMinted >= 77) return "All claim spots claimed";
+    if (chain.currentRound >= 1 && chain.time >= chain.roundDeadline) return "Round " + roundWord(chain.currentRound) + " closed";
+    if (chain.time < chain.claimOpen) return "Claim not open yet";
+    return "Claim not open";
+  }
+
+  function updateLiveCopy() {
+    if (!step4 || !why) return;
+    if (!chain.loaded) {
+      step4.textContent = "The page could not read the active round from the contract. Reload to try again. The claim button stays off until the round is read.";
+      return;
+    }
+    if (isRoundOpenNow()) {
+      step4.textContent = "Round " + roundWord(chain.currentRound) + " is open until " + fmtPt(chain.roundDeadline) + ". If your wallet is on the round " + roundWord(chain.currentRound) + " list and has not claimed, press Claim and confirm in your wallet. The price is 0.04774 ETH plus network fees.";
+      why.textContent = "Round " + chain.currentRound + " is open. The claim button turns on only when this round's proof list matches the contract root and the eligible wallet is connected on Robinhood Chain (chain 4663) with enough ETH.";
+    } else if (chain.time >= chain.claimClose) {
+      step4.textContent = "The claim window closed " + fmtPt(chain.claimClose) + ", so the claim button stays off. You can still check a wallet's status.";
+      why.textContent = "The claim window has closed. The claim button stays off.";
+    } else if (chain.currentRound >= 1 && chain.time >= chain.roundDeadline) {
+      step4.textContent = "Round " + chain.currentRound + " closed " + fmtPt(chain.roundDeadline) + ", so the claim button stays off for now. You can still check a wallet. If a later round is set on-chain, this page follows it and the button can turn on again for eligible wallets.";
+      why.textContent = "Round " + chain.currentRound + " closed " + fmtPt(chain.roundDeadline) + ". The claim button stays off until a later round is open on-chain.";
+    } else {
+      step4.textContent = "Round " + chain.currentRound + " is not open on-chain right now, so the claim button stays off. You can still check a wallet.";
+      why.textContent = "The active round is not open on-chain. The claim button stays off.";
+    }
+  }
+
+  var ROUND_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven"];
+  function roundWord(n) { return ROUND_WORDS[n] || String(n); }
+  function showRoundTwoList() {
+    var row = $("r2-list-row"), txt = $("r2-list-text");
+    if (!row || !txt) return;
+    var t = ROUND2_LIST_TEXT[ROUND2_OPTION];
+    if (t) { txt.textContent = t; row.hidden = false; } else { row.hidden = true; }
+  }
   function isAddr(a) { return /^0x[0-9a-fA-F]{40}$/.test(a || ""); }
+  function u256Hex(n) { return BigInt(n).toString(16).padStart(64, "0"); }
+  function fmtPt(sec) {
+    if (!sec) return "—";
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles",
+        weekday: "short", month: "short", day: "numeric", year: "numeric",
+        hour: "numeric", minute: "2-digit"
+      }).format(new Date(sec * 1000)) + " PT";
+    } catch (_) {
+      return new Date(sec * 1000).toUTCString();
+    }
+  }
+  function fmtEth(wei) {
+    if (wei === null || wei === undefined) return "";
+    var whole = wei / 1000000000000000000n;
+    var frac = (wei % 1000000000000000000n).toString().padStart(18, "0").slice(0, 5);
+    return whole.toString() + "." + frac;
+  }
+
+  function rpcRaw(method, params) {
+    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
+      .then(function (r) { return r.json(); });
+  }
+  function rpc(method, params) {
+    return rpcRaw(method, params).then(function (j) {
+      if (j.error) throw new Error(j.error.message || "RPC error");
+      return j.result;
+    });
+  }
+  function ethCall(data) {
+    return rpc("eth_call", [{ to: CONTRACT, data: data }, "latest"]);
+  }
+
+  function readOnChainState() {
+    return Promise.all([
+      rpc("eth_getBlockByNumber", ["latest", false]),
+      ethCall("0x" + SEL.currentRound),
+      ethCall("0x" + SEL.claimOpen),
+      ethCall("0x" + SEL.claimClose),
+      ethCall("0x" + SEL.phase),
+      ethCall("0x" + SEL.claimMinted)
+    ]).then(function (res) {
+      var blk = res[0];
+      chain.time = blk && blk.timestamp ? parseInt(blk.timestamp, 16) : null;
+      chain.currentRound = Number(BigInt(res[1]));
+      chain.claimOpen = Number(BigInt(res[2]));
+      chain.claimClose = Number(BigInt(res[3]));
+      chain.phase = Number(BigInt(res[4]));
+      chain.claimMinted = Number(BigInt(res[5]));
+      if (chain.currentRound > 0) {
+        var rArg = u256Hex(chain.currentRound);
+        return Promise.all([
+          ethCall("0x" + SEL.effectiveDeadline + rArg),
+          ethCall("0x" + SEL.winnersRoot + rArg)
+        ]).then(function (r2) {
+          chain.roundDeadline = Number(BigInt(r2[0]));
+          chain.winnersRoot = String(r2[1]).toLowerCase();
+          chain.loaded = true;
+          chain.error = null;
+        });
+      }
+      chain.roundDeadline = 0;
+      chain.winnersRoot = null;
+      chain.loaded = true;
+      chain.error = null;
+    }).catch(function (e) {
+      chain.loaded = false;
+      chain.error = e;
+    });
+  }
+
+  function loadProofsForCurrentRound() {
+    var r = chain.currentRound;
+    if (!r || r === proofsRound && proofs) return Promise.resolve();
+    proofs = null; proofsErr = null; proofsRootMismatch = false; proofsRound = r;
+    return fetch("proofs-r" + r + ".json", { cache: "no-cache" })
+      .then(function (resp) { if (!resp.ok) throw new Error("HTTP " + resp.status); return resp.json(); })
+      .then(function (j) {
+        proofs = j;
+        if (chain.winnersRoot && j.root && j.root.toLowerCase() !== chain.winnersRoot.toLowerCase()) {
+          proofsRootMismatch = true;
+        }
+      })
+      .catch(function (e) { proofsErr = e; });
+  }
+
   function findProof(a) {
     if (!proofs || !isAddr(a)) return null;
     var k = a.toLowerCase(), map = proofs.proofs || {};
@@ -137,7 +299,7 @@
   }
   function encodeClaim(proof) {
     var w = function (n) { return n.toString(16).padStart(64, "0"); };
-    var out = "0x" + SELECTOR + w(32) + w(proof.length);
+    var out = "0x" + SEL.claim + w(32) + w(proof.length);
     for (var i = 0; i < proof.length; i++) {
       var p = String(proof[i]).toLowerCase().replace(/^0x/, "");
       if (!/^[0-9a-f]{64}$/.test(p)) throw new Error("bad proof element");
@@ -152,27 +314,25 @@
     statusEl.textContent = text;
     statusEl.className = "status" + (cls ? " " + cls : "");
   }
-  function nowSec() { return chainTime !== null ? chainTime : Math.floor(Date.now() / 1000); }
-  function readChainTime() {
-    return rpc("eth_getBlockByNumber", ["latest", false]).then(function (b) {
-      var t = b && b.timestamp ? parseInt(b.timestamp, 16) : NaN;
-      chainTime = isFinite(t) && t > 0 ? t : null;
-    }).catch(function () { chainTime = null; });
+  function isRoundOpenNow() {
+    if (!chain.loaded || chain.time === null) return false;
+    if (chain.phase !== 1) return false;
+    if (chain.currentRound < 1) return false;
+    if (chain.time < chain.claimOpen) return false;
+    if (chain.time >= chain.claimClose) return false;
+    if (chain.time >= chain.roundDeadline) return false;
+    if (chain.claimMinted >= 77) return false;
+    return true;
   }
-  // raw JSON-RPC call that keeps the error object (revert data) instead of throwing
-  function rpcRaw(method, params) {
-    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
-      .then(function (r) { return r.json(); });
-  }
+
   var REVERT_TEXT = {
     "646cf558": "This wallet has already claimed.",
     "f7760f25": "The claim price must be exactly 0.04774 ETH.",
-    "7ca55c77": "This wallet's proof was not accepted for the current round, so it cannot claim.",
-    "c8fbed56": "Round one has closed.",
+    "7ca55c77": "This wallet's proof was not accepted for the active round, so it cannot claim.",
+    "c8fbed56": "The current claim round has closed.",
     "f6e85041": "The claim window has closed.",
     "6b687806": "The claim has not opened yet.",
-    "bb8f7231": "The contract is not in the claim phase.",
+    "bb8f7231": "The contract is not in the allowlist claim phase.",
     "bccf9d53": "No claim round is active.",
     "8e3fbae9": "All 77 claim spots have been claimed."
   };
@@ -185,79 +345,162 @@
     }
     return d ? d.slice(2, 10).toLowerCase() : "";
   }
-  // Simulate the claim first (eth_call, then eth_estimateGas) so a known failure is shown
-  // before the wallet asks for a signature and no gas is spent.
+  function isInsufficientFunds(err) {
+    var msg = (err && (err.message || (err.data && err.data.message))) || "";
+    return /insufficient funds|exceeds balance|not enough/i.test(String(msg));
+  }
+  function lowBalanceMessage() {
+    var bal = walletBalanceWei !== null ? "Your wallet holds " + fmtEth(walletBalanceWei) + " ETH on Robinhood Chain (chain 4663), which is below " : "Your wallet does not hold enough ETH on Robinhood Chain (chain 4663) to cover ";
+    return bal + "the 0.04774 ETH claim price plus gas. Bridge ETH first using https://docs.robinhood.com/chain/bridging";
+  }
+
   function preflight(tx) {
+    if (walletBalanceWei !== null && walletBalanceWei < CLAIM_PRICE_WEI) {
+      return Promise.resolve({ ok: false, text: lowBalanceMessage() });
+    }
     var call = { from: tx.from, to: tx.to, value: tx.value, data: tx.data };
     return rpcRaw("eth_call", [call, "latest"]).then(function (j) {
-      if (j.error) return { ok: false, text: REVERT_TEXT[revertSelector(j.error)] || null };
+      if (j.error) {
+        if (isInsufficientFunds(j.error)) return { ok: false, text: lowBalanceMessage() };
+        return { ok: false, text: REVERT_TEXT[revertSelector(j.error)] || null };
+      }
       return rpcRaw("eth_estimateGas", [call]).then(function (g) {
-        if (g.error) return { ok: false, text: REVERT_TEXT[revertSelector(g.error)] || null };
+        if (g.error) {
+          if (isInsufficientFunds(g.error)) return { ok: false, text: lowBalanceMessage() };
+          return { ok: false, text: REVERT_TEXT[revertSelector(g.error)] || null };
+        }
         return { ok: true };
       });
-    }).catch(function () { return { ok: true, unchecked: true }; }); // RPC unreachable: let the wallet try
+    }).catch(function () { return { ok: true, unchecked: true }; });
   }
+
   function waitReceipt(hash, tries) {
     tries = tries || 0;
     return rpcRaw("eth_getTransactionReceipt", [hash]).then(function (j) {
       if (j && j.result && j.result.blockNumber) return j.result;
       throw new Error("pending");
     }).catch(function () {
-      if (tries >= 200) return null; // about 10 minutes
+      if (tries >= 200) return null;
       return new Promise(function (res) { setTimeout(res, 3000); }).then(function () { return waitReceipt(hash, tries + 1); });
     });
   }
 
-  function rpc(method, params) {
-    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (j.error) throw new Error(j.error.message); return j.result; });
-  }
   function readClaimed(a) {
-    return rpc("eth_call", [{ to: CONTRACT, data: "0x" + CLAIMED_SEL + a.toLowerCase().replace(/^0x/, "").padStart(64, "0") }, "latest"])
+    return ethCall("0x" + SEL.claimed + a.toLowerCase().replace(/^0x/, "").padStart(64, "0"))
       .then(function (h) { return BigInt(h) !== 0n; })
       .catch(function () { return null; });
   }
+  function readBalance(a) {
+    return rpc("eth_getBalance", [a, "latest"])
+      .then(function (h) { return BigInt(h); })
+      .catch(function () { return null; });
+  }
+
+  function updateBanner() {
+    updateLiveCopy();
+    if (!chain.loaded) {
+      banner.textContent = "Could not read live contract state from Robinhood Chain RPC. Reload to retry.";
+      return;
+    }
+    var rw = "Round " + roundWord(chain.currentRound);
+    if (chain.time >= chain.claimClose) {
+      banner.textContent = "The claim window closed " + fmtPt(chain.claimClose) + ".";
+    } else if (chain.claimMinted >= 77) {
+      banner.textContent = "All claim spots have been claimed.";
+    } else if (isRoundOpenNow()) {
+      banner.textContent = rw + " is open until " + fmtPt(chain.roundDeadline) + "." +
+        (chain.currentRound === 2 && ROUND2_OPTION === "B" ? " Claim spots go first come, first served." : "");
+    } else if (chain.currentRound === 1 && chain.time >= chain.roundDeadline) {
+      banner.textContent = "Round one closed " + fmtPt(chain.roundDeadline) + ". Round two is not open yet.";
+    } else if (chain.currentRound >= 1 && chain.time >= chain.roundDeadline) {
+      banner.textContent = rw.charAt(0).toUpperCase() + rw.slice(1) + " closed " + fmtPt(chain.roundDeadline) + ".";
+    } else {
+      banner.textContent = rw + " is not open right now.";
+    }
+  }
 
   function refresh() {
+    updateBanner();
     var reasons = [];
-    var eligible = !!(target && targetProof);
+    var eligible = !!(target && targetProof && !proofsRootMismatch);
+    var open = isRoundOpenNow();
+    if (!chain.loaded) reasons.push("on-chain state not loaded");
+    else if (!open) reasons.push("active round is not open on-chain");
+    if (proofsRootMismatch) reasons.push("proof list does not match on-chain root");
     if (!account) reasons.push("connect a wallet");
     else if (!target || account.toLowerCase() !== target.toLowerCase()) reasons.push("connect the wallet being checked");
-    if (!eligible && target) reasons.push("wallet not drawn");
+    if (!eligible && target) reasons.push("wallet not in active round");
     if (claimedState === true) reasons.push("already claimed");
     if (account && chainId !== CHAIN_HEX) reasons.push("switch to Robinhood Chain");
-    if (nowSec() >= CLAIM_CLOSE) reasons.push("the claim window has closed");
-    else if (nowSec() >= ROUND1_DEADLINE) reasons.push("round one has closed");
+    if (walletBalanceWei !== null && walletBalanceWei < CLAIM_PRICE_WEI) reasons.push("balance below 0.04774 ETH");
     if (busy) reasons.push("claim in progress");
-    var ok = eligible && claimedState !== true && !!account &&
+
+    var ok = open && eligible && claimedState !== true && !!account &&
       account.toLowerCase() === (target || "").toLowerCase() && chainId === CHAIN_HEX &&
-      nowSec() < ROUND1_DEADLINE && nowSec() < CLAIM_CLOSE && !busy;
+      (walletBalanceWei === null || walletBalanceWei >= CLAIM_PRICE_WEI) && !busy;
     claimBtn.disabled = !ok;
+    claimBtn.textContent = ok || open ? "Claim (0.04774 ETH)" : roundClosedLabel();
     switchBtn.hidden = !(account && chainId !== CHAIN_HEX);
     connectBtn.textContent = account ? "Connected " + account.slice(0, 6) + "…" + account.slice(-4) : "Connect wallet";
     note.dataset.reasons = reasons.join("; ");
+
+    if (!busy) {
+      if (!chain.loaded) {
+        note.textContent = "Could not reach Robinhood Chain RPC. Reload to retry.";
+      } else if (!open) {
+        note.textContent = "Claims are closed right now. Round " + roundWord(chain.currentRound) + " deadline: " + fmtPt(chain.roundDeadline) + ".";
+      } else if (walletBalanceWei !== null && walletBalanceWei < CLAIM_PRICE_WEI) {
+        note.textContent = lowBalanceMessage();
+      } else {
+        note.textContent = "Round " + roundWord(chain.currentRound) + " is open until " + fmtPt(chain.roundDeadline) + ". Claim price is 0.04774 ETH plus gas on Robinhood Chain (chain 4663).";
+      }
+    }
   }
 
   function check(addr) {
-    return readChainTime().then(function () { return checkWithTime(addr); });
+    return readOnChainState().then(loadProofsForCurrentRound).then(function () { return checkWithState(addr); });
   }
-  function checkWithTime(addr) {
-    target = null; targetProof = null; claimedState = null;
+  function listedClosed() { return chain.loaded && !isRoundOpenNow(); }
+  function listedStatus(addr, claimed) {
+    var rwN = roundWord(chain.currentRound);
+    if (listedClosed()) {
+      var whyClosed = chain.time >= chain.claimClose ? "The claim window is closed" :
+        (chain.claimMinted >= 77 ? "All claim spots have been claimed" :
+        (chain.currentRound >= 1 && chain.time >= chain.roundDeadline ? "Round " + rwN + " is closed" : "Round " + rwN + " is not open"));
+      return addr + " is on the round " + rwN + " list" + (claimed === false ? " and has not claimed" : "") + ". " + whyClosed + ", so it cannot claim right now.";
+    }
+    return addr + " is on the round " + rwN + " list.";
+  }
+  function checkWithState(addr) {
+    target = null; targetProof = null; claimedState = null; walletBalanceWei = null;
     if (!isAddr(addr)) { setStatus("That is not a valid wallet address. Use 0x followed by 40 hex characters."); refresh(); return Promise.resolve(); }
-    if (proofsErr) { setStatus("The round one list could not be loaded. Reload the page to try again."); refresh(); return Promise.resolve(); }
+    if (!chain.loaded) { setStatus("Could not read contract state from Robinhood Chain. Reload to try again.", "bad"); refresh(); return Promise.resolve(); }
+    if (proofsErr) { setStatus("The round " + roundWord(chain.currentRound) + " list could not be loaded right now. Please try again later.", "bad"); refresh(); return Promise.resolve(); }
+    if (proofsRootMismatch) { setStatus("The page's round " + roundWord(chain.currentRound) + " list does not match the on-chain root yet. Wait for the site update.", "bad"); refresh(); return Promise.resolve(); }
     target = addr;
     targetProof = findProof(addr);
-    if (!targetProof) { setStatus(addr + " was not drawn for round one, so it is not eligible.", "bad"); refresh(); return Promise.resolve(); }
-    setStatus(addr + " is eligible for round one.", "ok");
+    if (!targetProof) {
+      var rwN = roundWord(chain.currentRound);
+      setStatus(isRoundOpenNow() ? addr + " is not on the round " + rwN + " list, so it cannot claim in round " + rwN + "." : addr + " is not on the round " + rwN + " list.", "bad");
+      refresh(); return Promise.resolve();
+    }
+    setStatus(listedStatus(addr, null), listedClosed() ? "" : "ok");
     refresh();
     var t = addr;
-    return readClaimed(addr).then(function (c) {
+    return Promise.all([readClaimed(addr), readBalance(addr)]).then(function (r) {
       if (t !== target) return;
-      claimedState = c;
-      if (c === true) setStatus(addr + " was drawn for round one and has already claimed.", "bad");
-      else if (c === false) setStatus(addr + " is eligible for round one and has not claimed yet.", "ok");
+      claimedState = r[0];
+      walletBalanceWei = r[1];
+      if (claimedState === true) {
+        setStatus(addr + " is on the round " + roundWord(chain.currentRound) + " list and has already claimed.", "bad");
+      } else if (listedClosed()) {
+        // Fix 2: a listed wallet while the round is closed must say the round is closed.
+        setStatus(listedStatus(addr, false), "");
+      } else if (walletBalanceWei !== null && walletBalanceWei < CLAIM_PRICE_WEI) {
+        setStatus(addr + " is on the round " + roundWord(chain.currentRound) + " list, but holds " + fmtEth(walletBalanceWei) + " ETH on Robinhood Chain (needs 0.04774 ETH + gas).", "bad");
+      } else if (claimedState === false) {
+        setStatus(addr + " is on the round " + roundWord(chain.currentRound) + " list and has not claimed yet.", "ok");
+      }
       refresh();
     });
   }
@@ -281,7 +524,7 @@
     }).then(function () {
       if (account) { input.value = account; return check(account); }
       refresh();
-    }).catch(function (err) { note.textContent = "Wallet connection was not completed" + (err && err.message ? ": " + err.message : "."); });
+    }).catch(function (err) { note.textContent = "Wallet connection was cancelled" + (err && err.message ? ": " + err.message : "."); });
   });
   switchBtn.addEventListener("click", function () {
     var e = eth(); if (!e) return;
@@ -304,7 +547,7 @@
   function finish(msg) {
     busy = false;
     var a = account;
-    return (a && target && a.toLowerCase() === target.toLowerCase() ? check(a) : readChainTime()).then(function () {
+    return (a && target && a.toLowerCase() === target.toLowerCase() ? check(a) : readOnChainState()).then(function () {
       if (msg) note.textContent = msg;
       refresh();
     });
@@ -333,28 +576,27 @@
           return finish("Claim failed: the transaction did not go through. Transaction: " + hash);
         });
       }).catch(function (err) {
+        if (isInsufficientFunds(err)) return finish(lowBalanceMessage() + " Nothing was sent.");
         var known = REVERT_TEXT[revertSelector(err)];
         return finish(known ? known + " Nothing was sent." : "Claim was not sent" + (err && err.message ? ": " + err.message : "."));
       });
     });
   });
 
-  fetch("proofs-r1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) { proofs = j; }).catch(function (e) { proofsErr = e; })
-    .then(function () {
-      var e = eth();
-      if (e && e.on) {
-        e.on("accountsChanged", function (a) { account = (a && a[0]) || null; if (account) { input.value = account; check(account); } else refresh(); });
-        e.on("chainChanged", function (c) { chainId = String(c).toLowerCase(); refresh(); });
-      }
-      return syncWallet();
-    }).then(refresh);
+  showRoundTwoList();
+  readOnChainState().then(loadProofsForCurrentRound).then(function () {
+    var e = eth();
+    if (e && e.on) {
+      e.on("accountsChanged", function (a) { account = (a && a[0]) || null; if (account) { input.value = account; check(account); } else refresh(); });
+      e.on("chainChanged", function (c) { chainId = String(c).toLowerCase(); refresh(); });
+    }
+    return syncWallet();
+  }).then(refresh);
 
-  setInterval(function () { readChainTime().then(refresh); }, 30000);
+  setInterval(function () { readOnChainState().then(loadProofsForCurrentRound).then(refresh); }, 30000);
 
-  // read-only helpers for local verification
   window.__claim = { encodeClaim: encodeClaim, buildTx: buildTx, findProof: findProof, check: check,
-    state: function () { return { account: account, chainId: chainId, target: target, eligible: !!targetProof, claimed: claimedState, disabled: claimBtn.disabled, chainTime: chainTime, busy: busy }; } };
+    state: function () { return { account: account, chainId: chainId, target: target, eligible: !!targetProof, claimed: claimedState, balanceWei: walletBalanceWei, disabled: claimBtn.disabled, chain: chain, proofsRootMismatch: proofsRootMismatch, busy: busy }; } };
 })();
 </script>
 </body>
