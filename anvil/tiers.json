@@ -1,20 +1,21 @@
 {
  "block": 146128100,
  "block_time_pt": "Thu Dec 24 2026 07:59:31 PM PST",
+ "key": "sha256(anvil:+address)",
  "tiers": {
-  "0x4acb6c4321253548a7d4bb9c84032cc4ee04bfd7": {
+  "1f325480d950860bdc5fb02be717842bc69444128c3463886a723f5fb9bf69b0": {
    "FOX": "Phoenix",
    "TIGER": "Phoenix"
   },
-  "0x93cf371461bd36be36b80602bcc5c8067193879c": {
+  "5e371df6b99404871ec9733054c9aef76fd92fa8c3eda0fc2ede1b66fece4e5c": {
    "FOX": "Phoenix",
    "TIGER": "Phoenix"
   },
-  "0xd0a67cb08be17475f4315a04c5f0be3e200ef66c": {
+  "6cd3cb595243cfb4e96e9a8f9f940c1d5456282b926e0de3a039d5a5f330b8c5": {
+   "FOX": "Phoenix",
    "TIGER": "Phoenix"
   },
-  "0xe53bdb2118585d5b2cd06a117d3a036afa70677a": {
-   "FOX": "Phoenix",
+  "af1081202b93c64ba574a251f86b40447b10977ddaa295467c976ca4d9a6c4b2": {
    "TIGER": "Phoenix"
   }
  }

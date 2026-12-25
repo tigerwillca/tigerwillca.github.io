@@ -240,8 +240,14 @@
       return line;
     });
   }
-  function snapshotLines(snap, wallet) {
-    var row = (snap.tiers && snap.tiers[wallet]) || {};
+  function walletKey(wallet) {
+    var data = new TextEncoder().encode("anvil:" + wallet);
+    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function snapshotLines(snap, wallet, key) {
+    var row = (snap.tiers && snap.tiers[key]) || {};
     var rs = COINS.map(function (c) {
       var key = c.name.indexOf("Tiger") === 0 ? "TIGER" : "FOX";
       var tier = row[key];
@@ -275,8 +281,9 @@
     // Read the published snapshot first, then try the live check only to refresh it.
     loadSnapshot().then(function (snap) {
       var shown = false;
-      if (snap) { show(snapshotLines(snap, wallet)); shown = true; }
-      return liveCheck(wallet).then(function (live) {
+      return (snap ? walletKey(wallet) : Promise.resolve(null)).then(function (key) {
+        if (snap && key) { show(snapshotLines(snap, wallet, key)); shown = true; }
+      }).catch(function () {}).then(function () { return liveCheck(wallet); }).then(function (live) {
         show(live.lines.concat(["As of block " + live.block + "."]));
       }).catch(function () {
         if (!shown) show(["The check could not finish. Try again in a moment."]);
