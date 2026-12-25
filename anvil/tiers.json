@@ -1,0 +1,21 @@
+{
+ "block": 146128100,
+ "block_time_pt": "Thu Dec 24 2026 07:59:31 PM PST",
+ "tiers": {
+  "0x4acb6c4321253548a7d4bb9c84032cc4ee04bfd7": {
+   "FOX": "Phoenix",
+   "TIGER": "Phoenix"
+  },
+  "0x93cf371461bd36be36b80602bcc5c8067193879c": {
+   "FOX": "Phoenix",
+   "TIGER": "Phoenix"
+  },
+  "0xd0a67cb08be17475f4315a04c5f0be3e200ef66c": {
+   "TIGER": "Phoenix"
+  },
+  "0xe53bdb2118585d5b2cd06a117d3a036afa70677a": {
+   "FOX": "Phoenix",
+   "TIGER": "Phoenix"
+  }
+ }
+}

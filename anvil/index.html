@@ -103,25 +103,64 @@
   var TIERS = [ { name: "Phoenix", days: 77 }, { name: "Flame", days: 30 }, { name: "Ember", days: 7 } ];
   var CHUNK = 9999999;
 
+  // Calls made in the same moment go out together as one JSON-RPC batch, at most 20 per batch
+  // (the node rejects batches above 40). Batches are sent one at a time.
+  // A failed call (network error, 429 or another non-200 answer) is retried with backoff.
+  var BATCH_MAX = 20;
+  var RETRIES = 6;
+  var pending = [], pumping = false, nextId = 1;
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function rpc(method, params) {
-    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (j.error) throw new Error("rpc"); return j.result; });
+    return new Promise(function (resolve, reject) {
+      pending.push({ method: method, params: params, resolve: resolve, reject: reject });
+      if (!pumping) { pumping = true; setTimeout(pump, 0); }
+    });
+  }
+  function postBatch(items, attempt) {
+    var body = items.map(function (it) { it.id = nextId++; return { jsonrpc: "2.0", id: it.id, method: it.method, params: it.params }; });
+    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (!r.ok) throw new Error("rpc status " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!Array.isArray(j)) throw new Error("rpc batch");
+        var byId = {};
+        j.forEach(function (x) { byId[x.id] = x; });
+        items.forEach(function (it) {
+          var x = byId[it.id];
+          if (!x || x.error) throw new Error("rpc");
+        });
+        items.forEach(function (it) { it.resolve(byId[it.id].result); });
+      })
+      .catch(function (err) {
+        if (attempt >= RETRIES) { items.forEach(function (it) { it.reject(err); }); return; }
+        var wait = Math.min(8000, 700 * Math.pow(2, attempt)) + Math.floor(Math.random() * 300);
+        return sleep(wait).then(function () { return postBatch(items, attempt + 1); });
+      });
+  }
+  function pump() {
+    if (!pending.length) { pumping = false; return; }
+    var items = pending.splice(0, BATCH_MAX);
+    postBatch(items, 0).then(function () { setTimeout(pump, 120); });
   }
   function pad(a) { return "0x" + a.replace(/^0x/, "").toLowerCase().padStart(64, "0"); }
   function hx(n) { return "0x" + n.toString(16); }
 
   function logs(coin, wallet, head, side) {
-    var out = [], b = coin.from;
     var topics = side === "to" ? [TRANSFER, null, pad(wallet)] : [TRANSFER, pad(wallet)];
-    function next() {
-      if (b > head) return Promise.resolve(out);
+    var calls = [], b = coin.from;
+    while (b <= head) {
       var e = Math.min(b + CHUNK, head);
-      return rpc("eth_getLogs", [{ fromBlock: hx(b), toBlock: hx(e), address: coin.address, topics: topics }])
-        .then(function (ls) { out = out.concat(ls); b = e + 1; return next(); });
+      calls.push(rpc("eth_getLogs", [{ fromBlock: hx(b), toBlock: hx(e), address: coin.address, topics: topics }]));
+      b = e + 1;
     }
-    return next();
+    // All ranges are queued at once so they share batches; results keep range order.
+    return Promise.all(calls).then(function (parts) {
+      var out = [];
+      parts.forEach(function (ls) { out = out.concat(ls); });
+      return out;
+    });
   }
   function order(l) { return [parseInt(l.blockNumber, 16), parseInt(l.transactionIndex, 16), parseInt(l.logIndex, 16)]; }
   function cmp(x, y) { var a = order(x), b = order(y); for (var i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] - b[i]; } return 0; }
@@ -194,22 +233,55 @@
 
   var input = document.getElementById("addr"), out = document.getElementById("result"), btn = document.getElementById("go");
   function show(lines) { out.innerHTML = ""; lines.forEach(function (t) { var p = document.createElement("p"); p.textContent = t; out.appendChild(p); }); }
+  function linesFor(rs) {
+    return rs.map(function (r) {
+      var line = "This wallet " + (r.holds ? "holds " : "does not hold ") + r.name + ".";
+      if (r.holds && r.tier) line += " Tier: " + r.tier + ".";
+      return line;
+    });
+  }
+  function snapshotLines(snap, wallet) {
+    var row = (snap.tiers && snap.tiers[wallet]) || {};
+    var rs = COINS.map(function (c) {
+      var key = c.name.indexOf("Tiger") === 0 ? "TIGER" : "FOX";
+      var tier = row[key];
+      if (!tier) return { name: c.name, holds: false, tier: null };
+      return { name: c.name, holds: true, tier: tier === "none" ? "No tier yet" : tier };
+    });
+    return linesFor(rs).concat(["As of block " + snap.block + "."]);
+  }
+  function loadSnapshot() {
+    return fetch("tiers.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("snapshot");
+      return r.json();
+    }).then(function (j) {
+      if (!j || typeof j.block !== "number" || !j.tiers) throw new Error("snapshot");
+      return j;
+    }).catch(function () { return null; });
+  }
+  function liveCheck(wallet) {
+    return rpc("eth_blockNumber", []).then(function (h) {
+      var head = parseInt(h, 16);
+      return blockTs(head).then(function (ts) {
+        return Promise.all(COINS.map(function (c) { return checkCoin(c, wallet, head, ts); }));
+      }).then(function (rs) { return { block: head, lines: linesFor(rs) }; });
+    });
+  }
   function run() {
     var wallet = input.value.trim().toLowerCase();
     if (!/^0x[0-9a-f]{40}$/.test(wallet)) { show(["Enter a wallet address that starts with 0x and has 40 characters after it."]); return; }
     show(["Checking…"]);
     btn.disabled = true;
-    rpc("eth_blockNumber", []).then(function (h) {
-      var head = parseInt(h, 16);
-      return blockTs(head).then(function (ts) { return Promise.all(COINS.map(function (c) { return checkCoin(c, wallet, head, ts); })); });
-    }).then(function (rs) {
-      show(rs.map(function (r) {
-        var line = "This wallet " + (r.holds ? "holds " : "does not hold ") + r.name + ".";
-        if (r.holds && r.tier) line += " Tier: " + r.tier + ".";
-        return line;
-      }));
-    }).catch(function () { show(["The check could not finish. Try again in a moment."]); })
-      .then(function () { btn.disabled = false; });
+    // Read the published snapshot first, then try the live check only to refresh it.
+    loadSnapshot().then(function (snap) {
+      var shown = false;
+      if (snap) { show(snapshotLines(snap, wallet)); shown = true; }
+      return liveCheck(wallet).then(function (live) {
+        show(live.lines.concat(["As of block " + live.block + "."]));
+      }).catch(function () {
+        if (!shown) show(["The check could not finish. Try again in a moment."]);
+      });
+    }).then(function () { btn.disabled = false; });
   }
   btn.addEventListener("click", run);
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
