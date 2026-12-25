@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Anvil · Soft7</title>
+<!-- STAGED ON THE BOX ONLY. NOT DEPLOYED. Read-only: no wallet connection, no signature, no transaction. -->
+<style>
+  :root { --bg:#0e0d0b; --panel:#181613; --ink:#f1e9dc; --muted:#b8ad9c; --ember:#e0762b; --line:#2c2823; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: .02em; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  .lore { color: var(--ember); font-size: 1.15rem; margin: 0 0 28px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 0 0 18px; }
+  .coins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .coins { grid-template-columns: 1fr; } }
+  .coin { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .coin h3 { margin: 0 0 8px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; word-break: break-all; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+  a { color: var(--ember); }
+  label { display: block; margin-bottom: 6px; color: var(--muted); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { flex: 1 1 320px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #0b0a09; color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  button { padding: 10px 16px; border-radius: 10px; border: 0; background: var(--ember); color: #140c06; font-weight: 600; cursor: pointer; }
+  #result { margin-top: 14px; }
+  #result p { margin: 4px 0; }
+  .tiers { color: var(--muted); margin: 12px 0 0; padding-left: 18px; }
+  footer { color: var(--muted); font-size: .9rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Anvil is being forged</h1>
+  <p class="lore">Bring your coin to the Anvil.</p>
+
+  <section aria-labelledby="coins-h">
+    <h2 id="coins-h">The coins</h2>
+    <div class="coins">
+      <div class="coin">
+        <h3>Tiger coin (TIGER)</h3>
+        <dl>
+          <dt>Chain</dt><dd>Robinhood Chain (4663)</dd>
+          <dt>Contract</dt><dd><code>0x316C19b923B19E57A281996bfb9f8e96b2DA6427</code></dd>
+          <dt>Supply</dt><dd>1,000,000,000</dd>
+          <dt>Supply type</dt><dd>fixed supply, no owner</dd>
+          <dt>Explorer</dt><dd><a href="https://robinhoodchain.blockscout.com/token/0x316C19b923B19E57A281996bfb9f8e96b2DA6427" target="_blank" rel="noopener noreferrer">Blockscout</a></dd>
+        </dl>
+      </div>
+      <div class="coin">
+        <h3>Fox coin (FOX)</h3>
+        <dl>
+          <dt>Chain</dt><dd>Robinhood Chain (4663)</dd>
+          <dt>Contract</dt><dd><code>0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5</code></dd>
+          <dt>Supply</dt><dd>1,000,000,000</dd>
+          <dt>Supply type</dt><dd>fixed supply, no owner</dd>
+          <dt>Explorer</dt><dd><a href="https://robinhoodchain.blockscout.com/token/0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5" target="_blank" rel="noopener noreferrer">Blockscout</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Check a wallet</h2>
+    <label for="addr">Wallet address</label>
+    <div class="row">
+      <input id="addr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…">
+      <button id="go" type="button">Check</button>
+    </div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <ul class="tiers">
+      <li>Ember: held for 7 days</li>
+      <li>Flame: held for 30 days</li>
+      <li>Phoenix: held for 77 days</li>
+    </ul>
+  </section>
+
+  <footer>Read-only. This page never connects a wallet, asks for a signature or sends a transaction.</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var RPC = "https://rpc.mainnet.chain.robinhood.com";
+  var TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  var COINS = [
+    { name: "Tiger coin", address: "0x316c19b923b19e57a281996bfb9f8e96b2da6427", from: 47010227 },
+    { name: "Fox coin", address: "0x387fbf7128868093d5e22a5528a5fc3d2ba8c9f5", from: 46917564 }
+  ];
+  var TIERS = [ { name: "Phoenix", days: 77 }, { name: "Flame", days: 30 }, { name: "Ember", days: 7 } ];
+  var CHUNK = 9999999;
+
+  function rpc(method, params) {
+    return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.error) throw new Error("rpc"); return j.result; });
+  }
+  function pad(a) { return "0x" + a.replace(/^0x/, "").toLowerCase().padStart(64, "0"); }
+  function hx(n) { return "0x" + n.toString(16); }
+
+  function logs(coin, wallet, head, side) {
+    var out = [], b = coin.from;
+    var topics = side === "to" ? [TRANSFER, null, pad(wallet)] : [TRANSFER, pad(wallet)];
+    function next() {
+      if (b > head) return Promise.resolve(out);
+      var e = Math.min(b + CHUNK, head);
+      return rpc("eth_getLogs", [{ fromBlock: hx(b), toBlock: hx(e), address: coin.address, topics: topics }])
+        .then(function (ls) { out = out.concat(ls); b = e + 1; return next(); });
+    }
+    return next();
+  }
+  function order(l) { return [parseInt(l.blockNumber, 16), parseInt(l.transactionIndex, 16), parseInt(l.logIndex, 16)]; }
+  function cmp(x, y) { var a = order(x), b = order(y); for (var i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] - b[i]; } return 0; }
+
+  // Tier comes from FIFO lots, the same rule as the ledger.
+  // Each incoming amount opens a lot that keeps its own arrival block.
+  // A sale or transfer out removes the oldest lots first. A full exit clears the current lots.
+  // The tier shown is the tier held by the most balance across the current lots.
+  // If two tiers hold the same balance, the lower tier is shown.
+  function currentLots(coin, wallet, head) {
+    return Promise.all([logs(coin, wallet, head, "to"), logs(coin, wallet, head, "from")]).then(function (r) {
+      var all = r[0].concat(r[1]).sort(cmp), lots = [], seen = {};
+      all.forEach(function (l) {
+        var id = l.transactionHash + ":" + l.logIndex; if (seen[id]) return; seen[id] = 1;
+        var v = BigInt(l.data === "0x" ? "0x0" : l.data); if (v === 0n) return;
+        var f = "0x" + l.topics[1].slice(-40), t = "0x" + l.topics[2].slice(-40);
+        if (f === t) return;
+        if (f === wallet && lots.length) {
+          var remaining = v;
+          while (remaining > 0n && lots.length) {
+            var take = lots[0].amount < remaining ? lots[0].amount : remaining;
+            lots[0].amount -= take;
+            remaining -= take;
+            if (lots[0].amount === 0n) lots.shift();
+          }
+        }
+        if (t === wallet) lots.push({ amount: v, block: parseInt(l.blockNumber, 16) });
+      });
+      return lots;
+    });
+  }
+  function lotTier(days) {
+    var tier = "No tier yet";
+    for (var i = 0; i < TIERS.length; i++) { if (days >= TIERS[i].days) { tier = TIERS[i].name; break; } }
+    return tier;
+  }
+  function majorityTier(lots, headTs) {
+    var blocks = [];
+    lots.forEach(function (l) { if (blocks.indexOf(l.block) < 0) blocks.push(l.block); });
+    return Promise.all(blocks.map(blockTs)).then(function (tss) {
+      var tsOf = {};
+      blocks.forEach(function (b, i) { tsOf[b] = tss[i]; });
+      var weight = {}, names = ["No tier yet"].concat(TIERS.map(function (t) { return t.name; }).reverse());
+      lots.forEach(function (l) {
+        var tier = lotTier(Math.floor((headTs - tsOf[l.block]) / 86400));
+        weight[tier] = (weight[tier] || 0n) + l.amount;
+      });
+      var best = null;
+      names.forEach(function (n) {
+        if (weight[n] === undefined) return;
+        if (best === null || weight[n] > weight[best]) best = n;
+      });
+      return best;
+    });
+  }
+  function blockTs(n) { return rpc("eth_getBlockByNumber", [hx(n), false]).then(function (b) { return parseInt(b.timestamp, 16); }); }
+
+  function checkCoin(coin, wallet, head, headTs) {
+    return rpc("eth_call", [{ to: coin.address, data: "0x70a08231" + pad(wallet).slice(2) }, hx(head)]).then(function (res) {
+      var holds = BigInt(res && res !== "0x" ? res : "0x0") > 0n;
+      if (!holds) return { name: coin.name, holds: false, tier: null };
+      return currentLots(coin, wallet, head).then(function (lots) {
+        if (!lots.length) return { name: coin.name, holds: true, tier: null };
+        return majorityTier(lots, headTs).then(function (tier) {
+          return { name: coin.name, holds: true, tier: tier };
+        });
+      });
+    });
+  }
+
+  var input = document.getElementById("addr"), out = document.getElementById("result"), btn = document.getElementById("go");
+  function show(lines) { out.innerHTML = ""; lines.forEach(function (t) { var p = document.createElement("p"); p.textContent = t; out.appendChild(p); }); }
+  function run() {
+    var wallet = input.value.trim().toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(wallet)) { show(["Enter a wallet address that starts with 0x and has 40 characters after it."]); return; }
+    show(["Checking…"]);
+    btn.disabled = true;
+    rpc("eth_blockNumber", []).then(function (h) {
+      var head = parseInt(h, 16);
+      return blockTs(head).then(function (ts) { return Promise.all(COINS.map(function (c) { return checkCoin(c, wallet, head, ts); })); });
+    }).then(function (rs) {
+      show(rs.map(function (r) {
+        var line = "This wallet " + (r.holds ? "holds " : "does not hold ") + r.name + ".";
+        if (r.holds && r.tier) line += " Tier: " + r.tier + ".";
+        return line;
+      }));
+    }).catch(function () { show(["The check could not finish. Try again in a moment."]); })
+      .then(function () { btn.disabled = false; });
+  }
+  btn.addEventListener("click", run);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
+})();
+</script>
+</body>
+</html>
