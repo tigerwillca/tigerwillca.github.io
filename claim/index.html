@@ -6,10 +6,10 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b0812">
 <title>Soft7 Seven Doors claim</title>
-<meta name="description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. Round two runs until Mon, Dec 28, 2026 · 12:00 PM PT; final window through Mon, Jan 4, 2027 · 12:00 PM PT if round three runs. Claim price 0.04774 ETH.">
+<meta name="description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. The active round and its deadline are read live from the contract. The claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH.">
 <link rel="canonical" href="https://tigerwillca.github.io/claim/">
 <meta property="og:title" content="Soft7 Seven Doors claim">
-<meta property="og:description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. Round two runs until Mon, Dec 28, 2026 · 12:00 PM PT; final window through Mon, Jan 4, 2027 · 12:00 PM PT if round three runs. Claim price 0.04774 ETH.">
+<meta property="og:description" content="Soft7 Seven Doors claim on Robinhood Chain (chain 4663). Round one closed Mon, Dec 21, 2026 · 12:00 PM PT. The active round and its deadline are read live from the contract. The claim window ends Mon, Jan 4, 2027 · 12:00 PM PT. Claim price 0.04774 ETH.">
 <meta property="og:image" content="https://tigerwillca.github.io/soft7/assets/og.jpg">
 <meta property="og:url" content="https://tigerwillca.github.io/claim/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0812'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F3C96B' font-family='Georgia'%3E7%3C/text%3E%3C/svg%3E">
@@ -38,6 +38,12 @@
 .funding-box a{color:#f3c96b}
 .claim-check .btns button,.claim-check .row button,.claim-addr a,nav.pair a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .claim-addr a,nav.pair a{padding:.4rem .5rem}
+.funding-details>summary{cursor:pointer;color:#f3c96b;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.funding-details>summary:focus-visible{outline:2px solid #f3c96b;outline-offset:3px;border-radius:8px}
+.funding-details[open]>summary{margin-bottom:.4rem}
+.funding-box h2{margin-bottom:.3rem}
+.anvil-line{margin:1.4rem 0 0;text-align:center;font-size:.92rem;color:var(--mute,#b9b3c9)}
+.anvil-line a{color:#f3c96b}
 @media (max-width:480px){
   .claim-facts li{flex-direction:column;gap:.15rem}
   .claim-facts .k{text-align:left}
@@ -60,9 +66,9 @@
   <p class="round-banner" id="round-banner" role="status" aria-live="polite">Reading active round and deadline from Robinhood Chain (chain 4663)…</p>
   <ul class="claim-facts">
     <li><span class="k">Round one</span><span class="v">Closed Mon, Dec 21, 2026 · 12:00 PM&nbsp;PT</span></li>
-    <li><span class="k">Round two</span><span class="v">Until Mon, Dec 28, 2026 · 12:00 PM&nbsp;PT</span></li>
+    <li><span class="k">Round two</span><span class="v" id="r2-fact">Until Mon, Dec 28, 2026 · 12:00 PM&nbsp;PT</span></li>
     <li id="r2-list-row" hidden><span class="k">Round two list</span><span class="v" id="r2-list-text"></span></li>
-    <li><span class="k">Final window</span><span class="v">Through Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (if round three runs)</span></li>
+    <li><span class="k" id="final-fact-k">Claim window ends</span><span class="v" id="final-fact">Mon, Jan 4, 2027 · 12:00 PM&nbsp;PT (if round three runs)</span></li>
     <li><span class="k">Claim price</span><span class="v">0.04774 ETH + gas</span></li>
     <li><span class="k">Claim supply</span><span class="v">Ids 1–77 (one per wallet, collection 7,777)</span></li>
     <li><span class="k">Network</span><span class="v">Robinhood Chain (chain 4663)</span></li>
@@ -97,9 +103,12 @@
   <p class="note" id="claim-note">Reading contract state…</p>
 </div>
 
-<div class="box funding-box">
+<div class="box funding-box" id="funding-box">
   <h2>Need ETH on Robinhood Chain?</h2>
+  <details class="funding-details" id="funding-details" open>
+  <summary>How to move ETH to Robinhood Chain</summary>
   <p>Claims require <strong>0.04774 ETH</strong> plus a small gas fee on <strong>Robinhood Chain (chain 4663)</strong>. To move ETH from Ethereum mainnet to Robinhood Chain, use the canonical Arbitrum bridge (~10 minutes) or a supported fast bridge (such as Relay, Across, or Stargate) listed in the official <a href="https://docs.robinhood.com/chain/bridging" rel="noopener noreferrer" target="_blank">Robinhood Chain bridging documentation</a>.</p>
+  </details>
 </div>
 
 <div class="box">
@@ -109,6 +118,8 @@
     <li>Soft7 will never DM you first. Never share your seed phrase.</li>
   </ul>
 </div>
+
+<p class="anvil-line">The Anvil reads how long a wallet has held the Tiger coin or the Fox coin. <a href="../anvil/">Check a wallet at the Anvil</a> · <a href="../soft7/#coins">The coins on Soft7</a></p>
 
 <nav class="pair"><a href="../soft7/">← Soft7</a><span><a href="../soft7/holders/">Soft7 holders archive</a></span></nav>
 <footer>
@@ -396,8 +407,29 @@
       .catch(function () { return null; });
   }
 
+  function updateFacts() {
+    if (!chain.loaded) return;
+    var r2 = $("r2-fact"), fk = $("final-fact-k"), fv = $("final-fact"), fd = $("funding-details");
+    var r2Closed = chain.currentRound > 2 || (chain.currentRound === 2 && chain.time >= chain.roundDeadline);
+    if (r2 && chain.currentRound === 2 && !r2Closed) r2.textContent = "Until " + fmtPt(chain.roundDeadline);
+    else if (r2 && r2Closed) r2.textContent = "Closed";
+    if (fv && chain.claimClose) {
+      if (chain.time >= chain.claimClose) {
+        if (fk) fk.textContent = "Claim window";
+        fv.textContent = "Closed " + fmtPt(chain.claimClose);
+      } else {
+        fv.textContent = fmtPt(chain.claimClose) + (chain.currentRound < 3 ? " (if round three runs)" : "");
+      }
+    }
+    if (fd) {
+      var closed = !isRoundOpenNow();
+      if (fd.dataset.closedState !== String(closed)) { fd.open = !closed; fd.dataset.closedState = String(closed); }
+    }
+  }
+
   function updateBanner() {
     updateLiveCopy();
+    updateFacts();
     if (!chain.loaded) {
       banner.textContent = "Could not read live contract state from Robinhood Chain RPC. Reload to retry.";
       return;
@@ -448,7 +480,13 @@
       if (!chain.loaded) {
         note.textContent = "Could not reach Robinhood Chain RPC. Reload to retry.";
       } else if (!open) {
-        note.textContent = "Claims are closed right now. Round " + roundWord(chain.currentRound) + " deadline: " + fmtPt(chain.roundDeadline) + ".";
+        if (chain.time >= chain.claimClose) {
+          note.textContent = "The claim window closed " + fmtPt(chain.claimClose) + ". You can still check a wallet's status.";
+        } else if (chain.claimMinted >= 77) {
+          note.textContent = "All claim spots have been claimed. You can still check a wallet's status.";
+        } else {
+          note.textContent = "Claims are closed right now. Round " + roundWord(chain.currentRound) + " closed " + fmtPt(chain.roundDeadline) + ".";
+        }
       } else if (walletBalanceWei !== null && walletBalanceWei < CLAIM_PRICE_WEI) {
         note.textContent = lowBalanceMessage();
       } else {

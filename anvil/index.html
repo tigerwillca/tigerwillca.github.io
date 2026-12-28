@@ -13,6 +13,8 @@
 <meta name="twitter:title" content="The Anvil · Soft7">
 <meta name="twitter:description" content="The Anvil is being forged. Bring your coin to the Anvil.">
 <meta name="twitter:image" content="https://tigerwillca.github.io/anvil/anvil-card-1200x630.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 
 <!-- STAGED ON THE BOX ONLY. NOT DEPLOYED. Read-only: no wallet connection, no signature, no transaction. -->
 <style>
@@ -30,7 +32,16 @@
   .coin h3 { margin: 0 0 8px; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
   dt { color: var(--muted); }
-  dd { margin: 0; word-break: break-all; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+  dd code { overflow-wrap: anywhere; word-break: normal; }
+  .anvil-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 22px; font-size: .92rem; }
+  .anvil-nav a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding: 2px 0; }
+  .anvil-nav a:hover { color: var(--ink); border-color: var(--ember); }
+  .coin h3 { display: flex; align-items: center; gap: 10px; }
+  .coin h3 img { width: 38px; height: 38px; border-radius: 50%; flex: none; }
+  .credits { margin: 10px 0 0; }
+  @media (max-width: 420px) { dd code { font-size: .8em; letter-spacing: -.01em; } }
   code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
   a { color: var(--ember); }
   label { display: block; margin-bottom: 6px; color: var(--muted); }
@@ -45,6 +56,7 @@
 </head>
 <body>
 <main>
+  <nav class="anvil-nav" aria-label="Soft7 pages"><a href="../soft7/">← Soft7 77</a><a href="../soft7/#coins">Coins</a><a href="../soft7/back.html">Back page</a></nav>
   <h1>The Anvil is being forged</h1>
   <p class="lore">Bring your coin to the Anvil.</p>
 
@@ -52,9 +64,9 @@
     <h2 id="coins-h">The coins</h2>
     <div class="coins">
       <div class="coin">
-        <h3>Tiger coin (TIGER)</h3>
+        <h3><img src="../soft7/assets/coin-tiger.svg" width="38" height="38" alt="" decoding="async">Tiger coin (TIGER)</h3>
         <dl>
-          <dt>Chain</dt><dd>Robinhood Chain (4663)</dd>
+          <dt>Chain</dt><dd>Robinhood Chain <span class="nw">(4663)</span></dd>
           <dt>Contract</dt><dd><code>0x316C19b923B19E57A281996bfb9f8e96b2DA6427</code></dd>
           <dt>Supply</dt><dd>1,000,000,000</dd>
           <dt>Supply type</dt><dd>fixed supply, no owner</dd>
@@ -62,9 +74,9 @@
         </dl>
       </div>
       <div class="coin">
-        <h3>Fox coin (FOX)</h3>
+        <h3><img src="../soft7/assets/coin-fox.svg" width="38" height="38" alt="" decoding="async">Fox coin (FOX)</h3>
         <dl>
-          <dt>Chain</dt><dd>Robinhood Chain (4663)</dd>
+          <dt>Chain</dt><dd>Robinhood Chain <span class="nw">(4663)</span></dd>
           <dt>Contract</dt><dd><code>0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5</code></dd>
           <dt>Supply</dt><dd>1,000,000,000</dd>
           <dt>Supply type</dt><dd>fixed supply, no owner</dd>
@@ -89,7 +101,9 @@
     </ul>
   </section>
 
-  <footer>Read-only. This page never connects a wallet, asks for a signature or sends a transaction.</footer>
+  <footer>Read-only. This page never connects a wallet, asks for a signature or sends a transaction.
+    <p class="credits">Credits: Tesla, Alfred (AIFRED), Igor, Rise, and Metatron.</p>
+  </footer>
 </main>
 <script>
 (function () {

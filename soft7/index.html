@@ -33,6 +33,35 @@
 <link rel="stylesheet" href="soft7-polish.css?v=20261217a">
 <style>/* staged 2002: the longer claim-lead date lines may wrap on phones instead of widening the page */
 @media (max-width:560px){.claim-lead>span{white-space:normal}}
+/* polish 2026-12-27: coin emblems, coin strip, Past toggle, mobile sound pill */
+.coin-emblem{display:inline-block;flex:0 0 auto;border-radius:50%;vertical-align:middle;filter:drop-shadow(0 0 6px rgba(243,201,107,.22))}
+.coin-emblem.nav-emblem{width:1.35rem;height:1.35rem}
+.coin-emblem.lg{width:3.1rem;height:3.1rem}
+.nav-coins-label{display:none}
+@media (max-width:760px){.nav-coins-label{display:inline}}
+@media (max-width:420px){.coin-emblem.nav-emblem{width:1.2rem;height:1.2rem}.coin-emblem.lg{width:2.7rem;height:2.7rem}}
+.coin-strip{width:var(--wrap);margin:1.6rem auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;padding:.55rem .7rem .55rem 1rem;border:1px solid var(--gold-line);border-radius:999px;background:linear-gradient(90deg,rgba(243,201,107,.06),rgba(155,123,255,.06));}
+.coin-strip a{text-decoration:none;color:var(--ivory)}
+.coin-strip-link{display:inline-flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;min-height:44px}
+.coin-strip-kicker{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.coin-strip-item{display:inline-flex;align-items:center;gap:.5rem}
+.coin-strip-item b{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:.08em}
+.coin-strip-go{color:var(--gold);font-size:.95rem;opacity:.8}
+.coin-strip-anvil{display:inline-flex;align-items:center;min-height:40px;padding:.3rem .95rem;border:1px solid var(--gold-line);border-radius:999px;color:var(--gold)!important;font-size:.86rem;font-weight:500;white-space:nowrap}
+.coin-strip-anvil:hover,.coin-strip-link:hover b{color:#fff}
+.coin-strip-link:focus-visible,.coin-strip-anvil:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:999px}
+.coins-anvil{margin:1rem 0 0}
+#coins{scroll-margin-top:84px}
+.past-wrap{padding-top:0}
+.past-body>.section{width:100%;margin-left:0;margin-right:0}
+.past-body>.section:first-child{padding-top:1.2rem}
+.past>summary .tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:480px){.site-header .bar{gap:.35rem}.site-nav{gap:.38rem}.nav-coins{gap:.2rem}}
+@media (max-width:560px){
+  .coin-strip{border-radius:22px;padding:.6rem .8rem;justify-content:center}
+  .coin-strip-link{justify-content:center}
+  .sound-toggle{top:auto;bottom:max(14px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
+}
 </style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -51,9 +80,9 @@
       <a class="hide-sm" href="#snapshot">Snapshot</a>
       <a class="hide-sm" href="#tiers">Tiers</a>
       <a class="nav-coins" href="#coins" aria-label="Coins: Tiger coin and Fox coin">
-        <span class="coin-chip tiger" aria-hidden="true">T</span>
-        <span class="coin-chip fox" aria-hidden="true">F</span>
-        <span class="hide-sm">Ecosystem</span>
+        <img class="coin-emblem nav-emblem" src="assets/coin-tiger.svg" width="22" height="22" alt="" decoding="async">
+        <img class="coin-emblem nav-emblem" src="assets/coin-fox.svg" width="22" height="22" alt="" decoding="async">
+        <span class="hide-sm">Ecosystem</span><span class="nav-coins-label">Coins</span>
       </a>
       <a class="nav-waves" href="#soft7-777" aria-label="Soft7 7,777 clans">7,777</a>
       <a class="hide-sm" href="./about.html">The Circle</a>
@@ -119,14 +148,14 @@
       <p class="tracker-key"><b>2 of 7 open.</b> Open means on-chain today.</p>
       <div class="live-row">
         <span data-chain-live><i class="live-dot" aria-hidden="true"></i><span data-chain-text>Robinhood Chain · 77 of 77 on-chain</span></span>
-        <span class="claim-lead"><a class="inline-link" href="../claim/">Seven Doors claim</a><span>Opened Mon, Dec 14, 2026 · 12:00 PM PT</span><span>Round one closed Mon, Dec 21, 2026 · 12:00 PM PT</span><span>Claim window ends Mon, Jan 4, 2027 · 12:00 PM PT (for any later round)</span></span>
+        <span class="claim-lead"><a class="inline-link" href="../claim/">Seven Doors claim</a><span>Opened Mon, Dec 14, 2026 · 12:00 PM PT</span><span>Round one closed Mon, Dec 21, 2026 · 12:00 PM PT</span><span data-r2-line>Round two closes Mon, Dec 28, 2026 · 12:00 PM PT</span><span>Claim window ends Mon, Jan 4, 2027 · 12:00 PM PT (for any later round)</span></span>
       </div>
       <div class="next-door" data-next-door="" hidden role="timer" aria-live="off">
         <span class="nd-label">The next clan arrives in</span>
         <div class="nd-units"><div><b data-nd-d>--</b><span>Days</span></div><div><b data-nd-h>--</b><span>Hours</span></div><div><b data-nd-m>--</b><span>Min</span></div><div><b data-nd-s>--</b><span>Sec</span></div></div>
       </div>
       <p class="cta-row">
-        <a class="btn" href="../claim/">Seven Doors claim</a>
+        <a class="btn" href="../claim/" data-claim-cta>Seven Doors claim</a>
         <a class="btn btn-ghost" href="#doors-poll">Pick the next clan</a>
         <a class="btn btn-ghost" href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">View on OpenSea</a>
         <a class="btn btn-ghost" href="./about.html">Enter The Circle</a>
@@ -141,22 +170,15 @@
     </div>
   </section>
 
-  <section class="section doors-poll" id="doors-poll" aria-labelledby="poll-title" data-poll data-poll-endpoint="" data-poll-key="soft7-door-vote-20261210">
-    <div class="section-head">
-      <p class="kicker">Seven Doors</p>
-      <h2 id="poll-title">Which clan comes next?</h2>
-      <p class="sub">Two are open. Four are yours to choose. The Seventh stays locked.</p>
-    </div>
-    <ul class="poll-grid" role="group" aria-labelledby="poll-title">
-      <li><button type="button" class="door-btn" data-door="wolf" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Wolf</span><span class="door-tag">Clan 3 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
-      <li><button type="button" class="door-btn" data-door="starlight-raccoon" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Raccoon</span><span class="door-desc">A mask and a starlit glint.</span><span class="door-tag">Clan 4 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
-      <li><button type="button" class="door-btn" data-door="panther" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Panther</span><span class="door-desc">Midnight indigo coat, faint gold rosettes.</span><span class="door-tag">Clan 5 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
-      <li><button type="button" class="door-btn" data-door="phoenix" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Phoenix</span><span class="door-desc">An ember-feather crest.</span><span class="door-tag">Clan 6 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
-      <li class="door-lock-li"><div class="door-lock" role="group" aria-label="Clan 7, The Seventh. Locked and unrevealed. Not open to a vote."><span class="door-frame" aria-hidden="true">?</span><span><span class="door-name">The Seventh</span><span class="door-tag" style="display:block">Clan 7 · locked</span></span></div></li>
-    </ul>
-    <p class="poll-status" data-poll-status aria-live="polite"></p>
-    <p class="poll-note" data-poll-note>One tap. Saved on this device. No wallet, no email.</p>
-  </section>
+  <div class="coin-strip" aria-label="Tiger coin and Fox coin">
+    <a class="coin-strip-link" href="#coins">
+      <span class="coin-strip-kicker">Coins</span>
+      <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-tiger.svg" width="34" height="34" alt="" decoding="async"><b>TIGER</b></span>
+      <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-fox.svg" width="34" height="34" alt="" decoding="async"><b>FOX</b></span>
+      <span class="coin-strip-go" aria-hidden="true">↓</span>
+    </a>
+    <a class="coin-strip-anvil" href="../anvil/">The Anvil →</a>
+  </div>
 
   <section class="section" id="coins" aria-labelledby="coins-title">
     <div class="section-head">
@@ -185,7 +207,7 @@
 <div class="coin-grid">
       <article class="coin-card card-surface">
         <header>
-          <span class="coin-chip tiger lg" aria-hidden="true">T</span>
+          <img class="coin-emblem lg" src="assets/coin-tiger.svg" width="52" height="52" alt="" decoding="async">
           <div>
             <h3>Tiger coin</h3>
             <span class="coin-ticker">TIGER</span>
@@ -202,7 +224,7 @@
       </article>
       <article class="coin-card card-surface">
         <header>
-          <span class="coin-chip fox lg" aria-hidden="true">F</span>
+          <img class="coin-emblem lg" src="assets/coin-fox.svg" width="52" height="52" alt="" decoding="async">
           <div>
             <h3>Fox coin</h3>
             <span class="coin-ticker">FOX</span>
@@ -226,45 +248,26 @@
         <p><b>Pulse.</b> A weekly check-in, held-since steps that start over when a piece changes hands, and clan goals. It brings looks, lore chapters, a place on the clan wall and clan access. It lives off-chain and never changes the art.</p>
         <p>The other four clans have no coin.</p>
         <p><a class="inline-link" href="./back.html">See the back page for the full system</a></p>
+        <p>The Anvil reads how long a wallet has held each coin. <a class="inline-link" href="../anvil/">Check a wallet at the Anvil</a></p>
       </div>
     </details>
   </section>
 
-
-  <section class="section seat-band" aria-labelledby="eligibility-title">
-    <div class="checker card-surface" id="eligibility">
-        <div class="checker-head">
-          <h2 id="eligibility-title">Green Squares check</h2>
-          <p class="kicker"><span class="sq" aria-hidden="true"></span>Read-only</p>
-        </div>
-        <div class="window" role="group" aria-label="7-day snapshot window">
-        <div class="end">
-          <span class="lbl">Opens</span>
-          <span class="when">Fri, Nov 27, 2026</span>
-          <span class="utc"><b>12:00 PM PT</b> · 20:00 UTC</span>
-        </div>
-        <div class="span" aria-hidden="true"><span class="days">7 days</span><span class="track"></span></div>
-        <div class="end close">
-          <span class="lbl">Closes</span>
-          <span class="when">Fri, Dec 4, 2026</span>
-          <span class="utc"><b>12:00 PM PT</b> · 20:00 UTC</span>
-        </div>
-      </div>
-        <form id="eligibility-form" action="#eligibility" method="get">
-          <label for="eligibility-address">Paste any wallet address</label>
-          <div class="checker-row">
-            <input id="eligibility-address" name="address" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="42" placeholder="0x…" aria-describedby="eligibility-help">
-            <button type="submit" class="btn btn-lime" id="eligibility-submit">Check Squares</button>
-          </div>
-          <ul class="trust" aria-label="How this check works">
-            <li>Zero wallet connect</li>
-            <li>Zero signatures</li>
-            <li>Zero claim links</li>
-          </ul>
-          <p id="eligibility-help" class="checker-help">Read-only. Seven Green Squares make one entry. Cubes do not count. Nothing to connect or sign.</p>
-        </form>
-        <div id="eligibility-result" class="checker-result" role="status" aria-live="polite" hidden></div>
+  <section class="section doors-poll" id="doors-poll" aria-labelledby="poll-title" data-poll data-poll-endpoint="" data-poll-key="soft7-door-vote-20261210">
+    <div class="section-head">
+      <p class="kicker">Seven Doors</p>
+      <h2 id="poll-title">Which clan comes next?</h2>
+      <p class="sub">Two are open. Four are yours to choose. The Seventh stays locked.</p>
     </div>
+    <ul class="poll-grid" role="group" aria-labelledby="poll-title">
+      <li><button type="button" class="door-btn" data-door="wolf" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Wolf</span><span class="door-desc">Reads the trail before it moves.</span><span class="door-tag">Clan 3 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
+      <li><button type="button" class="door-btn" data-door="starlight-raccoon" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Raccoon</span><span class="door-desc">A mask and a starlit glint.</span><span class="door-tag">Clan 4 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
+      <li><button type="button" class="door-btn" data-door="panther" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Panther</span><span class="door-desc">Midnight indigo coat, faint gold rosettes.</span><span class="door-tag">Clan 5 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
+      <li><button type="button" class="door-btn" data-door="phoenix" aria-pressed="false"><span class="door-frame" aria-hidden="true"><span class="glow"></span><span class="leaf l"><i class="knob"></i></span><span class="leaf r"><i class="knob"></i></span></span><span class="door-name">Phoenix</span><span class="door-desc">An ember-feather crest.</span><span class="door-tag">Clan 6 · not yet on-chain</span><span class="door-count" data-door-count hidden></span></button></li>
+      <li class="door-lock-li"><div class="door-lock" role="group" aria-label="Clan 7, The Seventh. Locked and unrevealed. Not open to a vote."><span class="door-frame" aria-hidden="true">?</span><span><span class="door-name">The Seventh</span><span class="door-tag" style="display:block">Clan 7 · locked</span></span></div></li>
+    </ul>
+    <p class="poll-status" data-poll-status aria-live="polite"></p>
+    <p class="poll-note" data-poll-note>One tap. Saved on this device. No wallet, no email.</p>
   </section>
 
   <section class="section" id="frequencies" aria-labelledby="freq-title">
@@ -282,27 +285,70 @@
       <p class="gate-line" data-gate tabindex="0">The first seventy-seven come first.</p>
       <p class="gate-more" data-gate-more hidden>The circle was always here.</p>
       <p class="dust-line">From stars to dust. Dust to seed. Seed to gold.</p>
-      <p class="sub">Sound stays off until you turn it on. These seven forks are the first step. The full ladder sits with <a class="inline-link" href="../claim/">the claim page</a>.</p>
+      <p class="sub">Sound stays off until you turn it on. These seven forks are the first step.</p>
       <div class="glimpse" data-glimpse></div>
       <button type="button" class="bridge-hit" data-bridge hidden>A span of light</button>
     </div>
   </section>
 
-  <section class="section" id="snapshot" aria-labelledby="snapshot-title">
-    <div class="section-head">
-      <p class="kicker"><span class="sq" aria-hidden="true"></span>Past · Snapshot window (closed Dec 4)</p>
-      <h2 id="snapshot-title">Seven days. Seventy seats.</h2>
-      <p class="sub">One Green Squares snapshot names the 70 seats, #008 through #077. <span data-window-copy>The window opened Fri, Nov 27 at noon PT and closed Fri, Dec 4 at noon PT.</span></p>
-    </div>
-    <ul class="rules">
-      <li class="card-surface"><span class="n lime">7+</span><span class="t">Green Squares only</span><span class="d"><a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x505a22ffed8d37ebe580ffd98d2cdb0021189146" rel="noopener noreferrer" target="_blank">Green Squares contract</a>. Cubes are excluded.</span></li>
-      <li class="card-surface"><span class="n">1</span><span class="t">Entry per wallet</span><span class="d">Holding more than 7 Squares does not add entries.</span></li>
-      <li class="card-surface"><span class="n">70</span><span class="t">Seats · #008–#077</span><span class="d">Every seat is a Soft7 77 piece from the potion circles.</span></li>
-      <li class="card-surface"><span class="n lead">Robinhood Chain</span><span class="t">Published, re-runnable draw</span><span class="d">Seeded by the Day 7 closing block hash. Chain ID 4663.</span></li>
-      <li class="card-surface"><span class="n">→</span><span class="t">Direct owner transfer</span><span class="d">Selected wallets receive their piece straight from the owner wallet.</span></li>
-      <li class="card-surface"><span class="n">0</span><span class="t">Connects, signatures, claim links</span><span class="d">Soft7 will never DM you first. Anyone asking is not us.</span></li>
-    </ul>
-    <p class="fine">Eligibility is not a guaranteed seat. The closing block number is recorded at close.</p>
+  <section class="section past-wrap" id="past" aria-label="Past">
+    <details class="dig past" id="past-details">
+      <summary><span>Past<span class="tag">Snapshot closed Dec 4</span></span></summary>
+      <div class="past-body">
+    <section class="section seat-band" aria-labelledby="eligibility-title">
+      <div class="checker card-surface" id="eligibility">
+          <div class="checker-head">
+            <h2 id="eligibility-title">Green Squares check</h2>
+            <p class="kicker"><span class="sq" aria-hidden="true"></span>Read-only</p>
+          </div>
+          <div class="window" role="group" aria-label="7-day snapshot window">
+          <div class="end">
+            <span class="lbl">Opens</span>
+            <span class="when">Fri, Nov 27, 2026</span>
+            <span class="utc"><b>12:00 PM PT</b> · 20:00 UTC</span>
+          </div>
+          <div class="span" aria-hidden="true"><span class="days">7 days</span><span class="track"></span></div>
+          <div class="end close">
+            <span class="lbl">Closes</span>
+            <span class="when">Fri, Dec 4, 2026</span>
+            <span class="utc"><b>12:00 PM PT</b> · 20:00 UTC</span>
+          </div>
+        </div>
+          <form id="eligibility-form" action="#eligibility" method="get">
+            <label for="eligibility-address">Paste any wallet address</label>
+            <div class="checker-row">
+              <input id="eligibility-address" name="address" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="42" placeholder="0x…" aria-describedby="eligibility-help">
+              <button type="submit" class="btn btn-lime" id="eligibility-submit">Check Squares</button>
+            </div>
+            <ul class="trust" aria-label="How this check works">
+              <li>Zero wallet connect</li>
+              <li>Zero signatures</li>
+              <li>Zero claim links</li>
+            </ul>
+            <p id="eligibility-help" class="checker-help">Read-only. Seven Green Squares make one entry. Cubes do not count. Nothing to connect or sign.</p>
+          </form>
+          <div id="eligibility-result" class="checker-result" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="snapshot" aria-labelledby="snapshot-title">
+      <div class="section-head">
+        <p class="kicker"><span class="sq" aria-hidden="true"></span>Past · Snapshot window (closed Dec 4)</p>
+        <h2 id="snapshot-title">Seven days. Seventy seats.</h2>
+        <p class="sub">One Green Squares snapshot names the 70 seats, #008 through #077. <span data-window-copy>The window opened Fri, Nov 27 at noon PT and closed Fri, Dec 4 at noon PT.</span></p>
+      </div>
+      <ul class="rules">
+        <li class="card-surface"><span class="n lime">7+</span><span class="t">Green Squares only</span><span class="d"><a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x505a22ffed8d37ebe580ffd98d2cdb0021189146" rel="noopener noreferrer" target="_blank">Green Squares contract</a>. Cubes are excluded.</span></li>
+        <li class="card-surface"><span class="n">1</span><span class="t">Entry per wallet</span><span class="d">Holding more than 7 Squares does not add entries.</span></li>
+        <li class="card-surface"><span class="n">70</span><span class="t">Seats · #008–#077</span><span class="d">Every seat is a Soft7 77 piece from the potion circles.</span></li>
+        <li class="card-surface"><span class="n lead">Robinhood Chain</span><span class="t">Published, re-runnable draw</span><span class="d">Seeded by the Day 7 closing block hash. Chain ID 4663.</span></li>
+        <li class="card-surface"><span class="n">→</span><span class="t">Direct owner transfer</span><span class="d">Selected wallets receive their piece straight from the owner wallet.</span></li>
+        <li class="card-surface"><span class="n">0</span><span class="t">Connects, signatures, claim links</span><span class="d">Soft7 will never DM you first. Anyone asking is not us.</span></li>
+      </ul>
+      <p class="fine">Eligibility is not a guaranteed seat. The closing block number is recorded at close.</p>
+    </section>
+      </div>
+    </details>
   </section>
 
   <section class="section" id="tiers" aria-labelledby="tiers-title">
@@ -347,7 +393,7 @@
       <h2 id="s777-title">Soft7 7,777: six clans</h2>
       <p class="sub">The genesis is tigers and foxes. The next wave widens the circle to six clans.</p>
     </div>
-    <div class="clan-grid"><div class="clan"><h3>Tiger</h3><p>Hood up, tiger stripes.</p></div><div class="clan"><h3>Fox</h3><p>A warm dawn tint along the fur and hood.</p></div><div class="clan"><h3>Wolf</h3></div><div class="clan"><h3>Raccoon</h3><p>A mask and a starlit glint.</p></div><div class="clan"><h3>Panther</h3><p>Midnight indigo coat, faint gold rosettes that show only in light.</p></div><div class="clan"><h3>Phoenix</h3><p>An ember-feather crest.</p></div></div>
+    <div class="clan-grid"><div class="clan"><h3>Tiger</h3><p>Hood up, tiger stripes.</p></div><div class="clan"><h3>Fox</h3><p>A warm dawn tint along the fur and hood.</p></div><div class="clan"><h3>Wolf</h3><p>Reads the trail before it moves.</p></div><div class="clan"><h3>Raccoon</h3><p>A mask and a starlit glint.</p></div><div class="clan"><h3>Panther</h3><p>Midnight indigo coat, faint gold rosettes that show only in light.</p></div><div class="clan"><h3>Phoenix</h3><p>An ember-feather crest.</p></div></div>
     <p class="sub primal-line"><span class="kicker">Primal</span> The instinct underneath every clan, the part that doesn't follow rules, just survives.</p>
     <p class="dig-hint"><a class="inline-link" href="./back.html#clans">The clan structure, on the back page</a></p>
   </section>
@@ -469,7 +515,7 @@
     <p class="oc-chain">Robinhood Chain (4663)</p>
     <ul>
       <li>
-        <span class="oc-name">Seven Doors <small>claim contract · round one</small></span>
+        <span class="oc-name">Seven Doors <small>claim contract</small></span>
         <code class="coin-full">0x96caDabAF413CfcE9ad6099b20b4099170958E6B</code>
         <button type="button" class="copy-addr" data-copy="0x96caDabAF413CfcE9ad6099b20b4099170958E6B" aria-label="Copy Seven Doors contract address">Copy</button>
         <a class="inline-link" href="https://robinhoodchain.blockscout.com/address/0x96caDabAF413CfcE9ad6099b20b4099170958E6B" rel="noopener noreferrer" target="_blank">Blockscout</a>
@@ -702,6 +748,41 @@
       };
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
     });
+  });
+})();
+</script>
+<script>
+/* polish 2026-12-27: hero claim CTA follows the Round two close (Mon, Dec 28, 2026 · 12:00 PM PT),
+   and links into the collapsed "Past" block open it. No chain calls, no wallet. */
+(function () {
+  var R2_CLOSE = 1798488000; // Mon, Dec 28, 2026 · 12:00 PM PT
+  function syncClaimCta() {
+    var closed = Math.floor(Date.now() / 1000) >= R2_CLOSE;
+    var cta = document.querySelector("[data-claim-cta]");
+    var line = document.querySelector("[data-r2-line]");
+    if (cta) {
+      if (closed) { cta.textContent = "Seven Doors claim status"; cta.classList.add("btn-ghost"); cta.setAttribute("data-claim-closed", ""); }
+      else { cta.textContent = "Seven Doors claim"; cta.classList.remove("btn-ghost"); cta.removeAttribute("data-claim-closed"); }
+    }
+    if (line) line.textContent = closed ? "Round two closed Mon, Dec 28, 2026 · 12:00 PM PT" : "Round two closes Mon, Dec 28, 2026 · 12:00 PM PT";
+  }
+  syncClaimCta();
+  setInterval(syncClaimCta, 30000);
+  var past = document.getElementById("past-details");
+  function openPastForHash() {
+    if (!past || !location.hash) return;
+    var t = null;
+    try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (t && past.contains(t) && !past.open) { past.open = true; setTimeout(function () { t.scrollIntoView(); }, 0); }
+  }
+  openPastForHash();
+  window.addEventListener("hashchange", openPastForHash);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !past) return;
+    var id = a.getAttribute("href").slice(1);
+    var t = id && document.getElementById(id);
+    if (t && past.contains(t) && !past.open) { past.open = true; setTimeout(function () { t.scrollIntoView(); }, 0); }
   });
 })();
 </script>
