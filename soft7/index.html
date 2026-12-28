@@ -62,6 +62,49 @@
   .coin-strip-link{justify-content:center}
   .sound-toggle{top:auto;bottom:max(14px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
 }
+/* polish 2026-12-27 v2: no top banner, coins + The Anvil on screen one, slim nav */
+@media (min-width:1100px){
+  .hero{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:1.2rem 2.4rem;padding-top:.9rem}
+  .hero-copy{max-width:none}
+  .hero .cta-row{flex-wrap:nowrap;gap:.6rem}
+  .hero .cta-row .btn{padding:.7rem 1.1rem;white-space:nowrap}
+}
+@media (min-width:390px){.site-nav > a{white-space:nowrap}}
+@media (min-width:761px) and (max-width:900px){.site-nav .hide-sm{display:none}.site-nav .nav-more{display:block}.site-nav{gap:.7rem;font-size:.82rem}}
+@media (min-width:761px) and (max-width:1099px){.site-nav{gap:.85rem;font-size:.86rem}.site-header .bar{gap:.8rem}}
+.hero > .coin-strip{grid-column:1 / -1;width:100%;margin-top:.9rem}
+@media (max-width:900px){.hero > .hero-stage{order:1}.hero > .coin-strip{order:2;margin-top:.2rem}.hero > .hero-copy{order:3}}
+.coin-strip{margin-top:.9rem;padding:.6rem .65rem .6rem 1.15rem;border-color:rgba(243,201,107,.55);border-radius:26px;background:linear-gradient(90deg,rgba(243,201,107,.12),rgba(155,123,255,.09));box-shadow:0 0 0 1px rgba(243,201,107,.08),0 14px 40px rgba(0,0,0,.35),inset 0 0 30px rgba(243,201,107,.05)}
+.coin-strip .coin-emblem{width:44px;height:44px}
+.coin-strip-kicker{font-size:.78rem;letter-spacing:.18em;white-space:nowrap}
+.coin-strip-item b{font-size:1.3rem}
+.coin-strip-chain{color:var(--muted);font-size:.9rem;letter-spacing:.02em}
+.btn-anvil{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem 1.25rem;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,rgba(243,201,107,.2),rgba(243,201,107,.08));color:#f6d98f!important;font-weight:600;font-size:.95rem;letter-spacing:.01em;white-space:nowrap;text-decoration:none;box-shadow:0 0 18px rgba(243,201,107,.16);transition:background .18s ease,color .18s ease}
+.btn-anvil:hover{background:rgba(243,201,107,.3);color:#fff!important}
+.btn-anvil:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.anvil-showcase{margin:1.2rem 0 0;display:grid;grid-template-columns:minmax(0,1.25fr) auto;align-items:center;gap:1rem 1.6rem;padding:1.3rem 1.5rem;border:1px solid rgba(243,201,107,.5);border-radius:22px;background:linear-gradient(120deg,rgba(243,201,107,.1),rgba(155,123,255,.07) 60%,rgba(7,11,16,.2))}
+.anvil-showcase .kicker{margin:0 0 .2rem}
+.anvil-showcase h3{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.3rem);font-weight:600;color:var(--gold);letter-spacing:.02em}
+.anvil-showcase-lead{margin:.35rem 0 0;color:var(--ivory);font-size:1.02rem;line-height:1.5}
+.anvil-tier-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.55rem;grid-column:1 / -1}
+.anvil-tier-pills li{display:inline-flex;align-items:baseline;gap:.5rem;padding:.45rem .95rem;border:1px solid var(--gold-line);border-radius:999px;background:rgba(7,11,16,.45)}
+.anvil-tier-pills b{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ivory)}
+.anvil-tier-pills span{font-size:.86rem;color:var(--muted);white-space:nowrap}
+.anvil-tier-pills .tier-ember{border-color:rgba(224,118,43,.55)}
+.anvil-tier-pills .tier-ember b{color:#f0a060}
+.anvil-tier-pills .tier-flame{border-color:rgba(243,160,70,.6)}
+.anvil-tier-pills .tier-flame b{color:#f6c36b}
+.anvil-tier-pills .tier-phoenix{border-color:rgba(243,201,107,.75);box-shadow:0 0 14px rgba(243,201,107,.14)}
+.anvil-tier-pills .tier-phoenix b{color:#f8dc96}
+.anvil-showcase-cta{grid-column:2;grid-row:1;justify-self:end}
+@media (max-width:760px){
+  .anvil-showcase{grid-template-columns:1fr;padding:1.1rem 1.1rem}
+  .anvil-showcase-cta{grid-column:1;grid-row:auto;justify-self:stretch}
+  .coin-strip{justify-content:center}
+  .coin-strip-link{justify-content:center}
+  .coin-strip-chain{flex-basis:100%;text-align:center}
+}
+@media (max-width:420px){.coin-strip .coin-emblem{width:38px;height:38px}}
 </style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -74,17 +117,12 @@
     <a class="mark" href="./" aria-current="page">Soft7 77 <small>by TigerWillCA</small></a>
     <nav class="site-nav" aria-label="Soft7 77">
       <a class="nav-waves" href="#genesis">Genesis</a>
-      <a class="hide-sm" href="#doors-poll">Clans</a>
-      <a class="hide-sm" href="#traits">Traits</a>
-      <a class="hide-sm" href="#frequencies">Frequency</a>
-      <a class="hide-sm" href="#snapshot">Snapshot</a>
-      <a class="hide-sm" href="#tiers">Tiers</a>
-      <a class="nav-coins" href="#coins" aria-label="Coins: Tiger coin and Fox coin">
+      <a class="nav-coins" href="#coins" aria-label="Coins and The Anvil: Tiger coin and Fox coin">
         <img class="coin-emblem nav-emblem" src="assets/coin-tiger.svg" width="22" height="22" alt="" decoding="async">
         <img class="coin-emblem nav-emblem" src="assets/coin-fox.svg" width="22" height="22" alt="" decoding="async">
-        <span class="hide-sm">Ecosystem</span><span class="nav-coins-label">Coins</span>
+        <span class="hide-sm">Coins &amp; Anvil</span><span class="nav-coins-label">Coins</span>
       </a>
-      <a class="nav-waves" href="#soft7-777" aria-label="Soft7 7,777 clans">7,777</a>
+      <a class="hide-sm" href="#doors-poll">Clans</a>
       <a class="hide-sm" href="./about.html">The Circle</a>
       <a href="./back.html">Back page</a>
       <a class="hide-sm" href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">OpenSea</a>
@@ -93,12 +131,13 @@
         <summary aria-label="More pages">Menu</summary>
         <div class="nav-more-list">
           <a href="../claim/">Seven Doors claim</a>
+          <a href="../anvil/">The Anvil</a>
           <a href="#doors-poll">Clans</a>
           <a href="#traits">Traits</a>
           <a href="#frequencies">Frequency</a>
           <a href="#snapshot">Snapshot (past)</a>
           <a href="#tiers">Tiers</a>
-          <a href="#coins">Ecosystem</a>
+          <a href="#soft7-777">Soft7 7,777</a>
           <a href="./about.html">The Circle</a>
           <a href="https://opensea.io/collection/soft7-77" rel="noopener noreferrer" target="_blank">OpenSea</a>
         </div>
@@ -108,7 +147,6 @@
 </header>
 <main id="content">
   <section class="hero" id="genesis" aria-labelledby="hero-title">
-    <div class="living-banner" data-living-banner></div>
     <div class="hero-stage">
       <svg class="ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
         <circle cx="200" cy="200" r="176" fill="none" stroke="rgba(243,201,107,0.22)" stroke-width="0.8"/>
@@ -168,17 +206,18 @@
       </p>
       <p class="quiet-line">Quiet Magic. The contract is the proof.</p>
     </div>
+
+    <div class="coin-strip" aria-label="Tiger coin, Fox coin, and The Anvil">
+      <a class="coin-strip-link" href="#coins">
+        <span class="coin-strip-kicker">Coins + The Anvil</span>
+        <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-tiger.svg" width="44" height="44" alt="" decoding="async"><b>TIGER</b></span>
+        <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-fox.svg" width="44" height="44" alt="" decoding="async"><b>FOX</b></span>
+        <span class="coin-strip-chain">Robinhood Chain 4663 · Fixed supply, no owner</span>
+      </a>
+      <a class="coin-strip-anvil btn-anvil" href="../anvil/">Open The Anvil →</a>
+    </div>
   </section>
 
-  <div class="coin-strip" aria-label="Tiger coin and Fox coin">
-    <a class="coin-strip-link" href="#coins">
-      <span class="coin-strip-kicker">Coins</span>
-      <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-tiger.svg" width="34" height="34" alt="" decoding="async"><b>TIGER</b></span>
-      <span class="coin-strip-item"><img class="coin-emblem" src="assets/coin-fox.svg" width="34" height="34" alt="" decoding="async"><b>FOX</b></span>
-      <span class="coin-strip-go" aria-hidden="true">↓</span>
-    </a>
-    <a class="coin-strip-anvil" href="../anvil/">The Anvil →</a>
-  </div>
 
   <section class="section" id="coins" aria-labelledby="coins-title">
     <div class="section-head">
@@ -239,6 +278,20 @@
         </p>
         <p class="coin-official">Only this address is the official coin.</p>
       </article>
+    </div>
+
+    <div class="anvil-showcase card-surface" aria-labelledby="anvil-showcase-title">
+      <div class="anvil-showcase-copy">
+        <p class="kicker">Coins + The Anvil</p>
+        <h3 id="anvil-showcase-title">The Anvil</h3>
+        <p class="anvil-showcase-lead">Bring TIGER or FOX to the Anvil. On-chain held-time tiers on Robinhood Chain 4663.</p>
+      </div>
+      <ul class="anvil-tier-pills" aria-label="The Anvil held-time tiers">
+        <li class="tier-ember"><b>Ember</b><span>7 days · 1x</span></li>
+        <li class="tier-flame"><b>Flame</b><span>30 days · 2x</span></li>
+        <li class="tier-phoenix"><b>Phoenix</b><span>77 days · 5x</span></li>
+      </ul>
+      <a class="btn-anvil anvil-showcase-cta" href="../anvil/">Check your wallet at The Anvil →</a>
     </div>
 
     <details class="dig">

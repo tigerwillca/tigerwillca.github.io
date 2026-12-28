@@ -29,6 +29,14 @@
 <link rel="stylesheet" href="soft7.css?v=20261210c">
 <link rel="stylesheet" href="soft7-launch.css?v=20261214a">
 <link rel="stylesheet" href="soft7-polish.css?v=20261217a">
+<style>/* polish 2026-12-27 v2: minted coin emblems beside the Coins heading */
+.coin-emblem{display:inline-block;flex:0 0 auto;border-radius:50%;vertical-align:middle;filter:drop-shadow(0 0 6px rgba(243,201,107,.22))}
+.coins-anvil-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.coins-anvil-emblems{display:inline-flex;align-items:center}
+.coins-anvil-emblems img{width:56px;height:56px}
+.coins-anvil-emblems img + img{margin-left:-12px}
+@media (max-width:420px){.coins-anvil-emblems img{width:46px;height:46px}}
+</style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -95,7 +103,7 @@
   </section>
 
   <section class="section narrow" id="coins-anvil" aria-labelledby="coins-anvil-title">
-    <div class="section-head"><p class="kicker">Coins</p><h2 id="coins-anvil-title">Tiger coin and Fox coin</h2></div>
+    <div class="section-head"><p class="kicker">Coins</p><div class="coins-anvil-head"><span class="coins-anvil-emblems" aria-hidden="true"><img class="coin-emblem" src="./assets/coin-tiger.svg" width="56" height="56" alt="" decoding="async"><img class="coin-emblem" src="./assets/coin-fox.svg" width="56" height="56" alt="" decoding="async"></span><h2 id="coins-anvil-title">Tiger coin and Fox coin</h2></div></div>
     <p class="sub">TIGER goes with the tigers and FOX goes with the foxes. Both are optional companions to the art, on Robinhood Chain (4663). <a class="inline-link" href="./#coins">See the coins on the front page</a></p>
     <p class="sub">The Anvil reads how long a wallet has held each coin. <a class="inline-link" href="../anvil/">Check a wallet at the Anvil</a></p>
   </section>
