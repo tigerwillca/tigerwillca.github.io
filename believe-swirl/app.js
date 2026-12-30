@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // PASTE JENNIFER'S TIP LINK HERE.
+  // Optional support link. Leave empty to hide the support link.
   // Venmo, Ko-fi, PayPal, or similar. Use the full URL, including https://.
   // Leave this as an empty string and the Support button is not shown at all.
   // See README.md in this folder.
@@ -97,7 +97,7 @@
       c0: "#e15a32", c1: "#ffb066", c2: "#ffd0a4", hot: "#ffb080", deep: "#c44828", core: "#ffe0c4", accent: "#ffcc66" }
   ];
 
-  // Not part of the style cycle. Shown only on her birthday, or with ?preview=birthday.
+  // Not part of the style cycle. Shown only on the chosen birthday, or with ?preview=birthday.
   var BIRTHDAY = {
     id: "birthday", name: "Birthday", arms: 5, twist: 4.4, spin: 0.06, jitter: 0.85, size: 1.18,
     c0: "#e8a05a", c1: "#ffd7a4", c2: "#f2a0b4", hot: "#ffd0b4", deep: "#c47870", core: "#fff3e2", accent: "#ffb4c8"
@@ -110,7 +110,7 @@
   var canvas = document.getElementById("c");
   var cueEl = document.getElementById("cue");
   var lineEl = document.getElementById("line");
-  var hintEl = document.getElementById("hint");
+  var welcomeEl = document.getElementById("welcome");
   var toneBtn = document.getElementById("tone");
   var lookBtn = document.getElementById("look");
   var swatchEl = document.getElementById("swatch");
@@ -234,7 +234,7 @@
     } catch (e) { return []; }
   }
   function todaysLine() {
-    if (birthdayOn()) return "Happy Birthday, Jennifer";
+    if (birthdayOn()) return "Happy Birthday!";
     var mine = readWords();
     if (mine.length) {
       var n = dayNum();
@@ -776,8 +776,8 @@
     swatchEl.style.background = look.c1;
     swatchEl.style.boxShadow = "0 0 8px " + look.c1;
     var label = birthdayOn()
-      ? "Birthday swirl today."
-      : "Swirl style: " + look.name + ". Tap to change.";
+      ? "Colors. Birthday swirl today."
+      : "Colors. Swirl style: " + look.name + ". Tap to change.";
     lookBtn.setAttribute("aria-label", label);
     lookBtn.title = look.name;
     if (announce) {
@@ -800,7 +800,7 @@
     lineEl.removeAttribute("aria-hidden");
     lineEl.textContent = todaysLine();
     lineEl.classList.add("show");
-    hintEl.classList.add("show");
+    welcomeEl.hidden = true;
     actionsEl.classList.add("show");
     actionsEl.setAttribute("aria-hidden", "false");
     if ("inert" in actionsEl) actionsEl.inert = false;
@@ -808,7 +808,7 @@
   function hideEnd() {
     lineEl.classList.remove("show");
     lineEl.setAttribute("aria-hidden", "true");
-    hintEl.classList.remove("show");
+    welcomeEl.hidden = true;
     actionsEl.classList.remove("show");
     actionsEl.setAttribute("aria-hidden", "true");
     if ("inert" in actionsEl) actionsEl.inert = true;
@@ -1002,6 +1002,7 @@
   function replay() {
     var opening = !begun || revealed;
     begun = true;
+    welcomeEl.hidden = true;
     document.body.classList.remove("waiting");
     start = performance.now();
     revealed = false;
@@ -1013,9 +1014,6 @@
     update(start);
     if (opening) playChime();
   }
-  function beginIfNeeded() {
-    if (!begun) replay();
-  }
   function isControl(node) {
     return !!(node && node.closest && node.closest("button, a"));
   }
@@ -1026,8 +1024,7 @@
   lookBtn.addEventListener("click", function (e) {
     e.stopPropagation();
     e.preventDefault();
-    beginIfNeeded();
-    if (birthdayOn()) {
+        if (birthdayOn()) {
       lookLiveEl.textContent = "Birthday";
       lookNameEl.textContent = "Birthday";
       lookNameEl.classList.add("show");
@@ -1042,10 +1039,10 @@
   });
   toneBtn.addEventListener("click", function (e) {
     e.stopPropagation();
-    beginIfNeeded();
-    if (tone.on) tone.disable(); else tone.enable();
+        if (tone.on) tone.disable(); else tone.enable();
     toneBtn.setAttribute("aria-pressed", tone.on ? "true" : "false");
-    toneBtn.setAttribute("aria-label", "Soft tone (" + (tone.on ? "on" : "off") + ")");
+    toneBtn.setAttribute("aria-label", tone.on ? "Sound: soft tone on" : "Sound: soft tone off");
+    toneBtn.querySelector("span:last-child").textContent = tone.on ? "Sound on" : "Sound";
   });
   shareBtn.addEventListener("click", function (e) {
     e.stopPropagation();
@@ -1059,22 +1056,30 @@
     support.href = supportHref;
     support.target = "_blank";
     support.rel = "noopener noreferrer";
-    support.textContent = "\u2661 Support Jennifer";
+    support.textContent = "\u2661 Support Believe Swirl";
     actionsEl.appendChild(support);
     support.addEventListener("click", function (e) { e.stopPropagation(); });
   }
 
-  document.addEventListener("click", function (e) {
-    if (isControl(e.target) || isField(e.target)) return;
-    if (!begun) beginIfNeeded();
-    else replay();
+  // Only explicit buttons start or restart a minute.
+  document.getElementById("start").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!begun || revealed) replay();
   });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== " " && e.key !== "Enter") return;
-    if (isControl(e.target) || isField(e.target)) return;
-    e.preventDefault();
-    if (!begun) beginIfNeeded();
-    else replay();
+  document.getElementById("again").addEventListener("click", function (e) {
+    e.stopPropagation();
+    replay();
+  });
+  document.getElementById("read-now").addEventListener("click", function (e) {
+    e.stopPropagation();
+    begun = true;
+    start = performance.now() - TOTAL * 1000;
+    revealed = true;
+    document.body.classList.remove("waiting");
+    showEnd();
+    dirty = true;
+    ensureLoop();
+    update(performance.now());
   });
 
   window.addEventListener("resize", function () { fit(); dirty = true; update(performance.now()); });
@@ -1209,6 +1214,11 @@
     var backupEl = document.getElementById("word-backup");
     var importEl = document.getElementById("word-import");
     var importBtn = document.getElementById("word-import-btn");
+    var undoBox = document.getElementById("word-undo");
+    var undoMessage = document.getElementById("undo-message");
+    var undoBtn = document.getElementById("undo-button");
+    var saveError = document.getElementById("save-error");
+    var undoDraft = null;
     var note = document.getElementById("sheet-note");
     var previewNote = document.getElementById("preview-note");
     var monthEl = document.getElementById("bday-month");
@@ -1228,10 +1238,38 @@
       return out;
     }
     function persistDraft() {
-      try { localStorage.setItem(WORDS_KEY, JSON.stringify(cleanDraft())); } catch (e) {}
+      var saved = true;
+      try {
+        localStorage.setItem(WORDS_KEY, JSON.stringify(cleanDraft()));
+        saveError.textContent = "";
+      } catch (e) {
+        saved = false;
+        saveError.textContent = "These changes couldn’t be saved on this phone. Copy a backup under Backup before closing the app.";
+      }
       if (backupEl) backupEl.value = cleanDraft().join("\n");
       if (revealed) lineEl.textContent = todaysLine();
+      return saved;
     }
+    function rememberUndo(message) {
+      undoDraft = draft.slice();
+      undoMessage.textContent = message;
+      undoBox.hidden = false;
+      undoBox.scrollIntoView({ block: "nearest" });
+    }
+    function clearUndo() {
+      undoDraft = null;
+      undoBox.hidden = true;
+    }
+    undoBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (undoDraft === null) return;
+      draft = undoDraft.slice();
+      clearUndo();
+      var saved = persistDraft();
+      renderWords();
+      sheetNote(saved ? "Your previous words are back." : "Your previous words are back, but couldn’t be saved.");
+      addBtn.focus({ preventScroll: true });
+    });
     function renderWords() {
       while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
       if (!draft.length) {
@@ -1253,6 +1291,7 @@
       ta.setAttribute("aria-label", "Line " + (i + 1));
       ta.value = draft[i];
       ta.addEventListener("input", function () {
+        clearUndo();
         draft[i] = ta.value.slice(0, WORD_LEN);
         persistDraft();
       });
@@ -1267,10 +1306,12 @@
       remove.addEventListener("click", function (e) {
         e.stopPropagation();
         e.preventDefault();
+        if (String(draft[i] || "").trim()) rememberUndo("Line removed. You can undo this.");
+        else clearUndo();
         draft.splice(i, 1);
-        persistDraft();
+        var saved = persistDraft();
         renderWords();
-        sheetNote("Removed.");
+        sheetNote(saved ? "Removed." : "Couldn’t save this change.");
       });
       actions.appendChild(remove);
       row.appendChild(ta);
@@ -1289,6 +1330,7 @@
         e.stopPropagation();
         e.preventDefault();
         if (dest < 0 || dest >= draft.length) return;
+        clearUndo();
         var tmp = draft[i];
         draft[i] = draft[dest];
         draft[dest] = tmp;
@@ -1323,7 +1365,7 @@
       chimeBtn.textContent = on ? "Opening sound is on" : "Opening sound is off";
     }
     function setChime(on) {
-      try { localStorage.setItem(CHIME_KEY, on ? "1" : "0"); } catch (e) {}
+      try { localStorage.setItem(CHIME_KEY, on ? "1" : "0"); } catch (e) { saveError.textContent = "This setting couldn’t be saved on this phone."; }
       syncChime();
     }
     function fillDays(month, keep) {
@@ -1349,7 +1391,7 @@
       try {
         if (!month || !day) localStorage.removeItem(BDAY_KEY);
         else localStorage.setItem(BDAY_KEY, month + "-" + day);
-      } catch (e) {}
+      } catch (e) { saveError.textContent = "This setting couldn’t be saved on this phone."; }
       applyLook(false);
       dirty = true;
       if (revealed) lineEl.textContent = todaysLine();
@@ -1386,6 +1428,7 @@
         sheetNote("That's as many lines as this phone can keep.");
         return;
       }
+      clearUndo();
       draft.push("");
       renderWords();
       var areas = listEl.querySelectorAll("textarea");
@@ -1417,11 +1460,22 @@
         if (s) next.push(s.slice(0, WORD_LEN));
       }
       if (!next.length) { sheetNote("Paste one line or more, then replace."); return; }
+      var existing = cleanDraft();
+      if (existing.length && !window.confirm("Replace your " + existing.length + " saved line" + (existing.length === 1 ? "" : "s") + " with the pasted words?")) {
+        sheetNote("Nothing was changed. Your words are still here.");
+        return;
+      }
+      if (existing.length) rememberUndo("Your words were replaced. You can undo this.");
+      else clearUndo();
       draft = next;
-      persistDraft();
+      var saved = persistDraft();
       renderWords();
-      if (importEl) importEl.value = "";
-      sheetNote("Saved " + next.length + (next.length === 1 ? " line" : " lines") + " on this phone.");
+      if (saved) {
+        importEl.value = "";
+        sheetNote("Saved " + next.length + " line" + (next.length === 1 ? "" : "s") + " on this phone.");
+      } else {
+        sheetNote("Couldn’t save these words. Your pasted copy is still in the box.");
+      }
     });
     if (monthEl && dayEl) {
       loadBirthdayPickers();
