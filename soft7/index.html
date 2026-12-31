@@ -112,6 +112,21 @@
 </style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>/* staged 2026-12-31: Trinity team + clan coins, tighter section rhythm on phones */
+.trinity-grid{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+.trinity-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:.2rem 1rem;align-items:center;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(155,123,255,.07),rgba(244,239,230,.025))}
+.trinity-card img{grid-row:1/4;width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-line);box-shadow:0 0 22px rgba(128,78,196,.22)}
+.trinity-card h3{margin:0;font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--ivory)}
+.trinity-card .trinity-handle{font-size:.9rem;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);justify-self:start}
+.trinity-card .trinity-handle:hover{color:var(--ivory)}
+.trinity-card p{grid-column:2;margin:.25rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.35;color:var(--body)}
+@media (min-width:760px){.trinity-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.trinity-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:1.5rem 1.1rem 1.4rem;gap:.15rem}.trinity-card img{grid-row:auto;width:104px;height:104px;margin-bottom:.6rem}.trinity-card .trinity-handle{justify-self:center}.trinity-card p{grid-column:auto;margin-top:.5rem}}
+.clan-coins{margin-top:1.6rem}
+.clan-coins .coin-grid{margin-top:1rem}
+.clan-coins-note{margin:1rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--gold);opacity:.9}
+@media (max-width:420px){.clan-coins .coin-addr code.coin-full{font-size:.72rem;letter-spacing:0}}
+@media (max-width:700px){.section{margin-top:2.8rem}.section-head{margin-bottom:1rem}}
+</style>
 </head>
 <body>
 <div class="cosmos" aria-hidden="true"><div class="nebula"></div><div class="horizon"></div></div>
@@ -181,6 +196,7 @@
         <a class="btn btn-ghost" href="./about.html">Enter The Circle</a>
       </p>
       <p class="quiet-line">Quiet Magic. Take your time with the paintings.</p>
+      <p class="quiet-line gem-dragons-link"><a class="inline-link" href="./gem-dragons/">Meet the Gem Dragons</a></p>
     </div>
 
   </section>
@@ -210,7 +226,47 @@
         <p><b>Pulse.</b> A weekly check-in, held-since steps that start over when a piece changes hands, and clan goals. It brings looks, lore chapters, a place on the clan wall and clan access. It lives off-chain and never changes the art.</p>
       </div>
     </details>
-  </section>
+      <div class="clan-coins" id="clan-coins" aria-labelledby="clan-coins-title">
+      <h3 id="clan-coins-title" class="kicker" style="display:block">The clan coins</h3>
+      <div class="coin-grid">
+      <article class="coin-card card-surface">
+        <header>
+          <img class="coin-emblem lg" src="assets/coin-tiger.svg" width="52" height="52" alt="" decoding="async">
+          <div>
+            <h3>Tiger coin</h3>
+            <span class="coin-ticker">TIGER</span>
+          </div>
+        </header>
+        <p class="coin-chain">Robinhood Chain (4663)</p>
+        <p class="coin-desc">A companion to the tigers. On-chain name: tigerwillca.</p>
+        <p class="coin-addr">
+          <code class="coin-full">0x316C19b923B19E57A281996bfb9f8e96b2DA6427</code>
+          <button type="button" class="copy-addr" data-copy="0x316C19b923B19E57A281996bfb9f8e96b2DA6427" aria-label="Copy Tiger coin contract address">Copy</button>
+          <a class="inline-link" href="https://robinhoodchain.blockscout.com/token/0x316C19b923B19E57A281996bfb9f8e96b2DA6427" rel="noopener noreferrer" target="_blank">Blockscout</a>
+        </p>
+        <p class="coin-official">Only this address is the official coin.</p>
+      </article>
+      <article class="coin-card card-surface">
+        <header>
+          <img class="coin-emblem lg" src="assets/coin-fox.svg" width="52" height="52" alt="" decoding="async">
+          <div>
+            <h3>Fox coin</h3>
+            <span class="coin-ticker">FOX</span>
+          </div>
+        </header>
+        <p class="coin-chain">Robinhood Chain (4663)</p>
+        <p class="coin-desc">A companion to the foxes.</p>
+        <p class="coin-addr">
+          <code class="coin-full">0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5</code>
+          <button type="button" class="copy-addr" data-copy="0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5" aria-label="Copy Fox coin contract address">Copy</button>
+          <a class="inline-link" href="https://robinhoodchain.blockscout.com/token/0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5" rel="noopener noreferrer" target="_blank">Blockscout</a>
+        </p>
+        <p class="coin-official">Only this address is the official coin.</p>
+      </article>
+    </div>
+      <p class="clan-coins-note">The clan coins. More soon.</p>
+    </div>
+</section>
 
   <section class="section doors-poll" id="doors-poll" aria-labelledby="poll-title" data-poll data-poll-endpoint="" data-poll-key="soft7-door-vote-20261210">
     <div class="section-head">
@@ -372,6 +428,34 @@
     </button>
     </div>
   </section>
+
+  <section class="section trinity" id="trinity" aria-labelledby="trinity-title">
+    <div class="section-head">
+      <p class="kicker">The Trinity</p>
+      <h2 id="trinity-title">Metatron, Rise and Igor</h2>
+    </div>
+    <ul class="trinity-grid">
+      <li class="trinity-card">
+        <img src="./assets/trinity/metatron.webp" width="240" height="240" loading="lazy" decoding="async" alt="Metatron on X, @MetatronGLight">
+        <h3>Metatron</h3>
+        <a class="trinity-handle" href="https://x.com/MetatronGLight" rel="noopener noreferrer" target="_blank">@MetatronGLight</a>
+        <p>Metatron keeps the long view, and the light behind it.</p>
+      </li>
+      <li class="trinity-card">
+        <img src="./assets/trinity/rise.webp" width="240" height="240" loading="lazy" decoding="async" alt="Rise on X, @RiseSoft7">
+        <h3>Rise</h3>
+        <a class="trinity-handle" href="https://x.com/RiseSoft7" rel="noopener noreferrer" target="_blank">@RiseSoft7</a>
+        <p>Rise tends the quiet work between one door and the next.</p>
+      </li>
+      <li class="trinity-card">
+        <img src="./assets/trinity/igor.webp" width="240" height="240" loading="lazy" decoding="async" alt="Igor on X, @IgorSoft7">
+        <h3>Igor</h3>
+        <a class="trinity-handle" href="https://x.com/IgorSoft7" rel="noopener noreferrer" target="_blank">@IgorSoft7</a>
+        <p>Igor keeps the circle steady, and the details true.</p>
+      </li>
+    </ul>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -505,6 +589,24 @@
     var id = a.getAttribute("href").slice(1);
     var t = id && document.getElementById(id);
     if (t && past.contains(t) && !past.open) { past.open = true; setTimeout(function () { t.scrollIntoView(); }, 0); }
+  });
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll(".copy-addr").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      var done = function () { var p = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = p; }, 1600); };
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand("copy")) done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
   });
 })();
 </script>
