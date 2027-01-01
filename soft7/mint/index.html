@@ -211,7 +211,7 @@
       ["f-price", "f-phase", "f-open", "f-supply", "f-art"].forEach(function (id) { $(id).textContent = "—"; });
     } else {
       var phases = ["Closed", "Allowlist", "Public"];
-      $("f-price").textContent = fmtEth(S.price);
+      $("f-price").textContent = contractOpen() ? fmtEth(S.price) : "Shown when the mint opens";
       $("f-phase").textContent = (phases[S.phase] || String(S.phase)) + " (" + S.phase + ")";
       $("f-open").textContent = S.open ? "On" : "Off";
       $("f-supply").textContent = S.minted.toString() + " minted · " + S.remaining.toString() + " left · next #" + S.nextId.toString();
@@ -234,7 +234,7 @@
     var b = $("mint");
     var ok = contractOpen() && !!account && walletChain === CHAIN_ID && !alreadyMinted && !busy;
     b.disabled = !ok;
-    b.textContent = S ? "Mint · " + fmtEth(S.price) : "Mint";
+    b.textContent = (S && contractOpen()) ? "Mint · " + fmtEth(S.price) : "Mint";
   }
 
   function walletMsg(t, cls) { var m = $("wallet-msg"); m.textContent = t; m.className = "mint-msg" + (cls ? " " + cls : ""); }
