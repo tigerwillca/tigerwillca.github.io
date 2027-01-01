@@ -26,6 +26,7 @@
 .dig .dig-body li{margin:.3rem 0}
 .dig .tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold-line);color:var(--gold);padding:.1rem .5rem;border-radius:99px;margin-left:.5rem;white-space:nowrap}
 .pending{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(232,135,90,.5);color:#f0a581;padding:.1rem .5rem;border-radius:99px;white-space:nowrap}
+.pending.is-open{border-color:rgba(60,201,138,.55);color:#6fe0ad}
 .dig-hint{font-size:.9rem;color:var(--quiet);margin:1rem 0 0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.4rem 0}
 .three>div{border:1px solid var(--line-strong);border-radius:var(--radius);padding:1.1rem 1.2rem;background:var(--surface)}
