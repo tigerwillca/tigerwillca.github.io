@@ -110,6 +110,21 @@
 #genesis .door-tracker{grid-template-columns:repeat(6,1fr)}
 @media (max-width:560px){#genesis .door-tracker .dl{letter-spacing:0;overflow-wrap:normal}}
 </style>
+<style>/* staged 2026-12-31: clan coins + staking (opening soon), local review only */
+.clan-coins-section .coin-grid{margin-top:1rem}
+.clan-coins-note{margin:1rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--gold);opacity:.9}
+.coin-how{margin:.7rem 0 0;font-size:.92rem}
+.stake-soon{margin:1.6rem 0 0;padding:1.3rem 1.5rem 1.25rem;border:1px dashed rgba(243,201,107,.5);border-radius:22px}
+.stake-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.stake-head h3{margin:0;font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2rem);font-weight:600;color:var(--gold)}
+.stake-soon p{margin:.7rem 0 0;color:var(--body);line-height:1.55;max-width:62ch}
+.stake-clans{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.stake-clans li{padding:.32rem .85rem;border:1px solid var(--gold-line);border-radius:999px;color:var(--ivory);font-size:.88rem;background:rgba(7,11,16,.45)}
+.anvil-link-row{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.4rem;padding:1.1rem 1.4rem;border:1px solid rgba(243,201,107,.5);border-radius:22px;background:linear-gradient(120deg,rgba(243,201,107,.1),rgba(155,123,255,.07) 60%,rgba(7,11,16,.2))}
+.anvil-link-row p{margin:0;color:var(--ivory);line-height:1.5;max-width:60ch}
+.coins-fine{margin:1rem 0 0;color:var(--muted);font-size:.84rem}
+@media (max-width:420px){.clan-coins-section .coin-addr code.coin-full{font-size:.72rem;letter-spacing:0}.stake-soon{padding:1.1rem 1rem}.anvil-link-row{padding:1rem}}
+</style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -122,12 +137,14 @@
     <nav class="site-nav" aria-label="Soft7 Seven Doors">
       <a class="nav-waves" href="#genesis">Genesis</a>
       <a class="hide-sm" href="#soft7-777">Clans</a>
+      <a class="hide-sm" href="#coins">Coins</a>
       <a class="hide-sm" href="./about.html">The Circle</a>
       <a class="hide-sm" href="https://opensea.io/collection/soft7-seven-doors-120752597" rel="noopener noreferrer" target="_blank">OpenSea</a>
           <details class="nav-more">
         <summary aria-label="More pages">Menu</summary>
         <div class="nav-more-list">
           <a href="#soft7-777">Clans</a>
+          <a href="#coins">Coins</a>
           <a href="#traits">Traits</a>
           <a href="#frequencies">Frequency</a>
           <a href="#tiers">Tiers</a>
@@ -187,7 +204,6 @@
 
 
   <section class="section" id="pulse" aria-labelledby="coins-title">
-    <span id="coins" aria-hidden="true"></span>
     <div class="section-head">
       <p class="kicker">Art and community</p>
       <h2 id="coins-title">Around the art</h2>
@@ -210,6 +226,73 @@
         <p><b>Pulse.</b> A weekly check-in, held-since steps that start over when a piece changes hands, and clan goals. It brings looks, lore chapters, a place on the clan wall and clan access. It lives off-chain and never changes the art.</p>
       </div>
     </details>
+  </section>
+
+  <!-- staged 2026-12-31: clan coins + staking (opening soon). Local review only. -->
+  <section class="section clan-coins-section" id="clan-coins" aria-labelledby="clan-coins-title">
+    <span id="coins" aria-hidden="true"></span>
+    <div class="section-head">
+      <p class="kicker">The clan coins</p>
+      <h2 id="clan-coins-title">Coins and staking</h2>
+      <p class="sub">Two clan coins are live on Robinhood Chain: TIGER for the tigers and FOX for the foxes. The other clan coins come later.</p>
+    </div>
+    <div class="coin-grid">
+      <article class="coin-card card-surface">
+        <header>
+          <img class="coin-emblem lg" src="assets/coin-tiger.svg" width="52" height="52" alt="" decoding="async">
+          <div>
+            <h3>Tiger coin</h3>
+            <span class="coin-ticker">TIGER</span>
+          </div>
+        </header>
+        <p class="coin-chain">Robinhood Chain (4663)</p>
+        <p class="coin-desc">A companion to the tigers. On-chain name: tigerwillca.</p>
+        <p class="coin-addr">
+          <code class="coin-full">0x316C19b923B19E57A281996bfb9f8e96b2DA6427</code>
+          <button type="button" class="copy-addr" data-copy="0x316C19b923B19E57A281996bfb9f8e96b2DA6427" aria-label="Copy Tiger coin contract address">Copy</button>
+          <a class="inline-link" href="https://robinhoodchain.blockscout.com/token/0x316C19b923B19E57A281996bfb9f8e96b2DA6427" rel="noopener noreferrer" target="_blank">Blockscout</a>
+        </p>
+        <p class="coin-official">Only this address is the official coin.</p>
+        <p class="coin-how"><a class="inline-link" href="../anvil/">How to get TIGER: see The Anvil</a></p>
+      </article>
+      <article class="coin-card card-surface">
+        <header>
+          <img class="coin-emblem lg" src="assets/coin-fox.svg" width="52" height="52" alt="" decoding="async">
+          <div>
+            <h3>Fox coin</h3>
+            <span class="coin-ticker">FOX</span>
+          </div>
+        </header>
+        <p class="coin-chain">Robinhood Chain (4663)</p>
+        <p class="coin-desc">A companion to the foxes.</p>
+        <p class="coin-addr">
+          <code class="coin-full">0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5</code>
+          <button type="button" class="copy-addr" data-copy="0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5" aria-label="Copy Fox coin contract address">Copy</button>
+          <a class="inline-link" href="https://robinhoodchain.blockscout.com/token/0x387fbf7128868093D5E22A5528A5fC3D2BA8c9f5" rel="noopener noreferrer" target="_blank">Blockscout</a>
+        </p>
+        <p class="coin-official">Only this address is the official coin.</p>
+        <p class="coin-how"><a class="inline-link" href="../anvil/">How to get FOX: see The Anvil</a></p>
+      </article>
+    </div>
+    <p class="clan-coins-note">The clan coins. More soon.</p>
+
+    <div class="stake-soon card-surface" id="staking" aria-labelledby="staking-title">
+      <div class="stake-head">
+        <h3 id="staking-title">Staking</h3>
+        <span class="chip ember">Opening soon</span>
+      </div>
+      <p>Staking for the clan pieces is not open yet. It is planned for the tigers, foxes, wolves, raccoons, panthers and phoenixes, and for the Gem Dragons.</p>
+      <p>Until it opens there is nothing to stake here, and this page has no stake button. We will share the details once staking has been reviewed and is ready.</p>
+      <ul class="stake-clans" aria-label="Clans planned for staking">
+        <li>Tiger</li><li>Fox</li><li>Wolf</li><li>Raccoon</li><li>Panther</li><li>Phoenix</li><li>Gem Dragons</li>
+      </ul>
+    </div>
+
+    <div class="anvil-link-row">
+      <p>The Anvil shows the coin facts and a read-only wallet tier checker. It never connects a wallet, asks for a signature or sends a transaction.</p>
+      <a class="btn-anvil" href="../anvil/">Open The Anvil</a>
+    </div>
+    <p class="coins-fine">Not financial advice. Always verify the contract address before you use it.</p>
   </section>
 
   <section class="section doors-poll" id="doors-poll" aria-labelledby="poll-title" data-poll data-poll-endpoint="" data-poll-key="soft7-door-vote-20261210">
@@ -388,6 +471,7 @@
         <li><a href="./about.html">The Circle</a></li>
         <li><a href="./#frequencies">Frequencies</a></li>
         <li><a href="./#pulse">Ecosystem</a></li>
+        <li><a href="./#coins">Coins</a></li>
         <li><a href="./#traits">Traits</a></li>
         <li><a href="./#soft7-777">Seven Doors</a></li>
         <li><a href="./#proof-of-life">The origin</a></li>
@@ -505,6 +589,25 @@
     var id = a.getAttribute("href").slice(1);
     var t = id && document.getElementById(id);
     if (t && past.contains(t) && !past.open) { past.open = true; setTimeout(function () { t.scrollIntoView(); }, 0); }
+  });
+})();
+</script>
+<script>
+/* staged 2026-12-31: copy-address buttons for the clan coins. No chain calls, no wallet. */
+(function () {
+  document.querySelectorAll(".copy-addr").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      var done = function () { var p = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = p; }, 1600); };
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand("copy")) done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
   });
 })();
 </script>
