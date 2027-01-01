@@ -72,6 +72,14 @@
 @media (max-width:699px){
   .gd-lineup{width:calc(100% - 16px);margin-top:1.8rem;border-radius:12px}
 }
+/* brand signature 2027-01-01: provenance line, lineup caption, S7 mark (local draft) */
+.tm{font-size:.5em;vertical-align:super;line-height:0;letter-spacing:0;margin-left:.08em;font-family:var(--sans);font-weight:500}
+.mark-name{white-space:nowrap}
+.mark .tm{position:relative;top:-.15em}
+.gd-prov{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:var(--muted);margin:1rem auto 0}
+.gd-prov .tm{font-size:.7em}
+.gd-lineup-cap{width:var(--wrap);margin:.9rem auto 0;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.45;color:var(--body)}
+.gd-close .gd-official{font-family:var(--sans);font-style:normal;font-size:.95rem;color:var(--muted)}
 </style>
   <!-- Privacy-friendly analytics (cookieless, 3 KB; activate tigerwillca.goatcounter.com before pushing) -->
   <script data-goatcounter="https://tigerwillca.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -81,7 +89,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="mark" href="../">Soft7 <small>by TigerWillCA</small></a>
+    <a class="mark" href="../"><span class="mark-name">Soft7<sup class="tm">™</sup></span> <small>by TigerWillCA</small></a>
     <nav class="site-nav" aria-label="Soft7 Seven Doors">
       <a class="hide-sm" href="../#traits">Clans</a>
       <a class="hide-sm" href="../about.html">The Circle</a>
@@ -104,6 +112,7 @@
     <p class="kicker">Seven Doors</p>
     <h1 class="display cosmic" id="gd-title">The Gem Dragons</h1>
     <p class="gd-sub">Seven painted dragons, alive in their own light.</p>
+    <p class="gd-prov">S7<sup class="tm">™</sup> · First revealed January 1, 2027 · art by TigerWillCA</p>
     <ol class="gd-doors" aria-label="Jump to a dragon">
       <li><a href="#door-1" aria-label="Ruby, I">I</a></li><li><a href="#door-2" aria-label="Copper Amber, II">II</a></li><li><a href="#door-3" aria-label="Solar Gold, III">III</a></li><li><a href="#door-4" aria-label="Emerald, IV">IV</a></li><li><a href="#door-5" aria-label="Sapphire, V">V</a></li><li><a href="#door-6" aria-label="Indigo Obsidian, VI">VI</a></li><li><a href="#door-7" aria-label="Amethyst Crown, VII">VII</a></li>
     </ol>
@@ -111,6 +120,7 @@
   <figure class="gd-lineup">
     <img src="media/lineup-1600.webp" srcset="media/lineup-1600.webp 1600w, media/lineup-2400.webp 2400w" sizes="(min-width: 1440px) 1360px, (max-width: 699px) calc(100vw - 16px), calc(100vw - 80px)" width="1600" height="533" loading="eager" decoding="async" alt="Seven painted guardians, left to right: Phoenix, Black Panther, hooded Tiger, Ruby Dragon before a golden moon, hooded Raccoon, grey Wolf, and Fox.">
   </figure>
+  <p class="gd-lineup-cap">Seven guardians, left to right: Phoenix, Black Panther, Tiger, the Ruby Dragon before the golden moon, Raccoon, Wolf, and Fox. Gods, not toys.</p>
   <section class="gd-grid" aria-label="The Gem Dragons, one through seven">
     <figure class="gd-card" id="door-1">
       <div class="gd-frame">
@@ -186,6 +196,7 @@
   <section class="gd-close">
     <p>Quiet Magic. Take your time with the dragons.</p>
     <p class="gd-back"><a class="inline-link" href="../">Back to Soft7</a></p>
+    <p class="gd-official"><a class="inline-link" href="#official-accounts">Official accounts</a> · We never DM you first.</p>
   </section>
 </main>
 <footer class="site-footer">
